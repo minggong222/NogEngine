@@ -1,0 +1,859 @@
+/**
+ * @file FShadowResources.cpp
+ * @brief 광원별 그림자 맵의 아틀라스 할당·행렬과 셰이더·미리보기 자원을 관리합니다.
+ * @ingroup Renderer
+ */
+
+#include "Core/Types.h"
+#include "Core/Literals/AngleFunctions.h"
+#include "FShadowResources.h"
+
+#include "FMeshPass.h"
+#include "FScene.h"
+#include "FScenePrimitive.h"
+#include "CoreUObject/Reflection/NewObject.h"
+
+#include <d3dcompiler.h>
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <limits>
+#include <numeric>
+#include <utility>
+
+using namespace Core::Literals;
+
+namespace Renderer {
+
+    /**
+     * @brief 그림자 내장 셰이더와 아틀라스 구성에 사용하는 내부 도우미입니다.
+     */
+    namespace {
+
+        static_assert(sizeof(FGpuShadow) == 128);
+
+        /**
+         * @brief Direct3D 11에서 지원하는 그림자 아틀라스 한 변의 최대 픽셀 수입니다.
+         */
+        constexpr Uint32 AtlasSize{D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION};
+
+        /**
+         * @brief 그림자 타일의 각 가장자리에 확보하는 보호 픽셀 수입니다.
+         */
+        constexpr Uint32 Guard{4};
+
+        /**
+         * @brief 그림자 아틀라스 미리보기 패스의 내장 HLSL 소스입니다.
+         */
+        constexpr char ShadowShader[]{"struct FOutput { float4 mPosition : SV_POSITION; float2 mUV : TEXCOORD0; };" "FOutput PreviewVertex(uint Index : SV_VertexID) { FOutput Output = {(FOutput)0}; Output.mUV = float2((Index << 1) & 2, Index & 2); Output.mPosition = float4(Output.mUV * float2(2, -2) + float2(-1, 1), 0, 1); return Output; }" "Texture2D<float> Atlas : register(t5);" "float4 PreviewPixel(FOutput Input) : SV_TARGET { uint Width = {0}; uint Height = {0}; Atlas.GetDimensions(Width, Height); float Depth = {Atlas.Load(int3(min(uint2(Input.mUV * float2(Width, Height)), uint2(Width - 1, Height - 1)), 0))}; float Value = {pow(saturate(Depth), 32)}; return float4(Value, Value, Value, 1); }"};
+
+        /**
+         * @brief 내장 그림자 HLSL의 지정한 진입점을 컴파일합니다.
+         * @param[in] Entry 컴파일할 HLSL 진입점 이름입니다.
+         * @param[in] Profile 컴파일 대상 셰이더 프로필입니다.
+         * @param[out] Code 생성한 셰이더 바이트코드를 받을 COM 포인터입니다.
+         * @return 셰이더 바이트코드 생성에 성공하면 true입니다.
+         */
+        bool CompileShadow(const char* Entry, const char* Profile, Microsoft::WRL::ComPtr<ID3DBlob>& Code) {
+            Microsoft::WRL::ComPtr<ID3DBlob> Errors{};
+            UINT CompileFlags{D3DCOMPILE_ENABLE_STRICTNESS};
+
+#ifdef _DEBUG
+            CompileFlags |= D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION;
+#else
+            CompileFlags |= D3DCOMPILE_OPTIMIZATION_LEVEL3;
+#endif
+
+            return SUCCEEDED(D3DCompile(ShadowShader, sizeof(ShadowShader) - 1, "ShadowAtlas", nullptr, nullptr, Entry, Profile, CompileFlags, 0, Code.GetAddressOf(), Errors.GetAddressOf()));
+        }
+
+        /**
+         * @brief 광원 방향과 평행하지 않은 뷰 행렬용 위쪽 축을 선택합니다.
+         * @param[in] Direction 광원이 비추는 월드 공간 방향입니다.
+         * @return 안정적인 LookTo() 계산에 사용할 월드 Y축 또는 Z축입니다.
+         */
+        FVector LightUp(const FVector& Direction) {
+            return std::abs(Direction.z) > 0.95f ? FVector{0.0f, 1.0f, 0.0f} : FVector{0.0f, 0.0f, 1.0f};
+        }
+
+        /**
+         * @brief 그림자 바이어스 프리셋 범위를 검증하고 잘못된 값은 기본값으로 대체합니다.
+         * @param Preset 유효 범위 안의 그림자 바이어스 단계입니다.
+         * @return 유효한 프리셋 단계입니다.
+         */
+        Engine::EShadowBiasPreset ValidBiasPreset(Engine::EShadowBiasPreset Preset) {
+            return static_cast<Uint32>(Preset) < Engine::ShadowBiasPresetCount ? Preset : Engine::DefaultShadowBiasPreset;
+        }
+
+        Engine::EShadowBiasPreset QuantizeBiasPreset(float Bias, float Step) {
+            if (!std::isfinite(Bias)) {
+                return Engine::DefaultShadowBiasPreset;
+            }
+
+            const float MaximumLevel{static_cast<float>(Engine::ShadowBiasPresetCount - 1)};
+            const float Level{std::round(std::clamp(Bias / Step, 0.0f, MaximumLevel))};
+
+            return static_cast<Engine::EShadowBiasPreset>(Level);
+        }
+
+        Engine::EShadowBiasPreset SelectDepthBiasPreset(const Renderer::FGpuShadow& Map, Uint32 Resolution) {
+            constexpr float DepthUnits{static_cast<float>((1u << 24) - 1u)};
+            constexpr float MinimumOffset{(0.25_mm).GetBase()};
+            constexpr float MaximumOffset{(3_mm).GetBase()};
+            constexpr float ReferenceDepthFraction{0.25f};
+            constexpr float TexelFraction{0.25f};
+            const float NearPlane{Map.mSoftness.z};
+            const float FarPlane{Map.mSoftness.w};
+            const float DepthRange{FarPlane - NearPlane};
+            float WorldTexelSize{1.0f / (Map.mSoftness.y * static_cast<float>(Resolution))};
+            float DepthScale{1.0f / DepthRange};
+
+            if (NearPlane > 0.0f) {
+                const float ReferenceDepth{NearPlane + DepthRange * ReferenceDepthFraction};
+                WorldTexelSize *= ReferenceDepth;
+                DepthScale *= (NearPlane / ReferenceDepth) * (FarPlane / ReferenceDepth);
+            }
+
+            const float WorldOffset{std::clamp(WorldTexelSize * TexelFraction, MinimumOffset, MaximumOffset)};
+
+            return QuantizeBiasPreset(WorldOffset * DepthScale * DepthUnits, static_cast<float>(Engine::ShadowDepthBiasStep));
+        }
+
+        Engine::EShadowBiasPreset SelectSlopeBiasPreset(const Renderer::FGpuShadow& Map, const RenderCore::FShadowSettings& Settings) {
+            float FilterRadius{};
+
+            if (Settings.mFilter == RenderCore::EShadowFilter::PCF) {
+                FilterRadius = static_cast<float>(Settings.mPCFSize / 2);
+            } else if (Settings.mFilter == RenderCore::EShadowFilter::PCSS) {
+                const float RepresentativeRadius{Map.mSoftness.x > 0.0f ? 3.0f : 1.0f};
+                FilterRadius = std::min(RepresentativeRadius, Settings.mPCSSMaxFilterTexels);
+            }
+
+            return QuantizeBiasPreset(0.5f + FilterRadius, Engine::ShadowSlopeBiasStep);
+        }
+
+        float GetCascadeSplit(float NearDistance, float FarDistance, float Exponent, Uint32 Split, Uint32 Count) {
+            if (Split == 0) {
+                return NearDistance;
+            }
+
+            if (Split == Count) {
+                return FarDistance;
+            }
+
+            float Weight{1.0f};
+            float Total{};
+            float Accumulated{};
+
+            for (Uint32 Index{}; Index < Count; ++Index) {
+                Total += Weight;
+                if (Index < Split) {
+                    Accumulated += Weight;
+                }
+
+                Weight *= Exponent;
+            }
+
+            return std::lerp(NearDistance, FarDistance, Accumulated / Total);
+        }
+
+        Core::TStaticArray<FVector, 8> GetCascadeCorners(const Engine::FSceneView& View, float NearDistance, float FarDistance) {
+            const FVector Right{View.mView(0, 0), View.mView(1, 0), View.mView(2, 0)};
+            const FVector Up{View.mView(0, 1), View.mView(1, 1), View.mView(2, 1)};
+            const FVector Forward{View.mForward.Normalized()};
+            Core::TStaticArray<FVector, 8> Corners{};
+
+            for (Index_t Index{}; Index < Corners.size(); ++Index) {
+                const float Depth{Index < 4 ? NearDistance : FarDistance};
+                const float Scale{View.mOrthographic ? 1.0f : Depth};
+                const float XOffset{View.mOrthographic ? View.mProjection(3, 0) : View.mProjection(2, 0)};
+                const float YOffset{View.mOrthographic ? View.mProjection(3, 1) : View.mProjection(2, 1)};
+                const float X{((Index & 1 ? 1.0f : -1.0f) - XOffset) * Scale / View.mProjection(0, 0)};
+                const float Y{((Index & 2 ? 1.0f : -1.0f) - YOffset) * Scale / View.mProjection(1, 1)};
+                Corners[Index] = Forward * Depth + Right * X + Up * Y;
+            }
+
+            return Corners;
+        }
+
+        FDirectionalShadowCull MakeDirectionalCasterVolume(const Engine::FSceneView& View, const Core::TStaticArray<FVector, 8>& Corners, const FVector& Direction, float MinimumLightDepth, bool FarCascade) {
+            constexpr Core::TStaticArray<Core::TStaticArray<Index_t, 3>, 6> Faces{{{0, 1, 2}, {4, 5, 6}, {0, 2, 4}, {1, 3, 5}, {0, 1, 4}, {2, 3, 6}}};
+            constexpr Core::TStaticArray<Core::TStaticArray<Index_t, 2>, 12> Edges{{{0, 1}, {1, 3}, {3, 2}, {2, 0}, {4, 5}, {5, 7}, {7, 6}, {6, 4}, {0, 4}, {1, 5}, {2, 6}, {3, 7}}};
+            const FVector InteriorPoint{std::accumulate(Corners.begin(), Corners.end(), FVector{}) / static_cast<float>(Corners.size())};
+            FDirectionalShadowCull Cull{};
+            Cull.mOrigin = View.mLocation;
+            Cull.mFarCascade = FarCascade;
+            const float MinimumScreenRadius{0.01f / std::max(std::abs(View.mProjection(0, 0)), std::abs(View.mProjection(1, 1)))};
+            Cull.mMinimumScreenRadiusSquared = View.mOrthographic ? 0.0f : MinimumScreenRadius * MinimumScreenRadius;
+
+            for (const auto& Face : Faces) {
+                const FVector& A{Corners[Face[0]]};
+                FVector Normal{(Corners[Face[1]] - A).Cross(Corners[Face[2]] - A).Normalized()};
+                if (Normal.Dot(InteriorPoint - A) < 0.0f) {
+                    Normal = -Normal;
+                }
+
+                if (Normal.Dot(Direction) <= 0.0f) {
+                    Cull.mPlanes[Cull.mPlaneCount++] = {Normal, -Normal.Dot(A)};
+                }
+            }
+
+            for (const auto& Edge : Edges) {
+                const FVector& A{Corners[Edge[0]]};
+                FVector Normal{(Corners[Edge[1]] - A).Cross(Direction).Normalized()};
+                if (Normal.LengthSquared() == 0.0f) {
+                    continue;
+                }
+
+                if (Normal.Dot(InteriorPoint - A) < 0.0f) {
+                    Normal = -Normal;
+                }
+
+                const bool Supporting{std::ranges::all_of(Corners, [&](const FVector& Corner) {
+                    return Normal.Dot(Corner - A) >= -(0.001_m).GetBase();
+                })};
+
+                if (Supporting) {
+                    Cull.mPlanes[Cull.mPlaneCount++] = {Normal, -Normal.Dot(A)};
+                }
+            }
+
+            Cull.mPlanes[Cull.mPlaneCount++] = {Direction, -MinimumLightDepth};
+            return Cull;
+        }
+
+        void SetupDirectionalCascade(const Engine::FSceneView& View, const Engine::FLightSceneProxy& Light, const RenderCore::FShadowSettings& Settings, float NearDistance, float FarDistance, Uint32 Resolution, bool FarCascade, FGpuShadow& Map, FDirectionalShadowCull& Cull, Core::TStaticArray<FVector4, 2>& DepthConstants) {
+            const FVector Direction{Light.mDirection.Normalized()};
+            const FVector Forward{View.mForward.Normalized()};
+            const auto Corners{GetCascadeCorners(View, NearDistance, FarDistance)};
+            const float NearWidthSquared{(Corners[0] - Forward * NearDistance).LengthSquared()};
+            const float FarWidthSquared{(Corners[4] - Forward * FarDistance).LengthSquared()};
+            const float CenterDepth{std::clamp((NearDistance + FarDistance) * 0.5f + (FarWidthSquared - NearWidthSquared) / (2.0f * (FarDistance - NearDistance)), NearDistance, FarDistance)};
+            const FVector Center{Forward * CenterDepth};
+            float RadiusSquared{};
+
+            for (const FVector& Corner : Corners) {
+                RadiusSquared = std::max(RadiusSquared, (Corner - Center).LengthSquared());
+            }
+
+            constexpr float RadiusStep{(0.01_m).GetBase()};
+            constexpr float SnapTexels{4.0f};
+            const float Radius{std::max(RadiusStep, std::ceil(std::sqrt(RadiusSquared) / RadiusStep) * RadiusStep)};
+            const float Extent{Radius * static_cast<float>(Resolution) / (static_cast<float>(Resolution) - 2.0f * SnapTexels)};
+            const FMatrix Rotation{FMatrix::LookTo({}, Direction, LightUp(Direction))};
+            const FVector LightCenter{Rotation.TransformPosition(View.mLocation + Center)};
+            const float SnapStep{2.0f * Extent * SnapTexels / static_cast<float>(Resolution)};
+            const float CenterX{LightCenter.x - std::fmod(LightCenter.x, SnapStep)};
+            const float CenterY{LightCenter.y - std::fmod(LightCenter.y, SnapStep)};
+            const float DepthExtent{std::max(Radius, (50_m).GetBase())};
+            const float DepthRange{2.0f * DepthExtent};
+            FMatrix Projection{FMatrix::Orthographic(2.0f * Extent, 2.0f * Extent, LightCenter.z - DepthExtent, LightCenter.z + DepthExtent)};
+            Projection(3, 0) = -CenterX / Extent;
+            Projection(3, 1) = -CenterY / Extent;
+
+            Map.mViewProjection = Rotation * Projection;
+            Map.mSoftness = {Core::Math::Tan(Light.mShadowSourceAngle), 0.5f / Extent, 0.0f, DepthRange};
+
+            const float TexelScale{Radius / static_cast<float>(Resolution)};
+            const float BaseBias{Settings.mCSMDepthBias * (0.01_m).GetBase() / DepthRange * Light.mShadowBias};
+            const float ConstantBias{BaseBias * std::lerp(1.0f, TexelScale / (0.01_m).GetBase(), Light.mShadowCascadeBiasDistribution)};
+            const float SlopeBias{ConstantBias * Settings.mCSMSlopeScaleDepthBias * Light.mShadowSlopeBias};
+            Map.mReceiverTransition = BaseBias * TexelScale / (0.01_m).GetBase();
+            Map.mReceiverBias = Settings.mCSMReceiverBias;
+
+            DepthConstants = {{{Direction, 1.0f}, {ConstantBias, SlopeBias, 1.0f, 0.0f}}};
+            const float MinimumLightDepth{Center.Dot(Direction) - std::max(Radius, (10485.76_m).GetBase())};
+            Cull = MakeDirectionalCasterVolume(View, Corners, Direction, MinimumLightDepth, FarCascade);
+        }
+    }
+
+    bool FDirectionalShadowCull::Intersects(const FBox& Bounds, bool CastFarShadow) const {
+        if (mFarCascade && !CastFarShadow) {
+            return false;
+        }
+
+        const FVector Center{(Bounds.mMinimum + Bounds.mMaximum) * 0.5f - mOrigin};
+        const FVector Extent{(Bounds.mMaximum - Bounds.mMinimum) * 0.5f};
+        if (Extent.LengthSquared() < mMinimumScreenRadiusSquared * Center.LengthSquared()) {
+            return false;
+        }
+
+        for (Index_t Index{}; Index < mPlaneCount; ++Index) {
+            const FVector4& Plane{mPlanes[Index]};
+            const float Distance{Plane.x * Center.x + Plane.y * Center.y + Plane.z * Center.z + Plane.w};
+            const float Radius{std::abs(Plane.x) * Extent.x + std::abs(Plane.y) * Extent.y + std::abs(Plane.z) * Extent.z};
+            if (Distance + Radius < -(0.001_m).GetBase()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @brief 광원의 그림자 맵이 현재 뷰의 화면에 영향을 줄 수 있는지 검사합니다.
+     */
+    bool Renderer::FShadowResources::AffectsView(const Engine::FLightSceneProxy& Light, std::span<const FBox> Receivers, std::span<const FBox> Casters) {
+        if (Light.mType == Engine::ELightType::Directional) {
+            return !Receivers.empty() && !Casters.empty();
+        }
+
+        const FVector& Center{Light.mPosition};
+        const Core::FLength Radius{Light.mAttenuationRadius};
+        const FMatrix SpotMatrix{Light.mType == Engine::ELightType::Spot ? FMatrix::LookTo(Center, Light.mDirection, LightUp(Light.mDirection)) * FMatrix::Perspective(std::clamp(Light.mOuterConeAngle * 2.0f, 1_deg, 179_deg), 1.0f, std::min(0.05_m, Radius * 0.01f), Radius) : FMatrix{}};
+        const auto IsInRange{[&](const FBox& Bounds) {
+            if (Light.mType == Engine::ELightType::Spot) {
+                return Renderer::FMeshPass::IsVisible(SpotMatrix, Bounds);
+            }
+
+            const float X{std::clamp(Center.x, Bounds.mMinimum.x, Bounds.mMaximum.x) - Center.x};
+            const float Y{std::clamp(Center.y, Bounds.mMinimum.y, Bounds.mMaximum.y) - Center.y};
+            const float Z{std::clamp(Center.z, Bounds.mMinimum.z, Bounds.mMaximum.z) - Center.z};
+
+            return Core::FArea::FromBase(X * X + Y * Y + Z * Z) <= Radius * Radius;
+        }};
+
+        return std::any_of(Receivers.begin(), Receivers.end(), IsInRange) && std::any_of(Casters.begin(), Casters.end(), IsInRange);
+    }
+
+    /**
+     * @brief 그림자 아틀라스·미리보기·셰이더·버퍼·깊이 상태를 필요할 때 생성합니다.
+     */
+    bool Renderer::FShadowResources::CreateResources(ID3D11Device* Device) {
+        if (mAtlas != nullptr && mPreview != nullptr && mSampler != nullptr && mViewBuffer.IsCreated() && mPreviewDepthState != nullptr && mPreviewVertexShader != nullptr && mPreviewPixelShader != nullptr) {
+            return true;
+        }
+
+        auto Atlas{CoreUObject::NewObject<Asset::UTexture2D>()};
+        auto Preview{CoreUObject::NewObject<Asset::UTexture2D>()};
+
+        if (!Atlas->Configure(AtlasSize, AtlasSize, Asset::ETextureFormat::D24S8, Asset::ETextureUsage::DepthStencil | Asset::ETextureUsage::ShaderResource) || !Atlas->CreateResources(Device) || !Preview->Configure(2048, 2048, Asset::ETextureFormat::RGBA8, Asset::ETextureUsage::RenderTarget | Asset::ETextureUsage::ShaderResource) || !Preview->CreateResources(Device)) {
+            return false;
+        }
+
+        Microsoft::WRL::ComPtr<ID3DBlob> PreviewVertexCode{};
+        Microsoft::WRL::ComPtr<ID3DBlob> PreviewPixelCode{};
+
+        if (!CompileShadow("PreviewVertex", "vs_5_0", PreviewVertexCode) || !CompileShadow("PreviewPixel", "ps_5_0", PreviewPixelCode)) {
+            return false;
+        }
+
+        mPreviewVertexShader.Reset();
+        mPreviewPixelShader.Reset();
+        mSampler.Reset();
+        mPreviewDepthState.Reset();
+        mViewBuffer.Reset();
+
+        D3D11_SAMPLER_DESC Sampler{};
+        Sampler.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT;
+        Sampler.AddressU = D3D11_TEXTURE_ADDRESS_CLAMP;
+        Sampler.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
+        Sampler.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
+        Sampler.ComparisonFunc = D3D11_COMPARISON_LESS_EQUAL;
+        Sampler.MaxLOD = D3D11_FLOAT32_MAX;
+
+        D3D11_DEPTH_STENCIL_DESC Depth{};
+        Depth.DepthEnable = false;
+        Depth.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+        Depth.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+        Core::FString Error{};
+
+        if (FAILED(Device->CreateVertexShader(PreviewVertexCode->GetBufferPointer(), PreviewVertexCode->GetBufferSize(), nullptr, mPreviewVertexShader.GetAddressOf())) || FAILED(Device->CreatePixelShader(PreviewPixelCode->GetBufferPointer(), PreviewPixelCode->GetBufferSize(), nullptr, mPreviewPixelShader.GetAddressOf())) || FAILED(Device->CreateSamplerState(&Sampler, mSampler.GetAddressOf())) || !mViewBuffer.Create(Device, Error) || FAILED(Device->CreateDepthStencilState(&Depth, mPreviewDepthState.GetAddressOf()))) {
+            return false;
+        }
+
+        mAtlas = std::move(Atlas);
+        mPreview = std::move(Preview);
+        mTileCache.Clear();
+        mPreviewDirty = true;
+
+        return true;
+    }
+
+    /**
+     * @brief 광원 우선순위에 따라 그림자 타일과 캐스케이드·큐브 면 행렬을 구성합니다.
+     */
+    void Renderer::FShadowResources::Build(const Renderer::FScene& Scene, const Engine::FSceneViewFamily& Family, RenderCore::FRenderStats& Stats) {
+        mAllocator.Reset();
+        mMaps.clear();
+        mTileDepths.clear();
+        mTiles.clear();
+        mLightRanges.assign(Scene.GetLights().size(), {});
+        mDirectionalShadowStart = 0;
+        mDirectionalShadowCount = 0;
+        mDirectionalShadowDirection = {};
+
+        Core::TArray<FBox> CasterBounds{};
+        Core::TArray<FBox> ReceiverBounds{};
+
+        for (const Renderer::FScenePrimitive& Primitive : Scene.GetPrimitives()) {
+            if (Primitive.mProxy->mSprite.has_value() || Primitive.mProxy->mText.has_value()) {
+                continue;
+            }
+
+            if (Primitive.mProxy->mCastShadow) {
+                CasterBounds.push_back(Primitive.mProxy->mBounds);
+            }
+
+            if (Primitive.mProxy->mReceiveShadow && Renderer::FMeshPass::IsVisible(Family.mView.mViewProjection, Primitive.mProxy->mBounds)) {
+                ReceiverBounds.push_back(Primitive.mProxy->mBounds);
+            }
+        }
+
+        Core::TArray<Index_t> Order{};
+        Order.resize(Scene.GetLights().size());
+        std::iota(Order.begin(), Order.end(), 0u);
+        std::stable_sort(Order.begin(), Order.end(), [&Scene](Index_t First, Index_t Second) {
+            const Engine::FLightSceneProxy& A{Scene.GetLights()[First]};
+            const Engine::FLightSceneProxy& B{Scene.GetLights()[Second]};
+            return A.mShadowResolution * A.mShadowResolutionScale > B.mShadowResolution * B.mShadowResolutionScale;
+        });
+
+        bool HasDirectional{};
+
+        for (Index_t LightIndex : Order) {
+            const Engine::FLightSceneProxy& Light{Scene.GetLights()[LightIndex]};
+
+            if (!Light.mVisible || Light.mIntensity <= 0.0f || !Light.mCastShadows || Light.mType == Engine::ELightType::Ambient) {
+                continue;
+            }
+
+            if (Light.mType == Engine::ELightType::Directional && HasDirectional) {
+                ++Stats.mShadowDroppedLights;
+
+                continue;
+            }
+
+            if (mSettings.mSkipUnseenLights && !AffectsView(Light, ReceiverBounds, CasterBounds)) {
+                ++Stats.mShadowSkippedLights;
+
+                continue;
+            }
+
+            const bool Directional{Light.mType == Engine::ELightType::Directional};
+            const Engine::FSceneView& View{Family.mView};
+            const float ProjectionDepth{View.mProjection(2, 2)};
+            const float CameraNear{-View.mProjection(3, 2) / ProjectionDepth};
+            const float CameraFar{View.mOrthographic ? (1.0f - View.mProjection(3, 2)) / ProjectionDepth : ProjectionDepth > 1.0f ? -View.mProjection(3, 2) / (ProjectionDepth - 1.0f) : std::numeric_limits<float>::max()};
+            const Uint32 RequestedNearCount{mSettings.mCascadeOverride != 0 ? mSettings.mCascadeOverride : Light.mCascadeCount};
+            const float NearShadowEnd{std::min(CameraFar, Light.mShadowDistance.GetBase())};
+            constexpr float MinimumCascadeSpan{(0.01_m).GetBase()};
+            const Uint32 NearCount{Directional && Light.mShadowDistance > 0_m && NearShadowEnd > CameraNear + MinimumCascadeSpan ? std::min(10u, RequestedNearCount) : 0u};
+            const float FarShadowStart{NearCount > 0 ? NearShadowEnd : std::max(CameraNear, NearShadowEnd)};
+            const float FarShadowEnd{std::min(CameraFar, Light.mFarShadowDistance.GetBase())};
+            const Uint32 FarCount{Directional && FarShadowEnd > FarShadowStart + MinimumCascadeSpan ? std::min(4u, Light.mFarShadowCascadeCount) : 0u};
+            const Uint32 Count{Directional ? NearCount + FarCount : Light.mType == Engine::ELightType::Point ? 6u : 1u};
+            if (Count == 0) {
+                continue;
+            }
+            const Uint32 Requested{std::bit_ceil(static_cast<Uint32>(std::clamp(Light.mShadowResolution * Light.mShadowResolutionScale, 64.0f, 8192.0f)))};
+            Uint32 Size{Requested};
+            Core::TArray<Renderer::FShadowAtlasBlock> Blocks{};
+            const Renderer::FShadowAtlasAllocator Saved{mAllocator};
+
+            while (Size >= 64) {
+                mAllocator = Saved;
+
+                Blocks.clear();
+
+                for (Index_t Face{}; Face < Count; ++Face) {
+                    const auto Block{mAllocator.Allocate(Size)};
+
+                    if (!Block.has_value()) {
+                        break;
+                    }
+
+                    Blocks.push_back(*Block);
+                }
+
+                if (Blocks.size() == Count) {
+                    break;
+                }
+
+                Size /= 2;
+            }
+
+            if (Blocks.size() != Count) {
+                mAllocator = Saved;
+                ++Stats.mShadowDroppedLights;
+
+                continue;
+            }
+
+            Stats.mShadowReducedLights += Size < Requested;
+            HasDirectional = HasDirectional || Light.mType == Engine::ELightType::Directional;
+            mLightRanges[LightIndex] = {static_cast<Uint32>(mMaps.size()) + 1, Count};
+
+            if (Directional) {
+                mDirectionalShadowStart = mLightRanges[LightIndex][0] - 1;
+                mDirectionalShadowCount = Count;
+                mDirectionalShadowDirection = Light.mDirection;
+            }
+
+            const float ShadowEnd{FarCount > 0 ? FarShadowEnd : NearShadowEnd};
+            const bool AutomaticBias{!Directional && Light.mShadowBiasMode == Engine::EShadowBiasMode::Auto};
+            const Engine::EShadowBiasPreset BiasPreset{ValidBiasPreset(Light.mShadowBiasPreset)};
+            const Engine::EShadowBiasPreset SlopeBiasPreset{ValidBiasPreset(Light.mShadowSlopeBiasPreset)};
+            const Index_t FirstMap{mMaps.size()};
+
+            for (Index_t Face{}; Face < Count; ++Face) {
+                const Renderer::FShadowAtlasBlock& Block{Blocks[Face]};
+                const Uint32 Resolution{Block.mSize - Guard * 2};
+                Renderer::FGpuShadow Map{};
+                Map.mAtlasRectangle = {static_cast<float>(Block.mX + Guard) / AtlasSize, static_cast<float>(Block.mY + Guard) / AtlasSize, static_cast<float>(Resolution) / AtlasSize, static_cast<float>(Resolution) / AtlasSize};
+                Map.mSharpen = Light.mShadowSharpen;
+                Map.mInverseAtlasSize = 1.0f / AtlasSize;
+
+                FTileDepth Tile{Block, BiasPreset, SlopeBiasPreset};
+
+                if (Directional) {
+                    const bool FarCascade{Face >= NearCount};
+                    const Uint32 SplitIndex{FarCascade ? static_cast<Uint32>(Face) - NearCount : static_cast<Uint32>(Face)};
+                    const Uint32 SplitCount{FarCascade ? FarCount : NearCount};
+                    const float Start{FarCascade ? FarShadowStart : CameraNear};
+                    const float End{FarCascade ? FarShadowEnd : NearShadowEnd};
+                    const float SplitNear{GetCascadeSplit(Start, End, Light.mCascadeDistributionExponent, SplitIndex, SplitCount)};
+                    const float SplitFar{GetCascadeSplit(Start, End, Light.mCascadeDistributionExponent, SplitIndex + 1, SplitCount)};
+                    const float Transition{(SplitFar - SplitNear) * Light.mCascadeTransitionFraction};
+                    const bool Last{Face + 1 == Count};
+                    const float ProjectionFar{Last ? SplitFar : std::min(ShadowEnd, SplitFar + Transition)};
+                    const float FadeStart{ShadowEnd - std::abs(ShadowEnd) * Light.mShadowDistanceFadeoutFraction};
+
+                    Tile.mBiasPreset = Engine::EShadowBiasPreset::Level0;
+                    Tile.mSlopeBiasPreset = Engine::EShadowBiasPreset::Level0;
+                    SetupDirectionalCascade(View, Light, mSettings, SplitNear, std::max(SplitNear + MinimumCascadeSpan, ProjectionFar), Resolution, FarCascade, Map, Tile.mDirectionalCull.emplace(), Tile.mDepthConstants);
+                    Map.mCascade = {SplitNear, ProjectionFar, SplitFar, FadeStart};
+                } else {
+                    const Core::TStaticArray<FVector, 6> Directions{{{1.0f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f}}};
+                    const FVector Direction{Light.mType == Engine::ELightType::Point ? Directions[Face] : Light.mDirection};
+                    const Core::FLength NearPlane{std::min(0.05_m, Light.mAttenuationRadius * 0.01f)};
+                    const Core::FAngle FieldOfView{Light.mType == Engine::ELightType::Point ? 90_deg : std::clamp(Light.mOuterConeAngle * 2.0f, 1_deg, 179_deg)};
+
+                    Map.mViewProjection = FMatrix::LookTo(Light.mPosition, Direction, LightUp(Direction)) * FMatrix::Perspective(FieldOfView, 1.0f, NearPlane, Light.mAttenuationRadius);
+                    Map.mSoftness = {Light.mShadowSourceRadius.GetBase(), 0.5f / Core::Math::Tan(FieldOfView * 0.5f), NearPlane.GetBase(), Light.mAttenuationRadius.GetBase()};
+                }
+
+                mMaps.push_back(Map);
+                mTileDepths.push_back(std::move(Tile));
+                mTiles.push_back({Light.mId, {static_cast<float>(Block.mX) / AtlasSize, static_cast<float>(Block.mY) / AtlasSize, static_cast<float>(Block.mSize) / AtlasSize, static_cast<float>(Block.mSize) / AtlasSize}, Face, Resolution});
+
+                Stats.mShadowAllocatedBytes += static_cast<std::size_t>(Block.mSize) * Block.mSize * 4;
+            }
+
+            if (AutomaticBias) {
+                for (Index_t Index{FirstMap}; Index < mMaps.size(); ++Index) {
+                    const Renderer::FGpuShadow& Map{mMaps[Index]};
+                    FTileDepth& Tile{mTileDepths[Index]};
+                    Tile.mBiasPreset = SelectDepthBiasPreset(Map, mTiles[Index].mResolution);
+                    Tile.mSlopeBiasPreset = SelectSlopeBiasPreset(Map, mSettings);
+                }
+            }
+        }
+
+        Stats.mShadowMaps = static_cast<Uint32>(mMaps.size());
+    }
+
+    /**
+     * @brief 구성한 그림자 맵의 샘플링 정보를 GPU 구조화 버퍼에 업로드합니다.
+     */
+    bool Renderer::FShadowResources::Upload(ID3D11Device* Device, ID3D11DeviceContext* Context) {
+        Core::FString Error{};
+
+        // 그림자 맵이 없어도 셰이더가 읽을 뷰가 있어야 하므로 최소 한 칸을 확보합니다.
+        if (!mShadowBuffer.Reserve(Device, std::max<Uint64>(mMaps.size(), 1), Error)) {
+            return false;
+        }
+
+        return mMaps.empty() || mShadowBuffer.Upload(Context, mMaps, Error);
+    }
+
+    /**
+     * @brief 현재 뷰에 필요한 광원별 그림자 타일과 행렬을 구성하고 샘플링 정보를 업로드합니다.
+     */
+    bool Renderer::FShadowResources::Prepare(ID3D11Device* Device, ID3D11DeviceContext* Context, const Renderer::FScene& Scene, const Engine::FSceneViewFamily& Family, const RenderCore::FShadowSettings& Settings, RenderCore::FRenderStats& Stats) {
+        Unbind(Context);
+
+        mSettings = Settings;
+        mEnabled = false;
+        mMaps.clear();
+        mTileDepths.clear();
+        mTiles.clear();
+        mLightRanges.assign(Scene.GetLights().size(), {});
+
+        if (mSampler == nullptr) {
+            D3D11_SAMPLER_DESC Sampler{};
+            Sampler.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT;
+            Sampler.AddressU = D3D11_TEXTURE_ADDRESS_CLAMP;
+            Sampler.AddressV = D3D11_TEXTURE_ADDRESS_CLAMP;
+            Sampler.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
+            Sampler.ComparisonFunc = D3D11_COMPARISON_LESS_EQUAL;
+            Sampler.MaxLOD = D3D11_FLOAT32_MAX;
+
+            if (FAILED(Device->CreateSamplerState(&Sampler, mSampler.GetAddressOf()))) {
+                return false;
+            }
+        }
+
+        Core::FString DepthBufferError{};
+        if (!mDepthBuffer.IsCreated() && !mDepthBuffer.Create(Device, DepthBufferError)) {
+            return false;
+        }
+
+        Stats.mDirectionalLights = 0;
+        Stats.mPointLights = 0;
+        Stats.mSpotLights = 0;
+        Stats.mShadowMaps = 0;
+        Stats.mShadowDrawCalls = 0;
+        Stats.mShadowAllocatedBytes = 0;
+        Stats.mShadowDroppedLights = 0;
+        Stats.mShadowReducedLights = 0;
+        Stats.mShadowSkippedLights = 0;
+        Stats.mShadowCachedTiles = 0;
+
+        for (const Engine::FLightSceneProxy& Light : Scene.GetLights()) {
+            if (Light.mVisible && Light.mIntensity > 0.0f) {
+                Stats.mDirectionalLights += Light.mType == Engine::ELightType::Directional;
+                Stats.mPointLights += Light.mType == Engine::ELightType::Point;
+                Stats.mSpotLights += Light.mType == Engine::ELightType::Spot;
+            }
+        }
+
+        const bool SupportsShadows{Family.mViewMode == Engine::EViewMode::Lit_Lambert || Family.mViewMode == Engine::EViewMode::Lit_Phong};
+
+        if (SupportsShadows && Family.mShowFlags.mShadows && Family.mShowFlags.mPrimitives) {
+            Build(Scene, Family, Stats);
+        }
+
+        if (mMaps.empty()) {
+            Stats.mShadowAtlasBytes = mAtlas != nullptr ? mAtlas->GetResourceBytes() + mPreview->GetResourceBytes() : 0;
+
+            return true;
+        }
+
+        if (!CreateResources(Device) || !Upload(Device, Context)) {
+            mMaps.clear();
+            mTileDepths.clear();
+            mTiles.clear();
+            mLightRanges.assign(Scene.GetLights().size(), {});
+
+            return false;
+        }
+
+        Stats.mShadowAtlasBytes = mAtlas->GetResourceBytes() + mPreview->GetResourceBytes();
+        mSceneIdentity = Scene.GetIdentity();
+        mCasterRevision = Scene.GetCasterRevision();
+
+        return true;
+    }
+
+    /**
+     * @brief 타일 캐시의 프레임을 진행하고 오래 쓰지 않은 항목을 제거합니다.
+     */
+    void Renderer::FShadowResources::BeginFrame() {
+        mTileCache.BeginFrame();
+    }
+
+    const FDirectionalShadowCull* FShadowResources::GetDirectionalShadowCull(Index_t Index) const {
+        const auto& Cull{mTileDepths[Index].mDirectionalCull};
+        return Cull.has_value() ? &*Cull : nullptr;
+    }
+
+    void FShadowResources::BindDepth(ID3D11DeviceContext* Context, Index_t Index) const {
+        mDepthBuffer.Update(Context, mTileDepths[Index].mDepthConstants);
+        mDepthBuffer.Bind(Context, RenderCore::EShaderStage::Vertex, 4);
+    }
+
+    void FShadowResources::UnbindDepth(ID3D11DeviceContext* Context) const {
+        mDepthBuffer.Unbind(Context, RenderCore::EShaderStage::Vertex, 4);
+    }
+
+    Uint32 FShadowResources::GetDirectionalShadowStart() const {
+        return mEnabled ? mDirectionalShadowStart : 0;
+    }
+
+    Uint32 FShadowResources::GetDirectionalShadowCount() const {
+        return mEnabled ? mDirectionalShadowCount : 0;
+    }
+
+    const FVector& FShadowResources::GetDirectionalShadowDirection() const {
+        return mDirectionalShadowDirection;
+    }
+
+    /**
+     * @brief 그림자 맵 하나의 깊이 내용을 결정하는 현재 입력 스탬프를 만듭니다.
+     */
+    Renderer::FShadowTileStamp Renderer::FShadowResources::MakeTileStamp(Index_t Index, Uint64 DepthShaderRevision, Core::FRevision LandscapeLodRevision) const {
+        const FTileDepth& Tile{mTileDepths[Index]};
+
+        return {Tile.mBlock, mMaps[Index].mViewProjection, mCasterRevision, DepthShaderRevision, Tile.mBiasPreset, Tile.mSlopeBiasPreset, LandscapeLodRevision};
+    }
+
+    /**
+     * @brief 아틀라스 타일이 이미 같은 입력으로 그려져 있는지 검사합니다.
+     */
+    bool Renderer::FShadowResources::IsTileCurrent(Index_t Index, const Renderer::FShadowTileStamp& Stamp) {
+        return mSettings.mCacheWholeSceneShadows && !mTileDepths[Index].mDirectionalCull.has_value() && mTileCache.Find(MakeTileKey(Index), Stamp) != nullptr;
+    }
+
+    /**
+     * @brief 타일을 다시 그리는 데 성공했음을 기록하고, 같은 아틀라스 영역을 덮어쓰인 다른 항목을 무효화합니다.
+     */
+    void Renderer::FShadowResources::CommitTile(Index_t Index, const Renderer::FShadowTileStamp& Stamp) {
+        const Renderer::FShadowAtlasBlock& Block{Stamp.mBlock};
+        mTileCache.InvalidateIf([&Block](const Renderer::FShadowTileKey&, const Renderer::FShadowTileStamp& Cached) {
+            return Cached.mBlock.Overlaps(Block);
+        });
+        if (!mTileDepths[Index].mDirectionalCull.has_value()) {
+            mTileCache.Commit(MakeTileKey(Index), Stamp, {});
+        }
+
+        mPreviewDirty = true;
+    }
+
+    /**
+     * @brief 그림자 맵 하나의 타일을 지울 아틀라스 영역을 반환합니다.
+     */
+    Renderer::FPassTarget Renderer::FShadowResources::GetClearTarget(Index_t Index) const {
+        const Renderer::FShadowAtlasBlock& Block{mTileDepths[Index].mBlock};
+        Renderer::FPassTarget Target{};
+        Target.mDepth = mAtlas->GetDepthStencilView();
+        Target.mViewport = {static_cast<float>(Block.mX), static_cast<float>(Block.mY), static_cast<float>(Block.mSize), static_cast<float>(Block.mSize), 0.0f, 1.0f};
+        Target.mScissor = D3D11_RECT{static_cast<LONG>(Block.mX), static_cast<LONG>(Block.mY), static_cast<LONG>(Block.mX + Block.mSize), static_cast<LONG>(Block.mY + Block.mSize)};
+
+        return Target;
+    }
+
+    /**
+     * @brief 그림자 맵 하나를 타일 캐시에서 구분하는 키를 만듭니다.
+     */
+    Renderer::FShadowTileKey Renderer::FShadowResources::MakeTileKey(Index_t Index) const {
+        return {mSceneIdentity, mTiles[Index].mLightId, mTiles[Index].mFace};
+    }
+
+    /**
+     * @brief 깊이 패스가 끝난 아틀라스로 장면 패스의 그림자 샘플링을 활성화합니다.
+     */
+    void Renderer::FShadowResources::Finish(ID3D11DeviceContext* Context, const Engine::FSceneViewFamily& Family) {
+        if (mMaps.empty()) {
+            return;
+        }
+
+        Context->OMSetRenderTargets(0, nullptr, nullptr);
+
+        const Core::TStaticArray<FVector4, 3> ViewData{{{Family.mView.mLocation, 0.0f}, {Family.mView.mForward, 0.0f}, {static_cast<float>(mSettings.mFilter), static_cast<float>(mSettings.mPCFSize / 2), mSettings.mPCSSMaxFilterTexels, 0.0f}}};
+
+        mViewBuffer.Update(Context, ViewData);
+        mEnabled = true;
+    }
+
+    /**
+     * @brief Prepare가 구성한 그림자 맵 목록을 반환합니다.
+     */
+    std::span<const Renderer::FGpuShadow> Renderer::FShadowResources::GetMaps() const {
+        return mMaps;
+    }
+
+    /**
+     * @brief 그림자 맵 하나의 깊이를 기록할 아틀라스 타일 타깃을 반환합니다.
+     */
+    Renderer::FPassTarget Renderer::FShadowResources::GetTarget(Index_t Index) const {
+        const FVector4& Rectangle{mMaps[Index].mAtlasRectangle};
+        Renderer::FPassTarget Target{};
+        Target.mDepth = mAtlas->GetDepthStencilView();
+        Target.mViewport = {Rectangle.x * AtlasSize, Rectangle.y * AtlasSize, Rectangle.z * AtlasSize, Rectangle.w * AtlasSize, 0.0f, 1.0f};
+        Target.mScissor = D3D11_RECT{static_cast<LONG>(Target.mViewport.TopLeftX), static_cast<LONG>(Target.mViewport.TopLeftY), static_cast<LONG>(Target.mViewport.TopLeftX + Target.mViewport.Width), static_cast<LONG>(Target.mViewport.TopLeftY + Target.mViewport.Height)};
+
+        return Target;
+    }
+
+    /**
+     * @brief 깊이 아틀라스를 색상 미리보기 텍스처로 변환합니다.
+     */
+    void Renderer::FShadowResources::RenderPreview(ID3D11DeviceContext* Context) {
+        ID3D11RenderTargetView* Target{mPreview->GetRenderTargetView()};
+
+        Context->OMSetRenderTargets(1, &Target, nullptr);
+        Context->OMSetDepthStencilState(mPreviewDepthState.Get(), 0);
+
+        const D3D11_VIEWPORT Viewport{0.0f, 0.0f, 2048.0f, 2048.0f, 0.0f, 1.0f};
+        const D3D11_RECT Scissor{0, 0, 2048, 2048};
+
+        Context->RSSetViewports(1, &Viewport);
+        Context->RSSetScissorRects(1, &Scissor);
+        Context->RSSetState(nullptr);
+        Context->IASetInputLayout(nullptr);
+        Context->VSSetShader(mPreviewVertexShader.Get(), nullptr, 0);
+        Context->PSSetShader(mPreviewPixelShader.Get(), nullptr, 0);
+
+        ID3D11ShaderResourceView* Atlas{mAtlas->GetShaderResourceView()};
+
+        Context->PSSetShaderResources(5, 1, &Atlas);
+        Context->Draw(3, 0);
+
+        ID3D11ShaderResourceView* Empty{};
+
+        Context->PSSetShaderResources(5, 1, &Empty);
+        Context->OMSetRenderTargets(0, nullptr, nullptr);
+    }
+
+    /**
+     * @brief 그림자 아틀라스와 샘플링 정보의 셰이더 바인딩을 설정합니다.
+     */
+    void Renderer::FShadowResources::Bind(ID3D11DeviceContext* Context) const {
+        ID3D11ShaderResourceView* Atlas{mEnabled ? mAtlas->GetShaderResourceView() : nullptr};
+
+        Context->PSSetShaderResources(5, 1, &Atlas);
+
+        if (mEnabled) {
+            mShadowBuffer.Bind(Context, RenderCore::EShaderStage::Pixel, 6);
+        } else {
+            mShadowBuffer.Unbind(Context, RenderCore::EShaderStage::Pixel, 6);
+        }
+
+        ID3D11SamplerState* Sampler{mSampler.Get()};
+
+        Context->PSSetSamplers(1, 1, &Sampler);
+        mViewBuffer.Bind(Context, RenderCore::EShaderStage::Pixel, 4);
+    }
+
+    /**
+     * @brief 그림자 아틀라스와 샘플링 정보의 셰이더 바인딩을 해제합니다.
+     */
+    void Renderer::FShadowResources::Unbind(ID3D11DeviceContext* Context) const {
+        ID3D11ShaderResourceView* Empty{};
+
+        Context->PSSetShaderResources(5, 1, &Empty);
+        mShadowBuffer.Unbind(Context, RenderCore::EShaderStage::Pixel, 6);
+    }
+
+    /**
+     * @brief 원본 광원별 그림자 맵 구간을 반환합니다.
+     */
+    const Core::TArray<Core::TStaticArray<Uint32, 2>>& Renderer::FShadowResources::GetLightRanges() const {
+        return mLightRanges;
+    }
+
+    /**
+     * @brief 현재 그림자 아틀라스의 미리보기와 타일 정보를 반환합니다.
+     */
+    RenderCore::FShadowAtlasView Renderer::FShadowResources::GetView() {
+        mPreviewRequested = mPreviewRequested || mEnabled;
+
+        return {mEnabled && mPreview != nullptr ? mPreview->GetShaderResourceView() : nullptr, AtlasSize, mTiles, mEnabled ? mAtlas->GetShaderResourceView() : nullptr};
+    }
+
+    /**
+     * @brief 요청된 그림자 아틀라스 미리보기를 현재 깊이 자원에서 갱신합니다.
+     */
+    void Renderer::FShadowResources::UpdatePreview(ID3D11DeviceContext* Context) {
+        if (mPreviewRequested && mPreviewDirty && mPreview != nullptr) {
+            RenderPreview(Context);
+
+            mPreviewDirty = false;
+        }
+
+        mPreviewRequested = false;
+    }
+
+}
