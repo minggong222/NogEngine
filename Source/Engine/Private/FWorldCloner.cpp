@@ -164,6 +164,7 @@ namespace Engine {
 
         Core::TArray<Uint8> Bytes{};
         Serialization::FMemoryArchive Writer{Bytes};
+        // 원본 GUID로 월드 내부 참조를 저장한 뒤 읽을 때 복제본 GUID로 연결합니다.
         Writer.SetObjectGuidRemapping(&Remapping);
         Engine::FWorldSerializer::Serialize(Writer, Source);
 

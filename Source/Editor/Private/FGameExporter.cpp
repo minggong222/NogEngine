@@ -83,6 +83,7 @@ namespace Editor {
                 return false;
             }
 
+            // 패키지의 실행 진입점은 현재 편집 중인 씬이 아니라 프로젝트의 StartupScene입니다.
             const auto ScenePath{Project.GetAssets()->ResolvePath(Core::FilePath::FromUtf8(Project.GetStartupScene()), Error)};
             const auto Scene{ScenePath.empty() ? nullptr : Engine::FSceneSerializer::Load(ScenePath, Error, Project.GetAssets(), Engine::EWorldType::Game)};
 
