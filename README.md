@@ -1,6 +1,6 @@
 # NogEngine
 
-[minggong222](https://github.com/minggong222) · 크래프톤 정글 Game Tech Lab
+[minggong222](https://github.com/minggong222) · 크래프톤 정글 Game Tech Lab 4기
 
 **게임 엔진·그래픽스 개발 포트폴리오**
 
