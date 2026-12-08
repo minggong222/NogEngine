@@ -43,7 +43,7 @@ C++20 · Direct3D 11 · Windows x64
 | [12주차](Docs/Weekly-Notes.md#w12-파티클과-크래시-진단) | Dance of the Dust | 이미터 모듈 · 반투명 합성 · 크래시 진단 | [week12team3](https://github.com/Kimyoungkyun-jg/week12team3) |
 | [13주차](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) | DOF2 | 물리 관절 · 래그돌 · 차량 · 피사계 심도 | [Week13_Team3](https://github.com/bigeaglesman/Week13_Team3) |
 | [14주차](Docs/Weekly-Notes.md#w14-지형과-내비게이션) | Walk This Way | 높이맵 지형 · NavMesh · 경로 추종 | [Techlab4_Week14_Team3](https://github.com/akghxhs55/Techlab4_Week14_Team3) |
-| [15주차](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) | The stage is set. Let the game begin! | 시작 씬 · 게임 루프 · UI · 패키징 | [Techlab4_Week15_Team2](https://github.com/minggong222/Techlab4_Week15_Team2) (접근 확인 필요) |
+| [15주차](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) | The stage is set. Let the game begin! | 시작 씬 · 게임 루프 · UI · 패키징 | [Techlab4_Week15_Team2](https://github.com/minggong222/Techlab4_Week15_Team2) 🔒 |
 
 ## 기술별 바로가기
 
