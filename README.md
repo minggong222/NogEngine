@@ -2,9 +2,9 @@
 
 **크래프톤 정글 Game Tech Lab · C++20 · Direct3D 11 · Windows x64**
 
-NogEngine은 씬 편집부터 에디터 내 플레이와 독립 실행까지 이어지는 게임 엔진입니다. 게임 루프와 3D 좌표계부터 렌더링, 애니메이션, 물리, 지형까지 **W01–W15 및 확장 과제 4개**를 현재 모듈과 연결해 살펴볼 수 있습니다.
+NogEngine은 씬 편집부터 에디터 내 플레이와 독립 실행까지 이어지는 게임 엔진입니다. 게임 루프와 3D 좌표계부터 렌더링, 애니메이션, 물리, 지형까지 **W01–W15와 확장 주차 W06+·W09+·W10+**를 현재 모듈과 연결해 살펴볼 수 있습니다.
 
-[주차별 목차](#주차별-목차) · [Nog 문서](#nog-문서) · [W15+ 기술 문서](#w15-기술-문서) · [빌드와 실행](#빌드와-실행)
+[주차별 목차](#주차별-목차) · [Nog 문서](#nog-문서) · [빌드와 실행](#빌드와-실행)
 
 ## 주요 기술 한눈에 보기
 
@@ -14,33 +14,32 @@ NogEngine은 씬 편집부터 에디터 내 플레이와 독립 실행까지 이
 | 렌더링·최적화 | 메시 피킹, 깊이·높이 안개, 조명, 섀도 맵, G-buffer 데칼 | [W05](Docs/Weekly-Notes.md#w05-대량-메시-성능과-피킹) · [W07](Docs/Weekly-Notes.md#w07-forward-조명과-노멀-맵) · [W10+](Docs/Weekly-Notes.md#w10-투영-데칼) |
 | 콘텐츠·애니메이션 | FBX 메시·본 임포트, 스키닝, Blend Space와 애니메이션 그래프 | [W10](Docs/Weekly-Notes.md#w10-fbx와-cpu-스키닝) · [W11](Docs/Weekly-Notes.md#w11-본-애니메이션과-gpu-스키닝) |
 | 파티클·물리·이동 | 모듈형 파티클, PhysX 강체와 차량, 지형과 Recast 경로 탐색 | [W12](Docs/Weekly-Notes.md#w12-파티클과-크래시-진단) · [W13](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) · [W14](Docs/Weekly-Notes.md#w14-지형과-내비게이션) |
-| 게임·배포 | Lua 런타임, 카메라 연출, 프로젝트 패키징과 독립 실행 | [W09](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) · [W09+](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) · [W15+](Docs/W15-Plus.md) |
+| 게임·배포 | Lua 런타임, 카메라 연출, 프로젝트 패키징과 독립 실행 | [W09](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) · [W09+](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) · [W15](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) |
 
 ## 주차별 목차
 
-주차를 누르면 개념 해설, 과제의 요구사항, 구현 예제를 볼 수 있습니다. **관련 구현** 열은 현재 NogEngine에서 해당 개념을 읽기 시작할 위치입니다. 과제와 현재 구현 사이의 차이는 주차별 노트에서 설명합니다. [전체 개념 노트](Docs/Weekly-Notes.md)
+**주차**에서 개념 해설과 구현 예제를, **원본 저장소**에서 당시 프로젝트를 볼 수 있습니다. **NogEngine 코드**는 현재 엔진에서 해당 기능을 살펴볼 위치입니다. [전체 개념 노트](Docs/Weekly-Notes.md)
 
-| 주차 | 학습 주제 | 핵심 개념 | 관련 구현 |
-| --- | --- | --- | --- |
-| [W01](Docs/Weekly-Notes.md#w01-게임-테크랩-입성) | 첫 게임과 독립 실행 | 입력 상태, 델타 타임, 게임 루프와 재시작 | [게임 실행 루프](Source/Game/FGameApplication.cpp) |
-| [W02](Docs/Weekly-Notes.md#w02-2d에서-3d로) | 3D 엔진의 기초 | Local → World → View → Clip → NDC → Screen, 액터와 Transform 기즈모 | [행렬](Source/Core/Private/Math/FMatrix.cpp) · [기즈모](Source/Editor/Private/FGizmoCore.cpp) |
-| [W03](Docs/Weekly-Notes.md#w03-텍스처와-와이어프레임) | 텍스처와 디버그 표현 | UV, 아틀라스, 빌보드, 와이어프레임과 씬 저장 | [텍스처 에셋](Source/Asset/Private/FTextureAssetData.cpp) · [씬 직렬화](Source/Engine/Private/SceneSerializer.cpp) |
-| [W04](Docs/Weekly-Notes.md#w04-obj-정적-메시와-다중-뷰포트) | OBJ와 에디터 뷰포트 | 정적 메시, 재질 슬롯, 다중 뷰포트, 원근·직교 투영 | [OBJ 뷰어](Source/App/FObjViewerApplication.cpp) · [뷰포트](Source/Editor/Private/FEditorViewportClient.cpp) |
-| [W05](Docs/Weekly-Notes.md#w05-대량-메시-성능과-피킹) | 대량 메시와 선택 | 프로파일링, 가시성 판정, 레이 피킹과 후보 축소 | [메시 피킹](Source/Engine/Private/MeshPicking.cpp) |
-| [W06](Docs/Weekly-Notes.md#w06-에디터-월드와-pie) | 에디터 월드와 PIE | 편집 월드와 실행 월드, 복제와 참조 재매핑 | [PIE 세션](Source/Editor/Private/FPlayInEditorSession.cpp) · [월드 복제](Source/Engine/Private/FWorldCloner.cpp) |
-| [W06+](Docs/Weekly-Notes.md#w06-깊이-안개와-후처리) | 깊이 안개와 후처리 | 깊이 복원, 높이 안개, 화면 공간 합성 | [높이 안개](Source/Engine/Private/FHeightFogSceneProxy.cpp) · [후처리 셰이더](Engine/Shaders/PostProcess.hlsl) |
-| [W07](Docs/Weekly-Notes.md#w07-forward-조명과-노멀-맵) | Forward 조명과 노멀 맵 | 광원 감쇠, 탠전트 공간, 셰이더 바인딩 | [조명 리소스](Source/Renderer/Private/FLightingResources.cpp) · [셰이더 컴파일러](Source/RenderCore/Private/Shader/FShaderCompiler.cpp) |
-| [W08](Docs/Weekly-Notes.md#w08-섀도-맵과-필터링) | 섀도 맵과 필터링 | 광원 공간 깊이, 깊이 바이어스, 그림자 샘플링 | [그림자 패스](Source/Renderer/Private/FShadowDepthPass.cpp) · [그림자 샘플링](Engine/Shaders/ShadowSampling.hlsli) |
-| [W09](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) | Lua 게임잼 | 스크립트 수명, 이벤트 바인딩, 게임 상태 | [Lua 런타임](Source/Engine/Private/FLuaRuntime.cpp) |
-| [W09+](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) | 시네마틱과 타격감 | 타임라인과 카메라 컷, 카메라 셰이크, 시간 제어 | [레벨 시퀀스](Source/Asset/Private/Sequence/ULevelSequence.cpp) · [카메라 셰이크](Source/Engine/Private/UCameraShakeModifier.cpp) |
-| [W10](Docs/Weekly-Notes.md#w10-fbx와-cpu-스키닝) | FBX와 CPU 스키닝 | 좌표계 변환, 본 계층, 바인드 포즈와 정점 가중치 | [FBX 임포터](Source/Asset/Private/Import/FFBXImporter.cpp) · [스켈레탈 메시](Source/Engine/Private/Component/USkeletalMeshComponent.cpp) |
-| [W10+](Docs/Weekly-Notes.md#w10-투영-데칼) | 투영 데칼 | 깊이에서 위치 복원, 데칼 로컬 공간, G-buffer 합성 | [데칼 패스](Source/Renderer/Private/FDecalPass.cpp) · [데칼 셰이더](Engine/Shaders/Decal.hlsl) |
-| [W11](Docs/Weekly-Notes.md#w11-본-애니메이션과-gpu-스키닝) | 본 애니메이션과 GPU 스키닝 | 포즈 보간·블렌딩, 상태 머신, 본 행렬 | [애니메이션 그래프](Source/Engine/Private/Animation/UAnimGraphInstance.cpp) · [스키닝 셰이더](Engine/Shaders/Skinning.hlsl) |
-| [W12](Docs/Weekly-Notes.md#w12-파티클과-크래시-진단) | 파티클과 크래시 진단 | 생성·갱신·소멸, 이미터 모듈, 반투명 합성, 콜 스택 | [파티클 모듈](Source/Engine/Private/Particles/Module) · [파티클 렌더러](Source/Renderer/Private/FParticleRenderer.cpp) |
-| [W13](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) | 물리 자유도와 피사계 심도 | 관절과 래그돌, 차량, 초점 거리와 조리개 | [강체 시뮬레이션](Source/PhysicsRuntime/Private/FRigidBodySimulation.cpp) · [DOF 셰이더](Engine/Shaders/DepthOfField.hlsl) |
-| [W14](Docs/Weekly-Notes.md#w14-지형과-내비게이션) | 지형과 내비게이션 | 높이맵, NavMesh 생성, 경로 탐색과 추종 | [Recast/Detour 통합](Source/Engine/Private/Navigation) |
-| [W15](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) | 자체 엔진으로 게임 완성 | 시작 씬, 플레이 루프, UI와 독립 실행 검증 | [게임 초기화와 실행](Source/Game/FGameApplication.cpp) |
-| [W15+](Docs/Weekly-Notes.md#w15-문서화와-저장소-정리) | 문서화와 저장소 정리 | 계층과 실행 흐름, 주석, 브랜치·태그, Hard Forking과 제출 | [NogEngine 기술 문서](Docs/W15-Plus.md) |
+| 주차 | 학습 주제 | 핵심 개념 | 원본 저장소 | NogEngine 코드 |
+| --- | --- | --- | --- | --- |
+| [W01](Docs/Weekly-Notes.md#w01-게임-테크랩-입성) | 첫 게임과 독립 실행 | 입력 상태, 델타 타임, 게임 루프와 재시작 | [TheLastCircle](https://github.com/JungleTechLabWeek1CLK/TheLastCircle) | [게임 실행 루프](Source/Game/FGameApplication.cpp) |
+| [W02](Docs/Weekly-Notes.md#w02-2d에서-3d로) | 3D 엔진의 기초 | Local → World → View → Clip → NDC → Screen, 액터와 Transform 기즈모 | [Week2](https://github.com/TechLabWeek2/Week2) | [행렬](Source/Core/Private/Math/FMatrix.cpp) · [기즈모](Source/Editor/Private/FGizmoCore.cpp) |
+| [W03](Docs/Weekly-Notes.md#w03-텍스처와-와이어프레임) | 텍스처와 디버그 표현 | UV, 아틀라스, 빌보드, 와이어프레임과 씬 저장 | [Macaw · Develop](https://github.com/Hminnim/Macaw/tree/Develop) | [텍스처 에셋](Source/Asset/Private/FTextureAssetData.cpp) · [씬 직렬화](Source/Engine/Private/SceneSerializer.cpp) |
+| [W04](Docs/Weekly-Notes.md#w04-obj-정적-메시와-다중-뷰포트) | OBJ와 에디터 뷰포트 | 정적 메시, 재질 슬롯, 다중 뷰포트, 원근·직교 투영 | [Week4](https://github.com/grukall/Week4) (비공개) | [OBJ 뷰어](Source/App/FObjViewerApplication.cpp) · [뷰포트](Source/Editor/Private/FEditorViewportClient.cpp) |
+| [W05](Docs/Weekly-Notes.md#w05-대량-메시-성능과-피킹) | 대량 메시와 선택 | 프로파일링, 가시성 판정, 레이 피킹과 후보 축소 | [GameTechLabWeek5](https://github.com/tiresomenist/GameTechLabWeek5) | [메시 피킹](Source/Engine/Private/MeshPicking.cpp) |
+| [W06](Docs/Weekly-Notes.md#w06-에디터-월드와-pie) | 에디터 월드와 PIE | 편집 월드와 실행 월드, 복제와 참조 재매핑 | [week6_team2](https://github.com/dlrudgh07/week6_team2) | [PIE 세션](Source/Editor/Private/FPlayInEditorSession.cpp) · [월드 복제](Source/Engine/Private/FWorldCloner.cpp) |
+| [W06+](Docs/Weekly-Notes.md#w06-깊이-안개와-후처리) | 깊이 안개와 후처리 | 깊이 복원, 높이 안개, 화면 공간 합성 | [feat-fog](https://github.com/dlrudgh07/week6_team2/tree/feat-fog) | [높이 안개](Source/Engine/Private/FHeightFogSceneProxy.cpp) · [후처리 셰이더](Engine/Shaders/PostProcess.hlsl) |
+| [W07](Docs/Weekly-Notes.md#w07-forward-조명과-노멀-맵) | Forward 조명과 노멀 맵 | 광원 감쇠, 탠전트 공간, 셰이더 바인딩 | [week7_team6](https://github.com/minggong222/week7_team6) | [조명 리소스](Source/Renderer/Private/FLightingResources.cpp) · [셰이더 컴파일러](Source/RenderCore/Private/Shader/FShaderCompiler.cpp) |
+| [W08](Docs/Weekly-Notes.md#w08-섀도-맵과-필터링) | 섀도 맵과 필터링 | 광원 공간 깊이, 깊이 바이어스, 그림자 샘플링 | [week8team7](https://github.com/Kimyoungkyun-jg/week8team7) | [그림자 패스](Source/Renderer/Private/FShadowDepthPass.cpp) · [그림자 샘플링](Engine/Shaders/ShadowSampling.hlsli) |
+| [W09](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) | Lua 게임잼 | 스크립트 수명, 이벤트 바인딩, 게임 상태 | [week9team6](https://github.com/minggong222/week9team6) | [Lua 런타임](Source/Engine/Private/FLuaRuntime.cpp) |
+| [W09+](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) | 시네마틱과 타격감 | 타임라인과 카메라 컷, 카메라 셰이크, 시간 제어 | [Juice](https://github.com/minggong222/week9team6/tree/Juice) | [레벨 시퀀스](Source/Asset/Private/Sequence/ULevelSequence.cpp) · [카메라 셰이크](Source/Engine/Private/UCameraShakeModifier.cpp) |
+| [W10](Docs/Weekly-Notes.md#w10-fbx와-cpu-스키닝) | FBX와 CPU 스키닝 | 좌표계 변환, 본 계층, 바인드 포즈와 정점 가중치 | [Week10_Team01](https://github.com/HyeokJo/Week10_Team01) | [FBX 임포터](Source/Asset/Private/Import/FFBXImporter.cpp) · [스켈레탈 메시](Source/Engine/Private/Component/USkeletalMeshComponent.cpp) |
+| [W10+](Docs/Weekly-Notes.md#w10-투영-데칼) | 투영 데칼 | 깊이에서 위치 복원, 데칼 로컬 공간, G-buffer 합성 | [Decal](https://github.com/HyeokJo/Week10_Team01/tree/Decal) | [데칼 패스](Source/Renderer/Private/FDecalPass.cpp) · [데칼 셰이더](Engine/Shaders/Decal.hlsl) |
+| [W11](Docs/Weekly-Notes.md#w11-본-애니메이션과-gpu-스키닝) | 본 애니메이션과 GPU 스키닝 | 포즈 보간·블렌딩, 상태 머신, 본 행렬 | [GameTechLabWeek11](https://github.com/songkuk1/GameTechLabWeek11) | [애니메이션 그래프](Source/Engine/Private/Animation/UAnimGraphInstance.cpp) · [스키닝 셰이더](Engine/Shaders/Skinning.hlsl) |
+| [W12](Docs/Weekly-Notes.md#w12-파티클과-크래시-진단) | 파티클과 크래시 진단 | 생성·갱신·소멸, 이미터 모듈, 반투명 합성, 콜 스택 | [week12team3](https://github.com/Kimyoungkyun-jg/week12team3) | [파티클 모듈](Source/Engine/Private/Particles/Module) · [파티클 렌더러](Source/Renderer/Private/FParticleRenderer.cpp) |
+| [W13](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) | 물리 자유도와 피사계 심도 | 관절과 래그돌, 차량, 초점 거리와 조리개 | [Week13_Team3](https://github.com/bigeaglesman/Week13_Team3) | [강체 시뮬레이션](Source/PhysicsRuntime/Private/FRigidBodySimulation.cpp) · [DOF 셰이더](Engine/Shaders/DepthOfField.hlsl) |
+| [W14](Docs/Weekly-Notes.md#w14-지형과-내비게이션) | 지형과 내비게이션 | 높이맵, NavMesh 생성, 경로 탐색과 추종 | [Techlab4_Week14_Team3](https://github.com/akghxhs55/Techlab4_Week14_Team3) | [Recast/Detour 통합](Source/Engine/Private/Navigation) |
+| [W15](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) | 자체 엔진으로 게임 완성 | 시작 씬, 플레이 루프, UI와 독립 실행 검증 | [Techlab4_Week15_Team2](https://github.com/minggong222/Techlab4_Week15_Team2) (접근 확인 필요) | [게임 초기화와 실행](Source/Game/FGameApplication.cpp) |
 
 ## 기술별 바로가기
 
@@ -77,30 +76,6 @@ flowchart LR
 ```powershell
 pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools
 ```
-
-## W15+ 기술 문서
-
-### 객체 수명과 씬 저장
-
-`UEngine → FWorldContext → UWorld → ULevel → AActor → UActorComponent` 순으로 객체를 소유합니다. `FObjectRegistry`는 슬롯과 세대를 확인해 삭제된 객체의 핸들이 재사용된 슬롯을 가리키지 않게 합니다. 씬은 `.nasset`에 장면 데이터를 저장하고 GUID로 객체 간 참조를 복원합니다. `NogHeaderTool`은 `UCLASS`와 `UPROPERTY` 선언을 읽어 리플렉션 등록 코드를 생성합니다. [객체 레지스트리](Source/CoreUObject/Private/FObjectRegistry.cpp) · [씬 직렬화](Source/Engine/Private/SceneSerializer.cpp)
-
-### 에디터에서 실행하고 패키징하기
-
-1. `.nproject`에서 `StartupScene`을 지정하고 씬을 저장합니다.
-2. **Play** 또는 **Simulate**로 실행합니다. 일반 씬은 `FWorldCloner`가 메모리에서 복제하고 GUID 참조를 다시 연결합니다. World Partition 씬은 저장된 씬과 빌드된 셀 매니페스트를 읽습니다.
-3. **Pause → Step → Stop**으로 프레임 진행과 편집 월드 복원을 확인합니다.
-4. **File → Package Project…**에서 빈 폴더를 선택합니다. 패키저는 실행 파일, 프로젝트 설정, 콘텐츠, 셰이더와 런타임 DLL을 모읍니다. 출력 폴더를 저장소 밖에 두고 시작 씬과 게임 입력을 확인합니다. [PIE 세션](Source/Editor/Private/FPlayInEditorSession.cpp) · [패키저](Source/Editor/Private/FGameExporter.cpp)
-
-### 제출 확인
-
-| 항목 | 확인할 내용 |
-| --- | --- |
-| 저장소 | 제출 커밋, 빌드 구성, 실행 방법을 기록합니다. 작업 브랜치와 태그, 피어 리뷰, Hard Forking의 기록 방식은 상세 문서에 정리했습니다. |
-| ZIP | 엔진 빌드와 기술 설명 문서를 묶고, 압축을 푼 위치에서 실행을 확인합니다. |
-| 영상 | 게임 시작, 대표 플레이, 결과 장면을 약 1분에 담습니다. |
-| 제출 | LMS의 WEEK15+ 제출 경로와 마감 시각을 확인하고 ZIP과 영상을 제출합니다. |
-
-[W15+ 기술 문서 전문](Docs/W15-Plus.md) · [W15+ 과제 안내](https://jungle-lms.krafton.com/learning/1861)
 
 ## 빌드와 실행
 
