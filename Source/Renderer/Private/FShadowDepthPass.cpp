@@ -26,6 +26,7 @@ namespace Renderer {
         Description.ScissorEnable = true;
         Description.DepthBiasClamp = 0.005f;
 
+        // 깊이 바이어스는 자기 그림자 얼룩을 줄입니다. 상수 항과 표면 깊이 기울기에 비례하는 항을 별도 프리셋으로 조합합니다.
         for (Index_t DepthLevel{}; DepthLevel < Rasterizers.size(); ++DepthLevel) {
             Description.DepthBias = static_cast<INT>(DepthLevel) * Engine::ShadowDepthBiasStep;
             auto& SlopeRasterizers{Rasterizers[DepthLevel]};

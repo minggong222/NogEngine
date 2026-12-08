@@ -1,3 +1,9 @@
+/**
+ * @file ACharacter.h
+ * @brief 캡슐·스켈레탈 메시·이동 컴포넌트를 묶어 조작 가능한 캐릭터를 구성합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

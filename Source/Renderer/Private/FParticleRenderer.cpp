@@ -1,3 +1,9 @@
+/**
+ * @file FParticleRenderer.cpp
+ * @brief 스프라이트·메시·트레일 파티클의 렌더 데이터와 정렬 순서를 GPU 드로로 변환합니다.
+ * @ingroup Renderer
+ */
+
 #include "FParticleRenderer.h"
 #include "RendererStats.h"
 #include "Asset/UMaterial.h"

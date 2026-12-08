@@ -1,3 +1,9 @@
+/**
+ * @file RecastNavMeshDebugDraw.cpp
+ * @brief Detour 메시의 디버그 선과 폴리곤을 엔진 그리기 인터페이스로 변환합니다.
+ * @ingroup Engine
+ */
+
 #include "Navigation/RecastNavMeshDebugDraw.h"
 
 #include "Engine/FPrimitiveDrawInterface.h"

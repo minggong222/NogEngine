@@ -1,4 +1,5 @@
 ---@meta
+-- 에디터 자동 완성에서 사용할 NogEngine Lua 바인딩의 타입·함수 선언입니다.
 
 ---@class NogVector
 ---@field x number

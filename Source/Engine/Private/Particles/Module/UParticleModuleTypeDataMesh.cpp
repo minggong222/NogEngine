@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleTypeDataMesh.cpp
+ * @brief 입자 메시, 재질 오버라이드와 메시 이미터 인스턴스를 구성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataMesh.h"
 #include "Engine/Particles/FParticleMeshEmitterInstance.h"
 

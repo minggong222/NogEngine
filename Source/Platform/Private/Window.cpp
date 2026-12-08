@@ -597,6 +597,7 @@ namespace Platform {
     LRESULT CALLBACK Platform::FWindowsApplication::WindowProcedure(HWND Window, UINT Message, WPARAM WParam, LPARAM LParam) {
         auto* Application{reinterpret_cast<Platform::FWindowsApplication*>(GetWindowLongPtrW(Window, GWLP_USERDATA))};
 
+        // CreateWindowExW가 반환하기 전에도 메시지가 도착하므로 생성 메시지에서 인스턴스를 창에 연결합니다.
         if (Message == WM_NCCREATE) {
             const auto* Creation{reinterpret_cast<const CREATESTRUCTW*>(LParam)};
 

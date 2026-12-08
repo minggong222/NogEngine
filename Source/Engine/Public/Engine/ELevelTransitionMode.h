@@ -1,3 +1,9 @@
+/**
+ * @file ELevelTransitionMode.h
+ * @brief 레벨 전환 트리거가 사용할 전환 방식을 나타냅니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

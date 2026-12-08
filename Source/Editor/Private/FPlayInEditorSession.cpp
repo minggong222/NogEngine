@@ -279,6 +279,7 @@ namespace Editor {
             return false;
         }
 
+        // 실행 월드의 콜백이 Stop을 호출하면 해당 콜백을 빠져나온 뒤 월드를 제거합니다.
         if (mTransitioning || mEngine->IsDispatching()) {
             mStopRequested = true;
 

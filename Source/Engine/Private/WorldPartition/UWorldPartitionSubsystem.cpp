@@ -1,3 +1,9 @@
+/**
+ * @file UWorldPartitionSubsystem.cpp
+ * @brief 스트리밍 소스를 기준으로 셀 로드와 활성화·언로드를 조정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/UWorldPartitionSubsystem.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/USkeletalMesh.h"
@@ -647,6 +653,7 @@ namespace Engine {
 			return Left->mLastDistanceSquared < Right->mLastDistanceSquared;
 		});
 
+		// 이번 프레임의 시간 예산을 로딩 작업들이 공유합니다. 남은 작업은 다음 Tick에서 이어집니다.
 		double RemainingBudgetMs{static_cast<double>(std::max(0.25f, TotalBudgetMs))};
 
 		for (FRuntimeCell* Cell : LoadingCells) {
@@ -690,6 +697,7 @@ namespace Engine {
 			}
 		}
 
+		// 여러 셀이 동시에 활성화될 수 있으므로 한 번에 등록을 마친 뒤 셀 사이 GUID 참조를 연결합니다.
 		if (AnyActivated) {
 			RebindWorldObjectReferences();
 

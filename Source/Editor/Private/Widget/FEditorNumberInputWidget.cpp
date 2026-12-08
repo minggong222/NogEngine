@@ -1,3 +1,9 @@
+/**
+ * @file FEditorNumberInputWidget.cpp
+ * @brief 숫자 속성의 입력과 드래그 결과를 편집 값으로 변환합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorNumberInputWidget.h"
 
 using namespace Editor;

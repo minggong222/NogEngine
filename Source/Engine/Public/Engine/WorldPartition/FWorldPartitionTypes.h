@@ -1,3 +1,9 @@
+/**
+ * @file FWorldPartitionTypes.h
+ * @brief 셀 좌표, 빌드·스트리밍 상태와 파티션 설정의 공통 데이터 타입입니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Guid.h"

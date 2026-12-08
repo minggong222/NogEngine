@@ -1,3 +1,9 @@
+/**
+ * @file FLanguageServer.cpp
+ * @brief 언어 서버 프로세스의 수명과 파이프를 통한 JSON-RPC 메시지 교환을 관리합니다.
+ * @ingroup NativeIDE
+ */
+
 #include "FLanguageServer.h"
 #include "Core/Types.h"
 

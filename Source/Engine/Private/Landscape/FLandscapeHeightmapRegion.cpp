@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeHeightmapRegion.cpp
+ * @brief 공유 높이 텍스처의 특정 영역에서 타일의 높이 샘플을 읽습니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeHeightmapRegion.h"
 #include "Asset/UTexture2D.h"
 

@@ -1,3 +1,9 @@
+/**
+ * @file UImage.h
+ * @brief 텍스처와 UV 영역, 색을 조합해 런타임 UI 이미지를 표시합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector4.h"

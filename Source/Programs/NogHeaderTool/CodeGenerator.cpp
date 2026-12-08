@@ -181,6 +181,7 @@ namespace HeaderTool {
 
     /**
      * @brief 내용이 바뀐 경우에만 CRLF 줄바꿈으로 파일을 씁니다.
+     * @details 생성 결과가 같으면 수정 시각을 보존하여 해당 파일을 참조하는 번역 단위의 재컴파일을 피합니다.
      */
     void WriteIfChanged(const std::string& Root, const std::string& Path, const std::vector<std::string>& Lines) {
         std::string Text;

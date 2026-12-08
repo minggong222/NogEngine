@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleColorOverLife.cpp
+ * @brief 입자의 정규화 수명으로 색·알파 곡선을 평가합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleColorOverLife.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

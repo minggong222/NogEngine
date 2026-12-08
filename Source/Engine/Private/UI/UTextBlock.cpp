@@ -1,3 +1,9 @@
+/**
+ * @file UTextBlock.cpp
+ * @brief 문자열과 글꼴 표현을 런타임 UI의 텍스트 그리기 명령으로 변환합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UTextBlock.h"
 
 #include <cmath>

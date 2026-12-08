@@ -178,6 +178,7 @@ namespace App {
     bool App::FObjViewerApplication::OpenSource(const std::filesystem::path& Source) {
         std::filesystem::path Target{};
 
+        // OBJ를 엔진 에셋으로 변환한 뒤 임포터가 반환한 경로를 뷰어에 넘겨 일반 메시 에셋 로드 경로를 재사용합니다.
         if (!mAssets->ImportAsset(Source, "Meshes", Target, mError) || !mViewer->Open(Target, mError)) {
             return false;
         }

@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleTypeDataRibbon.cpp
+ * @brief 리본의 점 개수·점 간격·텍스처 타일링과 실행 인스턴스를 설정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataRibbon.h"
 #include "Engine/Particles/FParticleRibbonEmitterInstance.h"
 

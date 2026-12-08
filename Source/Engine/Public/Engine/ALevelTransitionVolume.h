@@ -1,3 +1,9 @@
+/**
+ * @file ALevelTransitionVolume.h
+ * @brief 트리거 진입을 다른 레벨로 전환하는 요청으로 바꿉니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

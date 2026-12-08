@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeWeightmapData.h
+ * @brief 타일의 가중치 텍스처와 머티리얼 레이어에 대응하는 채널 정보를 정의합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Types.h"

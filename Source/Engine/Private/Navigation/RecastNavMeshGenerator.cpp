@@ -1,3 +1,9 @@
+/**
+ * @file RecastNavMeshGenerator.cpp
+ * @brief 월드 충돌 표면을 보행 가능한 타일 폴리곤과 Detour 데이터로 구축합니다.
+ * @ingroup Engine
+ */
+
 #include "Navigation/RecastNavMeshGenerator.h"
 
 #include "Core/Literals/AngleFunctions.h"
@@ -96,8 +102,8 @@ namespace Engine {
 
         std::set<std::pair<int, int>> Tiles{};
 
-        // Recast 좌표계에서 타일 후보를 수집합니다. 
-        // 여러개의 바운드가 하나의 타일 영역을 포함하는 경우 한번만 빌드되도록 합니다. 
+        // Recast 좌표계에서 타일 후보를 수집합니다.
+        // 여러개의 바운드가 하나의 타일 영역을 포함하는 경우 한번만 빌드되도록 합니다.
         if (!CollectTiles(RecastBounds, Settings.mTileWorldSize, Tiles)) {
             Error = "NavMesh bounds exceed the Detour tile coordinate or tile count limits.";
 
@@ -116,7 +122,7 @@ namespace Engine {
             return false;
         }
 
-        
+
         Core::TArray<FRecastGeometry> Geometry{};
         Core::TArray<FRecastHeightField> HeightFields{};
 
@@ -133,11 +139,11 @@ namespace Engine {
         Params.orig[1] = Config.bmin[1];
         Params.tileWidth = Settings.mTileWorldSize;
         Params.tileHeight = Settings.mTileWorldSize;
-        Params.maxTiles = 1 << TileBits; // 최대 타일 개수. 
-        Params.maxPolys = 1 << (TileAndPolyBits - TileBits); // 타일 안의 폴리곤 개수. 
-        // Detour NavMesh 는 22비트를 나눠서 타일 인덱스와 폴리곤 인덱스를 사용함. 
-        // 따라서 타일/인덱스 에 몇비트를 각각 할당하느냐에 따라 타일/폴리곤 최대 개수가 정해짐. 
-        // 현재 우리는 타일 개수를 우선하여 타일 개수에 맞게 비트를 할당하고, 남은 비트에 폴리곤 개수를 할당하도록 설정함. 
+        Params.maxTiles = 1 << TileBits; // 최대 타일 개수.
+        Params.maxPolys = 1 << (TileAndPolyBits - TileBits); // 타일 안의 폴리곤 개수.
+        // Detour NavMesh 는 22비트를 나눠서 타일 인덱스와 폴리곤 인덱스를 사용함.
+        // 따라서 타일/인덱스 에 몇비트를 각각 할당하느냐에 따라 타일/폴리곤 최대 개수가 정해짐.
+        // 현재 우리는 타일 개수를 우선하여 타일 개수에 맞게 비트를 할당하고, 남은 비트에 폴리곤 개수를 할당하도록 설정함.
 
         if (Mesh == nullptr || dtStatusFailed(Mesh->init(&Params))) {
             Error = "Could not initialize the Detour navigation mesh.";
@@ -267,7 +273,7 @@ namespace Engine {
                     continue;
                 }
 
-                // 바디가 있고 충돌이 켜져 있는지 확인. 
+                // 바디가 있고 충돌이 켜져 있는지 확인.
                 const auto& Body{Primitive->GetBodyInstance()};
 
                 if (!Body.IsQueryCollisionEnabled() || Body.GetCollisionResponse() != PhysicsRuntime::ECollisionResponse::Block) {
@@ -283,8 +289,8 @@ namespace Engine {
                 const auto& Shapes{Setup->GetAggGeom()};
                 const auto& Transform{Primitive->GetTransform()};
 
-				// 지형 전체를 감싸는 Box 하나와 지형 충돌 참조를 저장합니다. 
-                // 이걸 나중에 타일 빌드 시에 사용하여 Navmesh 를 빌드합니다. 
+				// 지형 전체를 감싸는 Box 하나와 지형 충돌 참조를 저장합니다.
+                // 이걸 나중에 타일 빌드 시에 사용하여 Navmesh 를 빌드합니다.
                 if (const auto* HeightField{Setup->GetHeightField()}; HeightField != nullptr && !AppendHeightField(*HeightField, Transform.ToMatrix(), HeightFields)) {
                     Error = "Invalid heightfield collision on " + Actor->GetName() + ".";
 
@@ -578,7 +584,7 @@ namespace Engine {
         // 남은 보행 표면과 인접 셀 사이의 연결을 Compact에 저장합니다.
         const std::unique_ptr<rcCompactHeightfield, decltype(&rcFreeCompactHeightfield)> Compact{rcAllocCompactHeightfield(), rcFreeCompactHeightfield};
 
-        // 
+        //
         if (Compact == nullptr || !rcBuildCompactHeightfield(&Context, Config.walkableHeight, Config.walkableClimb, *Solid, *Compact)) {
             Error = "Could not compact the Recast heightfield.";
 
@@ -593,6 +599,7 @@ namespace Engine {
         FilterWalkableSpans(*Compact, TileBounds, Input);
 
         // 벽과 장애물 경계에서 에이전트 반지름만큼 거리를 둔 뒤, 남은 표면을 보행 영역으로 묶습니다.
+        // 표면이 걸을 수 있는 기울기라도 에이전트의 반지름만큼 장애물에서 떨어져야 중심점이 통과할 수 있습니다.
         if (!rcErodeWalkableArea(&Context, Config.walkableRadius, *Compact) || !rcBuildRegionsMonotone(&Context, *Compact, Config.borderSize, Config.minRegionArea, Config.mergeRegionArea)) {
             Error = "Could not erode or partition the walkable areas.";
 

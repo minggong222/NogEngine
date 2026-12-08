@@ -1,3 +1,9 @@
+/**
+ * @file UNavigationSystem.cpp
+ * @brief 월드의 내비게이션 영역과 데이터를 관리하고 빌드·경로 질의를 중계합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/UNavigationSystem.h"
 
 #include "CoreUObject/Reflection/Cast.h"
@@ -22,8 +28,8 @@ namespace Engine {
     }
 
     Engine::ANavigationData* UNavigationSystem::EnsureDefaultNavData() {
-        if (auto* NavData{GetDefaultNavData()}; NavData != nullptr) { 
-            return NavData; 
+        if (auto* NavData{GetDefaultNavData()}; NavData != nullptr) {
+            return NavData;
         }
 
         auto* World{GetWorld()};
@@ -45,7 +51,7 @@ namespace Engine {
         Core::TArray<FBox> Bounds{};
         Bounds.reserve(mBoundsVolumes.size());
 
-        // NavMesh Bound Volume 을 찾음. 
+        // NavMesh Bound Volume 을 찾음.
         for (const auto& Reference : mBoundsVolumes) {
             const auto* Volume{Reference.Get()};
 
@@ -64,20 +70,20 @@ namespace Engine {
     }
 
     bool UNavigationSystem::BuildNavigation(Core::FString& Error) {
-        // Build -> World -> Build Navigation 으로 연결. 여기서 시작. 
-        auto* NavData{EnsureDefaultNavData()}; // < 유효한 Nav Data 가 있는지 확인. 
-        // Navdata 는 NavigationMesh 를 의미함. 
+        // Build -> World -> Build Navigation 으로 연결. 여기서 시작.
+        auto* NavData{EnsureDefaultNavData()}; // < 유효한 Nav Data 가 있는지 확인.
+        // Navdata 는 NavigationMesh 를 의미함.
         // 없으면 만들어서 리턴함.
 
         if (NavData == nullptr) {
-            // Navmesh 는 있어야 빌드 가능함.  
+            // Navmesh 는 있어야 빌드 가능함.
             Error = "Place a valid NavMesh Bounds Volume to build navigation.";
 
             return false;
         }
 
         // 빌드 호출
-        return NavData->BuildNavigation(GetNavigationBounds(), Error); // < 월드 내에 있는 NavMesh Volume 을 모두 찾아서 전달. 
+        return NavData->BuildNavigation(GetNavigationBounds(), Error); // < 월드 내에 있는 NavMesh Volume 을 모두 찾아서 전달.
     }
 
     Engine::FNavigationPath UNavigationSystem::FindPath(const FVector& Start, const FVector& Goal) const {

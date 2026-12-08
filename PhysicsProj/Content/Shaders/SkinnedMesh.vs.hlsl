@@ -1,3 +1,8 @@
+/**
+ * @file SkinnedMesh.vs.hlsl
+ * @brief 본 팔레트로 스키닝한 위치·노멀·접선을 표면 패스 정점 입력으로 변환합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 // include보다 먼저 정의해야 본 팔레트와 FMeshVertexInput의 본 입력이 함께 컴파일됩니다.
 #define NogSkinned 1
 #include "Skinning.hlsl"

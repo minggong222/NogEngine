@@ -1,3 +1,9 @@
+/**
+ * @file FEditorTextInputWidget.cpp
+ * @brief 입력 중인 문자열과 편집 확정 이벤트를 에디터 속성에 전달합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorTextInputWidget.h"
 
 #include <imgui_internal.h>

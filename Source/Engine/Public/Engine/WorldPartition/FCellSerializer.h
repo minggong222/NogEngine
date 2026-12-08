@@ -1,3 +1,9 @@
+/**
+ * @file FCellSerializer.h
+ * @brief 파티션 셀 씬의 객체 저장, 참조 복원과 레벨 등록을 연결합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Engine/EWorldType.h"

@@ -1,3 +1,9 @@
+/**
+ * @file ANavMeshBoundsVolume.cpp
+ * @brief 내비게이션 빌드 영역을 월드에 등록하고 영역 경계를 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/ANavMeshBoundsVolume.h"
 
 #include "Core/Literals/UnitLiterals.h"

@@ -93,6 +93,7 @@ namespace App {
                     break;
                 }
 
+                // 에디터 월드와 뷰포트가 렌더러와 프로젝트 에셋을 빌리므로 먼저 정리합니다.
                 mEngine.Shutdown();
                 mRenderer.Shutdown();
                 mEngine.SetProject(nullptr);
@@ -195,6 +196,7 @@ namespace App {
             NOG_LOG(LogApplication, Log, "Project '{}' is ready in the editor.", Core::FilePath::ToGenericUtf8(Path));
         }
 
+        // 프로젝트 선택과 초기화에 걸린 시간이 첫 일반 프레임의 DeltaTime에 포함되지 않게 합니다.
         mTimer.Tick();
 
         return FrameReady;

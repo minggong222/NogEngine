@@ -1,3 +1,9 @@
+/**
+ * @file AHUD.h
+ * @brief 플레이어의 런타임 위젯을 관리하고 화면 표시와 포인터 전달을 연결합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector2.h"

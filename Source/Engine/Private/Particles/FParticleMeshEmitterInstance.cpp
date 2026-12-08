@@ -1,3 +1,9 @@
+/**
+ * @file FParticleMeshEmitterInstance.cpp
+ * @brief 입자의 위치·크기·회전을 메시 인스턴스 렌더 데이터로 변환합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleMeshEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"

@@ -190,6 +190,7 @@ namespace PhysicsRuntime {
         {
             const Core::FScopedStatTimer StatTimer{PhysicsRuntime::PhysicsStats::Simulate};
 
+            // 접촉 목록은 고정 스텝 하나의 결과입니다. 차량 상태를 먼저 반영하고 fetchResults에서 접촉 콜백을 받습니다.
             mContacts.clear();
             mVehicleManager->Step(Step);
             mScene->simulate(Step.GetBase());
@@ -269,6 +270,7 @@ namespace PhysicsRuntime {
 
     /**
      * @brief 마지막 스텝에서 자세가 바뀐 강체 목록을 반환합니다.
+     * @return PhysX가 관리하는 배열의 뷰입니다. 다음 시뮬레이션 전에 결과를 소비해야 합니다.
      */
     std::span<physx::PxActor* const> PhysicsRuntime::FPhysicsScene::GetActiveActors() const {
         if (mScene == nullptr) {

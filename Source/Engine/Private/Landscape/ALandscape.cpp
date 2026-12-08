@@ -1,3 +1,9 @@
+/**
+ * @file ALandscape.cpp
+ * @brief 루트 지형의 타일 생성, 높이 편집과 연결된 스트리밍 프록시를 조정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ALandscape.h"
 #include "Engine/Landscape/ULandscapeSubsystem.h"
 #include "Engine/Landscape/FLandscapeComponentSceneProxy.h"

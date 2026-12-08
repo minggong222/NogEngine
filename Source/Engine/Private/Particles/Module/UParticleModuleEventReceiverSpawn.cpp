@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleEventReceiverSpawn.cpp
+ * @brief 수신한 이벤트 위치와 속도에서 생성할 입자 수를 계산합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventReceiverSpawn.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"
 #include "Engine/Component/UParticleSystemComponent.h"

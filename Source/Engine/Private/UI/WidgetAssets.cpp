@@ -1,3 +1,9 @@
+/**
+ * @file WidgetAssets.cpp
+ * @brief 위젯 에셋의 기본 초기화와 타입별 생성·로드 호출을 에셋 매니저에 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/WidgetAssets.h"
 #include "Asset/FAssetManager.h"
 #include "CoreUObject/Reflection/Cast.h"

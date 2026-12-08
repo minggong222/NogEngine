@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleEventReceiverBase.cpp
+ * @brief 조건에 맞는 파티클 이벤트를 선별해 수신 동작으로 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventReceiverBase.h"
 
 namespace Engine {

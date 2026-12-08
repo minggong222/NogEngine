@@ -1,3 +1,9 @@
+/**
+ * @file ULoadingScreenWidget.cpp
+ * @brief 로딩 화면과 오버레이 배치를 설정하고 단계·진행률을 표시합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/ULoadingScreenWidget.h"
 #include "CoreUObject/Reflection/NewObject.h"
 #include "Engine/UI/UCanvasPanel.h"

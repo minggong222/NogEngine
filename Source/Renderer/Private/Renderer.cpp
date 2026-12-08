@@ -527,6 +527,7 @@ namespace Renderer {
             mContext->RSSetViewports(1, &SceneTarget.mViewport);
             mViewBuffer.Update(mContext.Get(), Family.mView.mViewProjection);
         } else if ((!NeedsLighting || PrepareLighting(Family)) && DrawMeshPass(*mOpaqueMeshPass, *Scene, Family, OpaqueParameters, MarkDecalReceivers)) {
+            // 데칼이 불투명 패스의 깊이와 스텐실을 읽어 G-buffer를 수정한 뒤 Deferred 조명이 그 결과를 읽습니다.
             if (DrawDecals) {
                 mStats.mDrawCalls += mDecalPass->Render(mDevice.Get(), mContext.Get(), *Target, Family, Scene->GetDecals());
             }

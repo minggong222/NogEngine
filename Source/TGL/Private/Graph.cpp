@@ -435,6 +435,7 @@ std::optional<std::vector<FNodeId>> TGL::TopologicalOrder(const FGraphView& Grap
         }
     }
 
+    // 들어오는 링크가 없는 노드부터 처리합니다. 선행 노드가 모두 처리된 노드는 순서 목록의 끝에 추가합니다.
     for (std::size_t Index{}; Index < Order.size(); ++Index) {
         const auto Range{Outgoing.equal_range(Order[Index].Get())};
 
@@ -445,6 +446,7 @@ std::optional<std::vector<FNodeId>> TGL::TopologicalOrder(const FGraphView& Grap
         }
     }
 
+    // 처리할 수 있는 노드가 남지 않았는데 미처리 노드가 있다면 의존성 순환이 있는 그래프입니다.
     if (Order.size() != Graph.mNodes.size()) {
         return std::nullopt;
     }

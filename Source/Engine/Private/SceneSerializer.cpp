@@ -148,6 +148,7 @@ namespace Engine {
             return false;
         }
 
+        // 헤더가 없는 씬은 페이로드 전체가 JSON입니다. 헤더가 있는 씬만 내비게이션 데이터를 분리합니다.
         Json = Payload;
         Navigation = {};
         if (Payload.size() < ScenePayloadMagic.size() ||

@@ -1,3 +1,9 @@
+/**
+ * @file UParticleSystem.cpp
+ * @brief 파티클 에셋의 이미터 구성과 거리별 LOD를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleSystem.h"
 #include "Engine/Particles/UParticleEmitter.h"
 #include "Core/Literals/UnitLiterals.h"

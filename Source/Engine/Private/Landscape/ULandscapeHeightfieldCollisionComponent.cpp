@@ -1,3 +1,9 @@
+/**
+ * @file ULandscapeHeightfieldCollisionComponent.cpp
+ * @brief 지형 렌더 컴포넌트의 높이맵 영역을 물리 높이필드 충돌로 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ULandscapeHeightfieldCollisionComponent.h"
 
 #include "Asset/FMeshData.h"

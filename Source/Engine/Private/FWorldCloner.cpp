@@ -188,6 +188,7 @@ namespace Engine {
             return nullptr;
         }
 
+        // 대응표가 완성된 뒤 각 객체가 직렬화로 복원되지 않는 실행 상태를 정리하거나 다시 연결합니다.
         for (const auto& [Original, Duplicate] : Objects.GetObjects()) {
             if (!Duplicate->PostDuplicate(Original, &Objects)) {
                 Error = "Duplicate fixup failed: " + Original->GetClass()->GetName();

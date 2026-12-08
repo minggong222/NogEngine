@@ -64,6 +64,7 @@ bool FPreviewScene::Initialize(Core::FString& Error) {
 
     auto Context{std::make_unique<Engine::FWorldContext>(Engine::EWorldType::EditorPreview)};
     Engine::UWorld* World{Context->GetWorld()};
+    // 에셋은 프로젝트 매니저에서 공유하고 프리뷰의 액터와 조명은 새 월드와 렌더 장면에만 등록합니다.
     World->SetAssets(mAssets);
 
     if (mRenderer != nullptr) {

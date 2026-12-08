@@ -230,6 +230,7 @@ namespace {
 
         const auto BuildTime{std::filesystem::file_time_type::clock::now()};
 
+        // 컴파일 도중 include가 바뀌면 바이트코드와 의존성 기록의 버전이 어긋날 수 있어 결과를 폐기합니다.
         if (!RenderCore::ShaderFile::IsSnapshotCurrent(Includes.GetDependencies())) {
             Diagnostics = "Shader dependencies changed during compilation; retry the request: " + SourceName;
 

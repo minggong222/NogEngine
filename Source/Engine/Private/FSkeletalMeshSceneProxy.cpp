@@ -1,3 +1,9 @@
+/**
+ * @file FSkeletalMeshSceneProxy.cpp
+ * @brief 스켈레탈 메시와 포즈의 스키닝 행렬 및 개정 정보를 렌더러에 노출합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/FSkeletalMeshSceneProxy.h"
 #include "Asset/USkeletalMesh.h"
 

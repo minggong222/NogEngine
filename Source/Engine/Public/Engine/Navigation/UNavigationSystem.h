@@ -1,3 +1,9 @@
+/**
+ * @file UNavigationSystem.h
+ * @brief 월드의 내비게이션 영역과 데이터를 관리하고 빌드·경로 질의를 중계합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FBox.h"

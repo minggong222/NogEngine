@@ -1,3 +1,9 @@
+/**
+ * @file FEditorSectionWidget.cpp
+ * @brief 에디터 속성 그룹의 헤더와 접을 수 있는 본문을 표시합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorSectionWidget.h"
 
 using namespace Editor;

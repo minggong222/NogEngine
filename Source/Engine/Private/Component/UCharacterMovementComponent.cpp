@@ -1,3 +1,9 @@
+/**
+ * @file UCharacterMovementComponent.cpp
+ * @brief 캐릭터 입력과 중력, 스윕 충돌 및 이동 모드에 따라 캡슐 위치를 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UCharacterMovementComponent.h"
 #include "Core/Literals/QuantityTypes.h"
 #include "Core/Math/FQuat.h"

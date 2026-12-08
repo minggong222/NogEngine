@@ -70,6 +70,7 @@ namespace CoreUObject {
 
         FSlot& Slot{mSlots[Object->mHandle.mIndex]};
 
+        // 같은 인덱스가 다음 객체에 할당되어도 이전 핸들이 그 객체로 해석되지 않게 합니다.
         Slot.mObject = nullptr;
         ++Slot.mGeneration;
 

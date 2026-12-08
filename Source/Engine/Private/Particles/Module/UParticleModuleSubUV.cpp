@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleSubUV.cpp
+ * @brief 아틀라스의 서브 이미지 번호를 고르고 입자별 프레임 상태를 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSubUV.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

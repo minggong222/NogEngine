@@ -1,3 +1,9 @@
+/**
+ * @file APlayerStart.h
+ * @brief 플레이어 생성 위치·방향과 선택에 사용할 태그를 정의합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

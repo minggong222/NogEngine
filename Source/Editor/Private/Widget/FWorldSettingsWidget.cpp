@@ -1,3 +1,9 @@
+/**
+ * @file FWorldSettingsWidget.cpp
+ * @brief 현재 월드의 게임 모드와 월드 속성을 에셋 탐색 및 속성 편집 UI에 연결합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FWorldSettingsWidget.h"
 #include "Asset/FAssetFile.h"
 #include "Core/FilePath.h"

@@ -1,3 +1,9 @@
+/**
+ * @file ALevelTransitionVolume.cpp
+ * @brief 트리거 진입을 다른 레벨로 전환하는 요청으로 바꿉니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/ALevelTransitionVolume.h"
 #include "CoreUObject/Reflection/Cast.h"
 #include "CoreUObject/Reflection/NewObject.h"

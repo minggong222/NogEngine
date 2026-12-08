@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleAcceleration.cpp
+ * @brief 생성 시 기준 가속도를 샘플링하고 매 프레임 속도에 적분합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleAcceleration.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FSceneLoadJob.h
+ * @brief 씬 읽기, 객체 생성, 참조 복원과 월드 준비를 여러 프레임으로 나눕니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Types.h"

@@ -1,3 +1,9 @@
+/**
+ * @file ARecastNavMesh.cpp
+ * @brief Recast/Detour 내비게이션 메시의 빌드 설정과 경로·투영 질의를 노출합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/ARecastNavMesh.h"
 
 #include "Core/Literals/UnitLiterals.h"
@@ -328,7 +334,7 @@ namespace Engine {
     }
 
     bool ARecastNavMesh::PostDuplicate(const CoreUObject::UObject* Source, const CoreUObject::FObjectDuplicationContext* Context) {
-        // PIE 에는 복사한 복사본을 넘긴다. 
+        // PIE 에는 복사한 복사본을 넘긴다.
         if (!Engine::ANavigationData::PostDuplicate(Source, Context)) {
             return false;
         }
@@ -345,7 +351,7 @@ namespace Engine {
             return false;
         }
 
-        // 원본 타일을 돌며 복사본에 같은 타일을 추가. 
+        // 원본 타일을 돌며 복사본에 같은 타일을 추가.
         for (int Index{}; Index < SourceMesh->getMaxTiles(); ++Index) {
             const auto* Tile{SourceMesh->getTile(Index)};
             if (Tile->header == nullptr) {
@@ -388,8 +394,8 @@ namespace Engine {
         const auto Existing{GetBakedNavMesh()};
         // Detour 파라미터 로드
         dtNavMeshParams Params{Existing != nullptr ? *Existing->getParams() : dtNavMeshParams{}};
-        
-        // 1. 헤더 작성 ( NavMesh 의 버전 , Detour 파라미터 ) 
+
+        // 1. 헤더 작성 ( NavMesh 의 버전 , Detour 파라미터 )
         Uint32 Version{BakedNavMeshVersion};
         Uint32 DetourVersion{DT_NAVMESH_VERSION};
         Uint32 PolyRefSize{sizeof(dtPolyRef)};
@@ -398,7 +404,7 @@ namespace Engine {
         Archive.Serialize("NavMeshVersion", Version);
         Archive.Serialize("DetourVersion", DetourVersion);
         Archive.Serialize("PolyRefSize", PolyRefSize);
-        // 로드할때 
+        // 로드할때
         if (Version != BakedNavMeshVersion || DetourVersion != DT_NAVMESH_VERSION || PolyRefSize != sizeof(dtPolyRef)) {
             Archive.SetError("Unsupported baked NavMesh format");
             return;
@@ -409,14 +415,14 @@ namespace Engine {
             Archive.Serialize("Origin", Coordinate);
         }
 
-        // 타일 너비, 최대 개수 , 최대 폴리곤 개수 
+        // 타일 너비, 최대 개수 , 최대 폴리곤 개수
         Archive.Serialize("TileWidth", Params.tileWidth);
         Archive.Serialize("TileHeight", Params.tileHeight);
         Archive.Serialize("MaxTiles", Params.maxTiles);
         Archive.Serialize("MaxPolygons", Params.maxPolys);
 
         if (!Archive.IsLoading()) {
-            // 타일 개수 세기 
+            // 타일 개수 세기
             if (Existing == nullptr) {
                 Archive.SetError("Cannot serialize an unbuilt NavMesh");
                 return;
@@ -428,7 +434,7 @@ namespace Engine {
 
             Archive.Serialize("TileCount", TileCount);
 
-            // 타일 개수 쓰기 
+            // 타일 개수 쓰기
             for (int Index{}; Index < Params.maxTiles; ++Index) {
                 const auto* Tile{Existing->getTile(Index)};
                 if (Tile->header != nullptr) {
@@ -437,17 +443,17 @@ namespace Engine {
                     Archive.WriteBytes({Tile->data, Size});
                 }
             }
-            
-            // write 완료 
+
+            // write 완료
             return;
         }
 
-        // 여기부터는 로드 
+        // 여기부터는 로드
         Archive.Serialize("TileCount", TileCount);
         const auto MaxTiles{static_cast<Uint32>(Params.maxTiles)};
         const auto MaxPolygons{static_cast<Uint32>(Params.maxPolys)};
 
-        // 유효성 검사 
+        // 유효성 검사
         if (Archive.HasError() || Params.tileWidth <= 0.0f || Params.tileHeight <= 0.0f || MaxTiles > MaxBakedTiles || !std::has_single_bit(MaxTiles) || !std::has_single_bit(MaxPolygons) || std::bit_width(MaxTiles) + std::bit_width(MaxPolygons) > MaxTileAndPolyBits + 2 || TileCount == 0 || TileCount > MaxTiles || TileCount > Archive.GetRemainingBytes() / (sizeof(Uint32) + sizeof(dtMeshHeader))) {
             Archive.SetError("Invalid baked NavMesh parameters");
             return;

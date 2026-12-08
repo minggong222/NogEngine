@@ -1,3 +1,9 @@
+/**
+ * @file FIDEContent.cpp
+ * @brief 소스 편집기의 문서 열기·저장·빌드와 진단 표시를 관리합니다.
+ * @ingroup NativeIDE
+ */
+
 #include "NativeIDE/FIDEContent.h"
 #include "FSourceIntellisense.h"
 #include "Core/FAtomicFileWriter.h"

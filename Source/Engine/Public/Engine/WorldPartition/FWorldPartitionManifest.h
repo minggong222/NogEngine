@@ -1,3 +1,9 @@
+/**
+ * @file FWorldPartitionManifest.h
+ * @brief 영속 씬과 셀 경로, 원본 변경 확인용 서명을 파티션 매니페스트로 관리합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/GuidHash.h"

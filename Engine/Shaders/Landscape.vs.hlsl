@@ -1,3 +1,8 @@
+/**
+ * @file Landscape.vs.hlsl
+ * @brief 높이맵으로 지형 정점을 배치하고 표면 패스 픽셀 입력을 구성합니다.
+ */
+
 #include "LandscapeVertex.hlsli"
 #include "LandscapeWeightmap.hlsli"
 #include "MeshVertex.hlsli"

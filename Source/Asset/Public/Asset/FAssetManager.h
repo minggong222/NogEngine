@@ -460,7 +460,7 @@ namespace Asset {
          * @param Path 처리할 에셋 또는 파일 경로입니다.
          * @param PhysicsAsset 호출자가 수명을 보장하는 물리 에셋입니다.
          * @param Error 실패 원인을 기록할 출력 문자열입니다.
-         * @return 저장에 성공하면 
+         * @return 저장에 성공하면
          */
         bool SavePhysicsAsset(const std::filesystem::path& Path, const PhysicsRuntime::UPhysicsAsset& PhysicsAsset, Core::FString& Error);
 

@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeRenderSystem.h
+ * @brief 현재 뷰에서 사용할 지형 타일과 경계 LOD를 계산하고 그림자 캐시 개정을 갱신합니다.
+ * @ingroup Renderer
+ */
+
 #pragma once
 
 #include "FLandscapeViewLods.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FParticleDistribution.cpp
+ * @brief 파티클 모듈의 상수·난수 범위·곡선 분포를 굽고 실행 간격에서 평가합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleDistribution.h"
 #include "Core/Math/FRandomStream.h"
 

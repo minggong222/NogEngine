@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleSpawn.cpp
+ * @brief 연속 생성률과 시간대별 버스트 이벤트의 개수를 평가합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSpawn.h"
 #include "Core/Math/FRandomStream.h"
 

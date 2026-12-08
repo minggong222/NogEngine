@@ -1,3 +1,9 @@
+/**
+ * @file FWorldPartitionWidget.h
+ * @brief 파티션 빌드 상태, 편집 격자와 실행 중 셀 상태를 에디터에 표시합니다.
+ * @ingroup Editor
+ */
+
 #pragma once
 
 #include "Editor/Widget/FEditorContextWidget.h"

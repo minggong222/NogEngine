@@ -82,6 +82,7 @@ namespace Engine {
         Shake.mBlendInTime = std::max(BlendInTime, 0_s);
         Shake.mBlendOutTime = std::max(BlendOutTime, 0_s);
 
+        // 위치 3축, 회전 3축, 시야각의 위상과 진동률을 따로 뽑아 모든 채널이 같은 주기로 반복되는 느낌을 줄입니다.
         for (Index_t Axis{}; Axis < 7; ++Axis) {
             Shake.mPhase[Axis] = Phase(mRandom);
             Shake.mRate[Axis] = Rate(mRandom);

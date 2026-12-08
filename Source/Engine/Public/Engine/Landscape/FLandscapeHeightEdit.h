@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeHeightEdit.h
+ * @brief 스컬프트 중 높이 샘플을 읽고 쓰며 수정 영역을 관리합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Engine/Landscape/FLandscapeHeightmapRegion.h"

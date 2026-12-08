@@ -1,3 +1,8 @@
+/**
+ * @file SkyAtmosphere.hlsl
+ * @brief 카메라 광선을 따라 대기 산란을 계산해 하늘의 색과 태양 주변 밝기를 표현합니다.
+ */
+
 #include "Sky.hlsl"
 
 cbuffer SkyAtmosphereConstants : register(b1) {

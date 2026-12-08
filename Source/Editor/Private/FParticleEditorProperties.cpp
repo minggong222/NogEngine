@@ -1,3 +1,9 @@
+/**
+ * @file FParticleEditorProperties.cpp
+ * @brief 파티클 모듈의 값과 분포 곡선을 편집하는 속성 UI를 그립니다.
+ * @ingroup Editor
+ */
+
 #include "FParticleEditorToolkit.h"
 
 #include "CoreUObject/Reflection/FArrayOps.h"

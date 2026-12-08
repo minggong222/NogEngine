@@ -1,3 +1,9 @@
+/**
+ * @file FCellLoadJob.h
+ * @brief 셀의 읽기와 객체 생성·등록 작업을 시간 예산에 맞춰 단계별로 진행합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Types.h"

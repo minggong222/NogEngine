@@ -1,3 +1,9 @@
+/**
+ * @file UPathFollowingComponent.h
+ * @brief 내비게이션 경로의 다음 지점으로 캐릭터를 이동시키고 완료·실패 상태를 관리합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FParticleEmitterInstance.cpp
+ * @brief 활성 파티클 슬롯, 모듈별 상태 바이트, 생성·갱신·수명 종료를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"
@@ -483,6 +489,7 @@ namespace Engine {
         }
 
         const float Rate{SpawnModule.GetSpawnRate(mEmitterTime, mRandomStream)};
+        // 한 프레임에 한 개 미만이 생성될 때도 소수부를 다음 프레임으로 넘겨 초당 생성률을 유지합니다.
         const float OldLeftover{mSpawnFraction};
         const float NewLeftover{OldLeftover + DeltaTime * Rate};
         Int32 Number{static_cast<Int32>(std::floor(NewLeftover))};

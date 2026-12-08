@@ -1,3 +1,9 @@
+/**
+ * @file RecastNavMeshGenerator.h
+ * @brief 월드 충돌 표면을 보행 가능한 타일 폴리곤과 Detour 데이터로 구축합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FBox.h"

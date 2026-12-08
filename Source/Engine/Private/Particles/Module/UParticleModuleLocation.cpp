@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleLocation.cpp
+ * @brief 위치 분포를 샘플링해 입자의 생성 위치 오프셋을 적용합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleLocation.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

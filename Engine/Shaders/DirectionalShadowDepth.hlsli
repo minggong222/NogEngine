@@ -1,3 +1,8 @@
+/**
+ * @file DirectionalShadowDepth.hlsli
+ * @brief 방향광 그림자의 클립 깊이에 표면 노멀과 광원 방향으로 구한 바이어스를 적용합니다.
+ */
+
 #ifndef NogDirectionalShadowDepthIncluded
 #define NogDirectionalShadowDepthIncluded
 

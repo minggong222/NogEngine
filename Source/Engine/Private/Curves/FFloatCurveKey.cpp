@@ -1,3 +1,9 @@
+/**
+ * @file FFloatCurveKey.cpp
+ * @brief 스칼라 곡선의 시간·값 및 접선 설정을 저장하고 불러옵니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Curves/FFloatCurveKey.h"
 
 #include <algorithm>

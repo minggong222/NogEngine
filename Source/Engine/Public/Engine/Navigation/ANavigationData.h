@@ -1,3 +1,9 @@
+/**
+ * @file ANavigationData.h
+ * @brief 월드와 연결되는 내비게이션 데이터 액터의 공통 기반입니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Engine/AActor.h"

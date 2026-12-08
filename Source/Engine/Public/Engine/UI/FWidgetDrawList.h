@@ -1,3 +1,9 @@
+/**
+ * @file FWidgetDrawList.h
+ * @brief 런타임 위젯이 렌더러에 제출하는 사각형·이미지·텍스트 명령을 정의합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector4.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FAssetTileWidget.cpp
+ * @brief 콘텐츠 브라우저에서 에셋 타입 아이콘, 썸네일과 이름을 파일 카드로 표시합니다.
+ * @ingroup Editor
+ */
+
 #include "FAssetTileWidget.h"
 
 #include "EditorStyle.h"

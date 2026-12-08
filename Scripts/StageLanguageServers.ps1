@@ -1,3 +1,5 @@
+# Lua·HLSL 편집기의 언어 서버와 엔진 API 선언을 실행 폴더에 배치합니다.
+
 param(
     [Parameter(Mandatory = $true)][string]$RuntimeDirectory,
     [Parameter(Mandatory = $true)][string]$WorkspaceRoot

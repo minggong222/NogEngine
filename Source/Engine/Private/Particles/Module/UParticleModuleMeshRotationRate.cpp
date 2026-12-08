@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleMeshRotationRate.cpp
+ * @brief 메시 입자마다 시작 회전율을 정해 런타임 상태에 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleMeshRotationRate.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleMeshEmitterInstance.h"

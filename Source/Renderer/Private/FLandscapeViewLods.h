@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeViewLods.h
+ * @brief 하나의 뷰에서 표면·그림자 패스가 공유하는 타일별 지형 LOD 결과를 담습니다.
+ * @ingroup Renderer
+ */
+
 #pragma once
 
 #include "Core/FRevision.h"

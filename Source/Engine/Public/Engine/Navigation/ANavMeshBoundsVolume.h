@@ -1,3 +1,9 @@
+/**
+ * @file ANavMeshBoundsVolume.h
+ * @brief 내비게이션 빌드 영역을 월드에 등록하고 영역 경계를 제공합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FBox.h"

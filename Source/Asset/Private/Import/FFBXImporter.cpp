@@ -488,6 +488,7 @@ namespace Asset {
                 Data.GetColors().push_back(VertexColor);
 
                 // 스킨 가중치는 컨트롤 포인트 단위이므로 이 꼭짓점이 가리키는 컨트롤 포인트의 가중치를 그대로 씁니다.
+                // UV 경계에서 렌더 정점이 분리되어도 두 정점이 동일한 본 포즈를 따라가게 합니다.
                 if (!ControlPointWeights.empty()) {
                     CornerWeights.push_back(ControlPointWeights[ControlPoint]);
                 }

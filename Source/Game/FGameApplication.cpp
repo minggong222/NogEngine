@@ -84,6 +84,7 @@ namespace Game {
 
             mEngine.Tick(DeltaTime, false);
 
+            // Tick의 콜백이 요청한 씬 전환은 콜백이 끝난 뒤 적용하고 새 월드에서 뷰를 그립니다.
             Engine::FWorldHandle Replacement{};
             Core::FString TransitionError{};
             const bool SceneChanged{mEngine.ProcessSceneTransition(mEngine.GetWorldHandle(), Replacement, TransitionError)};

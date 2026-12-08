@@ -1,3 +1,9 @@
+/**
+ * @file USpringArmComponent.h
+ * @brief 카메라 암의 목표 위치를 구하고 충돌 시 길이를 줄여 가려짐을 완화합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FRotator.h"

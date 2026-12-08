@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleBeamNoise.cpp
+ * @brief 빔 경로의 노이즈 상태와 시간에 따른 변화량을 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleBeamNoise.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

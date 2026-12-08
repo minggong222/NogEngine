@@ -1,3 +1,9 @@
+/**
+ * @file FMaterialGraph.cpp
+ * @brief 노드와 핀 연결에서 머티리얼 표현식을 검증하고 컴파일에 사용할 그래프를 구성합니다.
+ * @ingroup Asset
+ */
+
 #include "Asset/MaterialGraph/FMaterialGraph.h"
 #include "Core/GuidHash.h"
 

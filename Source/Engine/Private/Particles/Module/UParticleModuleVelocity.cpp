@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleVelocity.cpp
+ * @brief 벡터 및 방사 속도 분포에서 입자의 초기 속도를 정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleVelocity.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

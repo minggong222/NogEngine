@@ -1,3 +1,9 @@
+/**
+ * @file APlayerController.cpp
+ * @brief 플레이어 입력 모드, 폰 빙의와 카메라·HUD 연결을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/APlayerController.h"
 #include "Core/Input.h"
 #include "Core/Math/FVector2.h"

@@ -1,3 +1,8 @@
+/**
+ * @file MeshVertex.hlsli
+ * @brief 메시 정점의 월드·클립 좌표와 노멀·접선·텍스처 좌표를 픽셀 패스 입력으로 만듭니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 #include "LightingCommon.hlsli"
 
 /**

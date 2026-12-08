@@ -1,3 +1,9 @@
+/**
+ * @file QuantityUnits.cpp
+ * @brief 길이·시간·각도 등 입력 단위를 해석하고 엔진의 기준 단위와 표시 단위 사이를 변환합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Literals/QuantityUnits.h"
 
 #include <charconv>

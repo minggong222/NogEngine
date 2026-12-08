@@ -1,3 +1,9 @@
+/**
+ * @file FMessageBox.cpp
+ * @brief 모달 알림과 저장 확인을 표시하고 버튼 결과를 호출부에 돌려줍니다.
+ * @ingroup Editor
+ */
+
 #include "FMessageBox.h"
 #include "EditorStyle.h"
 #include <imgui.h>

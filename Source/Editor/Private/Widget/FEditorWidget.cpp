@@ -1,3 +1,9 @@
+/**
+ * @file FEditorWidget.cpp
+ * @brief 에디터 위젯의 크기 측정과 그리기 진입점을 제공하는 공통 기반입니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorWidget.h"
 #include "Editor/Panel/FEditorPanel.h"
 

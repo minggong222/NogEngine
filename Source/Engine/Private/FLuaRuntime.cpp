@@ -1,3 +1,9 @@
+/**
+ * @file FLuaRuntime.cpp
+ * @brief 월드의 Lua 컴포넌트 실행·갱신과 파일 단위 핫 리로드를 조정합니다.
+ * @ingroup Engine
+ */
+
 #include "FLuaRuntime.h"
 
 #include "Core/Base/ErrorHandler.h"
@@ -177,6 +183,8 @@ void FLuaRuntime::Reload(const std::filesystem::path& Path, FSource& Source) {
         return;
     }
 
+    // 같은 파일을 쓰는 모든 인스턴스의 새 실행 환경을 준비한 뒤 교체합니다.
+    // 준비 단계에서 실패하면 이미 실행 중인 콜백 환경을 유지합니다.
     std::vector<std::pair<Engine::FLuaScriptInstance*, FLuaExecution>> Replacements{};
     for (auto& Entry : mInstances) {
         auto& Instance{Entry.second};

@@ -1,3 +1,9 @@
+/**
+ * @file UWidgetAsset.cpp
+ * @brief 저장된 위젯 노드 데이터를 인스턴스 트리로 만들고 바인딩 역할을 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UWidgetAsset.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/UTexture2D.h"

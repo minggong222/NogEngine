@@ -1,3 +1,8 @@
+/**
+ * @file PreviewFloor.hlsl
+ * @brief 에셋 미리보기 뷰포트의 기준 바닥을 렌더링합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 float PreviewFloorGrid(float2 UV, float NormalZ) {
     const float2 MajorUV = {UV * 12.0f};
     const float2 MajorDistance = {abs(frac(MajorUV + 0.5f) - 0.5f)};

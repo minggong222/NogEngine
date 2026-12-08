@@ -1,3 +1,9 @@
+/**
+ * @file UParticleLODLevel.cpp
+ * @brief LOD별 모듈 목록과 굽기·복제 흐름을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleLODLevel.h"
 #include "Engine/Particles/UParticleModule.h"
 #include "Engine/Particles/Module/UParticleModuleRequired.h"

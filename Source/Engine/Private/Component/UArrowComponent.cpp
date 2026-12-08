@@ -1,3 +1,9 @@
+/**
+ * @file UArrowComponent.cpp
+ * @brief 방향과 크기를 에디터에서 볼 수 있는 화살표와 경계로 표현합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UArrowComponent.h"
 #include "Core/Math/FBox.h"
 #include "Engine/FPrimitiveDrawInterface.h"

@@ -1,3 +1,9 @@
+/**
+ * @file UGameInstanceSubsystem.h
+ * @brief 게임 인스턴스 수명에 연결되어 월드 변경과 프레임 갱신을 받아들이는 기반입니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Engine/Subsystem/USubsystem.h"

@@ -1,3 +1,9 @@
+/**
+ * @file UAssetEditorSubsystem.cpp
+ * @brief 선택한 에셋·Lua·HLSL 파일을 알맞은 편집기로 열고 열린 문서 상태를 조회합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/UAssetEditorSubsystem.h"
 #include "Editor/EditorEngine.h"
 #include "FAssetEditorManager.h"

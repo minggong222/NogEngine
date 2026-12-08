@@ -880,6 +880,7 @@ namespace Engine {
             return false;
         }
 
+        // 게임플레이 코드가 삭제 대기 상태를 즉시 확인할 수 있게 표시하고, 객체 제거는 콜백이 끝날 때까지 미룹니다.
         Actor->mPendingDestroy = true;
 
         mPendingActors.push_back(Handle);
@@ -1712,6 +1713,7 @@ namespace Engine {
             EndPlay();
         }
 
+        // 제거 과정의 콜백이 추가 삭제를 예약할 수 있어 이번에 처리할 항목을 따로 꺼냅니다.
         while (!mPendingActors.empty()) {
             Core::TArray<CoreUObject::TObjectRef<Engine::AActor>> Pending{std::move(mPendingActors)};
 

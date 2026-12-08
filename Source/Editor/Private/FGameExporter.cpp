@@ -105,6 +105,7 @@ namespace Editor {
                 }
             }
 
+            // 독립 실행 파일은 자신과 같은 폴더의 Game.nproject를 열고 이 폴더 구조에서 필요한 리소스를 찾습니다.
             CopyDirectory(Project.GetAssets()->GetContentRoot(), Output / "Content");
             CopyDirectory(Project.GetAssets()->GetEngineContentRoot(), Output / "Engine/Content");
             CopyDirectory(Project.GetAssets()->GetEngineShaderRoot(), Output / "Engine/Shaders");

@@ -1,3 +1,9 @@
+/**
+ * @file USkyDomeComponent.cpp
+ * @brief 파노라마 텍스처와 회전을 읽어 하늘 렌더 프록시에 반영합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/USkyDomeComponent.h"
 
 #include "Asset/FAssetManager.h"

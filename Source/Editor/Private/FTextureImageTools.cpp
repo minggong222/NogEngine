@@ -1,3 +1,9 @@
+/**
+ * @file FTextureImageTools.cpp
+ * @brief 이미지 편집기의 CPU 픽셀을 GPU 텍스처로 연결하고 도구가 사용한 리소스를 해제합니다.
+ * @ingroup Editor
+ */
+
 #include "FTextureImageTools.h"
 #include "../ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor.h"
 #include "../ThirdParty/ImGuiTexInspect/backends/tex_inspect_directx11.h"

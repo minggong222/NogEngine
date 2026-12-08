@@ -1,3 +1,8 @@
+/**
+ * @file LightingCommon.hlsli
+ * @brief 광원별 거리·각도 감쇠와 재질 조명 모델이 공유하는 계산을 제공합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 #ifndef NogLightingCommonIncluded
 #define NogLightingCommonIncluded
 

@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeInfo.cpp
+ * @brief 루트 지형에 소속된 프록시와 여러 타일을 좌표로 조회할 수 있게 등록합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeInfo.h"
 #include "Engine/Landscape/ALandscapeStreamingProxy.h"
 #include "Engine/Landscape/ULandscapeComponent.h"

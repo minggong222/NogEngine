@@ -1,3 +1,9 @@
+/**
+ * @file FLuaBindings.cpp
+ * @brief 액터·컴포넌트와 엔진 서비스를 Lua VM에서 호출할 수 있는 API로 등록합니다.
+ * @ingroup Engine
+ */
+
 #include "FLuaRuntime.h"
 
 #include "Core/Literals/UnitLiterals.h"

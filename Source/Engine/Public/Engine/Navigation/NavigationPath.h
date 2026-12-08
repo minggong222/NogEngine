@@ -1,3 +1,9 @@
+/**
+ * @file NavigationPath.h
+ * @brief 경유점과 완전·부분 경로 및 실패 상태를 담는 반환 계약입니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector.h"

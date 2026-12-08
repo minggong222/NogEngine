@@ -1,3 +1,5 @@
+# Doxygen이 엔진 매크로와 C++ 선언을 읽을 수 있게 문서 입력을 가공합니다.
+
 param([Parameter(Mandatory = $true, Position = 0)][string]$SourcePath, [string]$OutputPath = '')
 
 $ErrorActionPreference = 'Stop'

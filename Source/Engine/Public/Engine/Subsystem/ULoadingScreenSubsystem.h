@@ -1,3 +1,9 @@
+/**
+ * @file ULoadingScreenSubsystem.h
+ * @brief 씬 로딩 진행 이벤트를 위젯 상태와 화면 그리기 데이터로 연결합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/LoadingStatus.h"

@@ -1,3 +1,5 @@
+# Lua VM의 부트스트랩 스크립트를 빌드에서 포함할 C++ 헤더로 변환합니다.
+
 param(
     [Parameter(Mandatory = $true)][string]$SourcePath,
     [Parameter(Mandatory = $true)][string]$HeaderPath

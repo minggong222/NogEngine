@@ -1,3 +1,9 @@
+/**
+ * @file FMaterialGraphDocument.h
+ * @brief 머티리얼 그래프 편집 상태와 편집 명령을 관리하고 검증 결과를 기록합니다.
+ * @ingroup Editor
+ */
+
 #pragma once
 
 #include "Asset/MaterialGraph/FMaterialGraph.h"

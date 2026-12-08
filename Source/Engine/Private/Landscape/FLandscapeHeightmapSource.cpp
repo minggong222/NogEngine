@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeHeightmapSource.cpp
+ * @brief 원본 텍스처 포맷별 높이값을 읽고 지형 생성에 필요한 좌표를 샘플링합니다.
+ * @ingroup Engine
+ */
+
 #include "FLandscapeHeightmapSource.h"
 
 #include "Asset/FAssetManager.h"

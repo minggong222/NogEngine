@@ -1,3 +1,9 @@
+/**
+ * @file FVertexFactory.cpp
+ * @brief 메시·스킨·지형별 정점 입력과 셰이더 변형을 렌더 패스에 연결합니다.
+ * @ingroup Renderer
+ */
+
 #include "FVertexFactory.h"
 #include "FScenePrimitive.h"
 #include "Asset/USkeletalMesh.h"

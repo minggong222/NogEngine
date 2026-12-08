@@ -1,3 +1,9 @@
+/**
+ * @file FWorldPartitionGrid.h
+ * @brief 월드 위치·셀 인덱스·셀 경계 사이의 계산과 격자 설정을 제공합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Engine/WorldPartition/FWorldPartitionTypes.h"

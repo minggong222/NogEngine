@@ -1,3 +1,8 @@
+/**
+ * @file Decal.hlsl
+ * @brief 깊이로 복원한 표면을 데칼 로컬 공간으로 옮기고 색과 노멀을 G-buffer에 합성합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 cbuffer DecalConstants : register(b0) {
     row_major float4x4 InverseViewProjection;
     row_major float4x4 WorldToDecal;

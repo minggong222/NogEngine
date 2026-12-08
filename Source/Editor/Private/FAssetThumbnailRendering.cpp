@@ -1,3 +1,9 @@
+/**
+ * @file FAssetThumbnailRendering.cpp
+ * @brief 메시·애니메이션 등의 미리보기 장면을 구성하고 콘텐츠 브라우저용 이미지를 캡처합니다.
+ * @ingroup Editor
+ */
+
 #include "FAssetThumbnailRendering.h"
 
 #include "FPhysicsAssetEditing.h"

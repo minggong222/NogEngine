@@ -1,3 +1,9 @@
+/**
+ * @file AHUD.cpp
+ * @brief 플레이어의 런타임 위젯을 관리하고 화면 표시와 포인터 전달을 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/AHUD.h"
 #include "Core/FilePath.h"
 #include "CoreUObject/Reflection/Cast.h"

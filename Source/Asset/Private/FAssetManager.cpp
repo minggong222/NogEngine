@@ -2616,6 +2616,7 @@ namespace Asset {
     /**
      * @brief 경로와 하위 폴더에 해당하는 에셋을 캐시에서 은퇴시켜 기존 참조의 수명을 유지합니다.
      * @details 각 캐시의 소유권을 mRetired로 이전하며 파일은 변경하지 않습니다.
+     * 다음 경로 조회에서는 새 에셋을 로드할 수 있습니다. 기존 객체 참조는 은퇴한 객체를 계속 가리킵니다.
      */
     void Asset::FAssetManager::RetireAssets(const std::filesystem::path& Path) {
         Core::FString Error{};

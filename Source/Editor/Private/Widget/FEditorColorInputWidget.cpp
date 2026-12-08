@@ -1,3 +1,9 @@
+/**
+ * @file FEditorColorInputWidget.cpp
+ * @brief 색상 속성을 색 선택 UI에서 편집할 수 있게 합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorColorInputWidget.h"
 #include "Core/Math/FVector4.h"
 

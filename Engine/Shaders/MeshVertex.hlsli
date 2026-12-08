@@ -1,3 +1,8 @@
+/**
+ * @file MeshVertex.hlsli
+ * @brief 메시 정점의 월드·클립 좌표와 노멀·접선·텍스처 좌표를 픽셀 패스 입력으로 만듭니다.
+ */
+
 #include "LightingCommon.hlsli"
 
 /**
@@ -140,6 +145,7 @@ FPixelInput BuildPixelInput(FMeshVertexInput Input) {
 
     Output.mWorldPosition = mul(float4(Input.mPosition, 1.0f), ObjectWorld).xyz;
     Output.mPosition = mul(float4(Output.mWorldPosition, 1.0f), ViewProjection);
+    // 비균일 스케일에서도 변환된 접선과 수직이 되도록 노멀에는 월드 행렬의 역전치를 적용합니다.
     Output.mNormal = SafeNormal(mul(Input.mNormal, transpose((float3x3)ObjectInverse)));
     Output.mTangent = float4(SafeNormal(mul(Input.mTangent.xyz, (float3x3)ObjectWorld)), Input.mTangent.w * (determinant((float3x3)ObjectWorld) < 0.0f ? -1.0f : 1.0f));
     Output.mUV = Input.mUV * ObjectUV.xy + ObjectUV.zw;

@@ -1,3 +1,5 @@
+# 에디터와 게임 실행에 사용할 엔진 콘텐츠·셰이더 및 템플릿을 구성에 맞게 배치합니다.
+
 param(
     [Parameter(Mandatory = $true)][string]$RuntimeDirectory,
     [Parameter(Mandatory = $true)][string]$WorkspaceRoot,

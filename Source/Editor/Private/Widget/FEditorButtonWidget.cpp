@@ -1,3 +1,9 @@
+/**
+ * @file FEditorButtonWidget.cpp
+ * @brief 에디터 버튼의 텍스트·아이콘·클릭 영역과 눌림 동작을 연결합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorButtonWidget.h"
 #include "EditorStyle.h"
 

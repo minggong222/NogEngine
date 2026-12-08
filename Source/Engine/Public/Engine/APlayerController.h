@@ -1,3 +1,9 @@
+/**
+ * @file APlayerController.h
+ * @brief 플레이어 입력 모드, 폰 빙의와 카메라·HUD 연결을 관리합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FRotator.h"

@@ -1,3 +1,9 @@
+/**
+ * @file ULandscapeComponent.cpp
+ * @brief 지형 타일의 메시·경계·레이 질의와 렌더 상태를 월드에 등록합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ULandscapeComponent.h"
 
 #include "Asset/FAssetManager.h"

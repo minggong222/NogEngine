@@ -1,3 +1,9 @@
+/**
+ * @file FEditorQuantityInputWidget.cpp
+ * @brief 물리 단위를 포함한 입력과 다중 선택의 혼합 값을 편집 UI에 표시합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorQuantityInputWidget.h"
 
 #include <imgui_internal.h>

@@ -1,3 +1,8 @@
+/**
+ * @file LandscapeWeightmap.hlsli
+ * @brief 지형 레이어 혼합에 사용하는 가중치맵과 채널 매핑의 셰이더 바인딩입니다.
+ */
+
 #ifndef NogLandscapeWeightmapIncluded
 #define NogLandscapeWeightmapIncluded
 

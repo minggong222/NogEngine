@@ -1,3 +1,9 @@
+/**
+ * @file FLevelEditorModeManager.cpp
+ * @brief 레벨 에디터 모드와 패널을 등록하고 모드에 따라 활성 편집 도구를 전환합니다.
+ * @ingroup Editor
+ */
+
 #include "FLevelEditorModeManager.h"
 #include "Editor/FEditorTabManager.h"
 

@@ -1,3 +1,8 @@
+/**
+ * @file TileLightCulling.hlsl
+ * @brief 화면 타일마다 영향을 주는 광원을 선별해 후속 조명 단계에 전달합니다.
+ */
+
 #pragma pack_matrix(row_major)
 
 #include "LightData.hlsli"

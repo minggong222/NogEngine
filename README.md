@@ -4,7 +4,7 @@
 
 NogEngine은 씬 편집부터 에디터 내 플레이와 독립 실행까지 이어지는 게임 엔진입니다. 게임 루프와 3D 좌표계부터 렌더링, 애니메이션, 물리, 지형까지 **W01–W15와 확장 주차 W06+·W09+·W10+**를 현재 모듈과 연결해 살펴볼 수 있습니다.
 
-[주차별 목차](#주차별-목차) · [Nog 문서](#nog-문서) · [빌드와 실행](#빌드와-실행)
+[포트폴리오 기술 문서](Docs/Portfolio.md) · [전체 파일 목록](Docs/File-Index.md) · [주차별 목차](#주차별-목차) · [Nog 문서](#nog-문서) · [빌드와 실행](#빌드와-실행)
 
 ## 주요 기술 한눈에 보기
 
@@ -74,7 +74,7 @@ flowchart LR
 전체 클래스 관계와 API 문서를 생성하려면 저장소 루트에서 아래 명령을 실행한 뒤 `Build/Documentation/Site/index.html`을 브라우저에서 엽니다. [엔진 구조 페이지 원본](Docs/Index.html) · [엔진 지도 원본](Docs/nog-engine-atlas.html) · [문서 생성 스크립트](Scripts/BuildDocumentation.ps1)
 
 ```powershell
-pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools
+pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools -AllowIncompleteDocumentation
 ```
 
 ## 빌드와 실행

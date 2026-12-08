@@ -421,6 +421,7 @@ namespace Engine {
         Engine::USkeletalMeshComponent* Owner{GetOwningComponent()};
         const Engine::UWorld* World{Owner != nullptr ? Owner->GetWorld() : nullptr};
 
+        // PIE 중 그래프를 편집하면 이전 핀 연결과 노드 상태를 버리고 새 개정으로 런타임 그래프를 구성합니다.
         if (World != nullptr && World->GetWorldType() == Engine::EWorldType::PIE && mSourceGraph != nullptr && mGraphRevision != mSourceGraph->GetRevision()) {
             NativeInitializeAnimation();
 

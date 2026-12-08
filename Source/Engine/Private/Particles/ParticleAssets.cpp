@@ -1,3 +1,9 @@
+/**
+ * @file ParticleAssets.cpp
+ * @brief 파티클 시스템 에셋의 생성·로드를 등록하고 로드 직후 이미터 준비를 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/ParticleAssets.h"
 #include "Engine/Particles/UParticleSystem.h"
 #include "Asset/FAssetManager.h"

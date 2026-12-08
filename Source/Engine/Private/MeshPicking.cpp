@@ -32,6 +32,8 @@ namespace Engine {
             return false;
         }
 
+        // 모든 삼각형을 월드로 옮기는 대신 광선을 메시 공간으로 한 번 변환합니다.
+        // 방향을 재정규화하지 않아 O + tD의 t가 유지되므로 축별 스케일이 달라도 월드 광선 기준으로 최근접 교차를 비교할 수 있습니다.
         const FRay Local{Inverse.TransformPosition(Ray.mOrigin), Inverse.TransformVector(Ray.mDirection)};
         bool Found{};
 

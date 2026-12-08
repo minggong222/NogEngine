@@ -1,3 +1,9 @@
+/**
+ * @file UWorldSettings.h
+ * @brief 씬에 저장되는 게임 모드, 플레이 설정과 월드 렌더·물리 설정을 보관합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector.h"

@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModule.cpp
+ * @brief 파티클 모듈의 생성·갱신 단계와 런타임 저장 공간의 공통 계약입니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleModule.h"
 
 #include "ParticleSerialization.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeSculptTool.h
+ * @brief 브러시 스트로크의 생명주기와 높이 변경·스무딩·평탄화 동작을 연결합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector2.h"

@@ -62,6 +62,7 @@ bool FEditorViewportLayout::Initialize(RenderCore::IRendererModule* Renderer) {
         return false;
     }
 
+    // 직교 뷰는 편집 컨텍스트를 공유하므로 같은 월드를 보지만, 각 뷰포트가 자신의 카메라와 렌더 타깃을 관리합니다.
     const Core::TStaticArray<EEditorViewportType, 3> Types{EEditorViewportType::Top, EEditorViewportType::Front, EEditorViewportType::Right};
     for (Index_t Index{}; Index < mOrthographicViewports.size(); ++Index) {
         mOrthographicViewports[Index] = std::make_unique<FEditorViewport>(mContext, "Orthographic" + std::to_string(Index));

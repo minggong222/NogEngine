@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleRequired.cpp
+ * @brief 이미터의 루프, 지속 시간, 재질과 공간 등 공통 동작 설정을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleRequired.h"
 #include "Core/Literals/UnitLiterals.h"
 

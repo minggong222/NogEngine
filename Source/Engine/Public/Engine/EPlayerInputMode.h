@@ -1,3 +1,9 @@
+/**
+ * @file EPlayerInputMode.h
+ * @brief 게임과 UI 사이의 플레이어 입력 전달 모드를 나타냅니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

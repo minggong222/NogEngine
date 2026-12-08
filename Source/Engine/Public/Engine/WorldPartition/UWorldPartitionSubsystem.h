@@ -1,3 +1,9 @@
+/**
+ * @file UWorldPartitionSubsystem.h
+ * @brief 스트리밍 소스를 기준으로 셀 로드와 활성화·언로드를 조정합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

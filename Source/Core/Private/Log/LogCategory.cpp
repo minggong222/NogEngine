@@ -1,3 +1,9 @@
+/**
+ * @file LogCategory.cpp
+ * @brief 카테고리 이름과 실행 중 로그 필터가 사용하는 설정을 관리합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Log/LogCategory.h"
 
 #include <algorithm>

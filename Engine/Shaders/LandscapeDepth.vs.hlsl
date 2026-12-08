@@ -1,3 +1,8 @@
+/**
+ * @file LandscapeDepth.vs.hlsl
+ * @brief 표면 패스와 같은 높이 샘플 및 LOD를 사용해 지형 정점의 그림자 깊이를 계산합니다.
+ */
+
 #include "LandscapeVertex.hlsli"
 #include "LandscapeHoleMask.hlsli"
 #include "ViewConstants.hlsli"

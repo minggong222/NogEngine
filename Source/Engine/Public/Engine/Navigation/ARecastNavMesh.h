@@ -1,3 +1,9 @@
+/**
+ * @file ARecastNavMesh.h
+ * @brief Recast/Detour 내비게이션 메시의 빌드 설정과 경로·투영 질의를 노출합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Literals/QuantityTypes.h"

@@ -1,4 +1,5 @@
 @echo off
+rem Checks Visual Studio, restores dependencies, and generates the solution.
 setlocal
 set "NogBuildFile=%~f0"
 set "NogBuildArg1=%~1"

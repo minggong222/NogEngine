@@ -1,3 +1,9 @@
+/**
+ * @file FEditorCheckBoxWidget.cpp
+ * @brief 불리언 편집 값을 체크박스로 표시하고 클릭에 따른 변경을 전달합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorCheckBoxWidget.h"
 
 #include <imgui.h>

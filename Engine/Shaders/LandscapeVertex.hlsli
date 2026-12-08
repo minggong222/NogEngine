@@ -1,3 +1,8 @@
+/**
+ * @file LandscapeVertex.hlsli
+ * @brief 높이맵을 샘플링해 지형 정점 위치와 인접 타일과 맞물리는 LOD 경계를 계산합니다.
+ */
+
 #include "LandscapeHeightmapConstants.hlsli"
 
 Texture2D<float4> LandscapeHeightmap : register(t13);

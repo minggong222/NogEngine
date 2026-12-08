@@ -606,6 +606,7 @@ namespace Engine {
 				World->CollectWorldGuidMap(Combined);
 			}
 
+			// 로드 중 생성한 객체와 기존 월드 객체를 같은 GUID 맵에서 찾아 저장 순서와 무관하게 부착 관계를 복원합니다.
 			RestoreAttachments(Archive, Combined, State.mAttachments);
 
 			if (Archive.HasError()) {

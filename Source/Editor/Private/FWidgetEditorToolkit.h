@@ -1,3 +1,9 @@
+/**
+ * @file FWidgetEditorToolkit.h
+ * @brief 위젯 에셋의 디자인 캔버스, 계층과 속성 편집, 작업 사본의 저장 흐름을 관리합니다.
+ * @ingroup Editor
+ */
+
 #pragma once
 
 #include "FAssetEditorToolkit.h"

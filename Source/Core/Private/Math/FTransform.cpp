@@ -18,6 +18,8 @@ FTransform::FTransform(const FVector& Location, const FQuat& Rotation, const FVe
 
 /**
  * @brief 현재 변환 뒤에 상대 변환을 적용하도록 위치, 회전과 축별 스케일을 합성합니다.
+ * @details Local * Parent 순서로 작성하면 로컬 변환에 부모 변환을 이어서 적용합니다.
+ * 회전과 비균일 스케일의 조합에서 생길 수 있는 전단은 이 TRS 표현에 보존되지 않습니다.
  */
 FTransform FTransform::operator*(const FTransform& Other) const {
     return {Other.TransformPosition(mLocation), (Other.mRotation * mRotation).Normalized(), mScale * Other.mScale};
@@ -32,6 +34,10 @@ FTransform& FTransform::operator*=(const FTransform& Other) {
     return *this;
 }
 
+/**
+ * @brief 부모 공간에서 본 위치·회전·스케일을 구합니다.
+ * @details 축별 역스케일을 적용하므로 부모의 각 스케일 성분은 0이 아니어야 합니다.
+ */
 FTransform FTransform::GetRelativeTransform(const FTransform& Parent) const {
     return { Parent.InverseTransformPosition(mLocation), Parent.mRotation.Inverse() * mRotation, mScale / Parent.mScale };
 }

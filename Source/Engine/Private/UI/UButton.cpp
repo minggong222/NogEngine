@@ -1,3 +1,9 @@
+/**
+ * @file UButton.cpp
+ * @brief 포인터 상태에 따라 버튼을 그리며 클릭 이벤트와 자식 콘텐츠를 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UButton.h"
 
 #include <utility>

@@ -147,6 +147,7 @@ namespace Renderer {
 			return false;
 		}
 
+		// 글리프 정점과 아틀라스 UV는 문자열에 의해 결정됩니다. 위치·크기·색은 드로마다 Constants로 적용합니다.
 		if (!mLayouts.contains(Text)) {
 			if (mLayouts.size() >= 128) {
 				mLayouts.clear();

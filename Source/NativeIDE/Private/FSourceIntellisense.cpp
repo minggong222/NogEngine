@@ -1,3 +1,9 @@
+/**
+ * @file FSourceIntellisense.cpp
+ * @brief Lua·HLSL 문서 변경을 언어 서버에 전달하고 진단과 자동 완성 응답을 편집기에 적용합니다.
+ * @ingroup NativeIDE
+ */
+
 #include "FSourceIntellisense.h"
 #include "Core/FilePath.h"
 #include "Core/Types.h"
@@ -315,6 +321,7 @@ void FSourceIntellisense::HandleMessage(const rapidjson::Value& Message) {
         }
     } else if (Id.IsUint64() && Id.GetUint64() == mCompletionRequest) {
         mCompletionRequest = 0;
+        // 요청 이후 문서나 커서가 바뀌면 같은 요청 ID의 응답도 현재 입력을 위한 제안으로 사용할 수 없습니다.
         if (mCompletionVersion == mVersion && mCompletionPosition == mEditor.GetCurrentCursorPosition()) {
             ApplyCompletions(Get(Message, "result"));
         }

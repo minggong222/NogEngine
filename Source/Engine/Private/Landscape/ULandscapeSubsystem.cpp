@@ -1,3 +1,9 @@
+/**
+ * @file ULandscapeSubsystem.cpp
+ * @brief 월드의 루트 지형, 스트리밍 프록시와 타일 등록을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ULandscapeSubsystem.h"
 #include "Engine/Landscape/ALandscape.h"
 #include "Engine/Landscape/ALandscapeStreamingProxy.h"

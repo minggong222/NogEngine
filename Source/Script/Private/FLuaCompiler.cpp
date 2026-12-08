@@ -1,3 +1,9 @@
+/**
+ * @file FLuaCompiler.cpp
+ * @brief 편집 중인 Lua 소스가 실행 없이 파싱되는지 검사하고 오류 위치를 전달합니다.
+ * @ingroup Script
+ */
+
 #include "Script/FLuaCompiler.h"
 
 #include "Core/FilePath.h"

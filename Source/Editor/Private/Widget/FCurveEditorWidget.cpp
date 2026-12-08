@@ -1,3 +1,9 @@
+/**
+ * @file FCurveEditorWidget.cpp
+ * @brief 시간·값 곡선의 뷰 범위, 키 선택과 보간 제어를 편집합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FCurveEditorWidget.h"
 
 #include "EditorStyle.h"

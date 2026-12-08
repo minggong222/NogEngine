@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleLifetime.cpp
+ * @brief 생성 시점에 입자의 전체 수명을 지정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleLifetime.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

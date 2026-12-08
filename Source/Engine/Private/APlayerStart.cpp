@@ -1,3 +1,9 @@
+/**
+ * @file APlayerStart.cpp
+ * @brief 플레이어 생성 위치·방향과 선택에 사용할 태그를 정의합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/APlayerStart.h"
 #include "Core/Literals/UnitLiterals.h"
 #include "CoreUObject/Reflection/Cast.h"

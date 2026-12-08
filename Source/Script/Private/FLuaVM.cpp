@@ -1,3 +1,9 @@
+/**
+ * @file FLuaVM.cpp
+ * @brief Lua VM을 구성하고 청크별 실행 환경과 콜백을 준비합니다.
+ * @ingroup Script
+ */
+
 #include "Script/FLuaVM.h"
 #include "Core/Types.h"
 
@@ -88,6 +94,7 @@ bool FLuaVM::CreateExecution(const sol::protected_function& Chunk, const FBindEn
     BindEnvironment(Execution.mEnvironment);
     Execution.mEnvironment["Tasks"] = Execution.mTasks;
 
+    // 컴파일된 청크는 여러 인스턴스가 재사용합니다. 초기화 호출 동안에만 이 인스턴스의 환경을 연결합니다.
     const auto PreviousEnvironment{sol::get_environment(Chunk)};
     sol::set_environment(Execution.mEnvironment, Chunk);
     const auto Result{Chunk()};

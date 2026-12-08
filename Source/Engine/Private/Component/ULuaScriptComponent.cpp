@@ -1,3 +1,9 @@
+/**
+ * @file ULuaScriptComponent.cpp
+ * @brief 컴포넌트 수명과 Tick을 Lua 인스턴스의 시작·갱신·종료에 연결합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/ULuaScriptComponent.h"
 
 #include "Asset/FAssetManager.h"

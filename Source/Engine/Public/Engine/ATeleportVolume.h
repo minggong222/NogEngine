@@ -1,3 +1,9 @@
+/**
+ * @file ATeleportVolume.h
+ * @brief 트리거 진입 시 플레이어를 지정한 위치로 옮기는 규칙을 관리합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FRotator.h"

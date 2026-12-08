@@ -1,3 +1,9 @@
+/**
+ * @file AGameMode.h
+ * @brief 플레이 시작 위치와 폰 클래스를 선택하고 플레이어의 생성 및 재시작을 조정합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FTransform.h"

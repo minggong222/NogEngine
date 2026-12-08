@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeComponentSceneProxy.cpp
+ * @brief 지형 타일의 격자, 높이맵·가중치맵과 재질 데이터를 렌더러에 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/FLandscapeComponentSceneProxy.h"
 #include "Engine/Landscape/ULandscapeComponent.h"
 #include "Asset/UStaticMesh.h"

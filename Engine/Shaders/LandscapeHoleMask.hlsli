@@ -1,3 +1,8 @@
+/**
+ * @file LandscapeHoleMask.hlsli
+ * @brief 지형 구멍 마스크를 읽어 가려야 할 표면 픽셀을 판별합니다.
+ */
+
 #ifndef NogLandscapeHoleMaskIncluded
 #define NogLandscapeHoleMaskIncluded
 

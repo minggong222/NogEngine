@@ -1,3 +1,8 @@
+/**
+ * @file Decal.hlsl
+ * @brief 깊이로 복원한 표면을 데칼 로컬 공간으로 옮기고 색과 노멀을 G-buffer에 합성합니다.
+ */
+
 cbuffer DecalConstants : register(b0) {
     row_major float4x4 InverseViewProjection;
     row_major float4x4 WorldToDecal;
@@ -25,6 +30,7 @@ float2 GetDecalUV(float4 Position) {
     const float Depth = {SceneDepth.Load(int3(int2(Position.xy), 0))};
     const float2 UV = {Position.xy * ScreenAndOpacity.xy};
     const float2 Ndc = {UV * float2(2.0f, -2.0f) + float2(-1.0f, 1.0f)};
+    // 화면에 그리는 사각형의 깊이 대신 불투명 표면의 깊이로 위치를 복원해 데칼 상자 안인지 검사합니다.
     const float4 World = {mul(float4(Ndc, Depth, 1.0f), InverseViewProjection)};
     const float3 Local = {mul(World, WorldToDecal).xyz / World.w};
 

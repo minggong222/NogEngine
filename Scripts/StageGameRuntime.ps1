@@ -1,3 +1,5 @@
+# 독립 실행에 필요한 실행 파일과 빌드 구성별 DLL을 런타임 폴더에 모읍니다.
+
 param(
     [Parameter(Mandatory = $true)][string]$RuntimeDirectory,
     [Parameter(Mandatory = $true)][string]$RedistDirectory,

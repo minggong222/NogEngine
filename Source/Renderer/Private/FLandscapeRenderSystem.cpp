@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeRenderSystem.cpp
+ * @brief 현재 뷰에서 사용할 지형 타일과 경계 LOD를 계산하고 그림자 캐시 개정을 갱신합니다.
+ * @ingroup Renderer
+ */
+
 #include "FLandscapeRenderSystem.h"
 
 #include "Asset/UStaticMesh.h"
@@ -111,6 +117,7 @@ namespace Renderer {
             CasterLods.emplace(ComponentId, Result.mByComponent.at(ComponentId));
         }
 
+        // 그림자를 만드는 타일의 내부 또는 에지 LOD가 바뀌면 실루엣이 달라져 기존 그림자 캐시를 무효화합니다.
         if (CasterLods != mPreviousCasterLods) {
             mPreviousCasterLods = std::move(CasterLods);
             mShadowRevision = Core::FRevision::Next();

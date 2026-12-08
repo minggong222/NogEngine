@@ -1,4 +1,5 @@
 @echo off
+rem Regenerates the solution with the requested Visual Studio generator.
 setlocal
 
 set "Generator=%~1"

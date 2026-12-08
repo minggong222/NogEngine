@@ -1,3 +1,9 @@
+/**
+ * @file RecastHelpers.cpp
+ * @brief 엔진과 Recast/Detour의 좌표계 및 내비게이션 보조 값을 변환합니다.
+ * @ingroup Engine
+ */
+
 #include "Navigation/RecastHelpers.h"
 
 namespace Engine {

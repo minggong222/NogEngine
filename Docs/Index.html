@@ -30,7 +30,7 @@
             <div class="SectionHeading"><h2 id="ArchitectureTitle">프로젝트 관계</h2><a href="ModuleDependencies.svg">확대 ↗</a></div>
             <p class="SectionIntro">@@ProjectCount@@개 프로젝트: 실행 파일 Nog · 자체 라이브러리 @@ModuleCount@@개. 외부 라이브러리는 vcpkg로 관리합니다.</p>
             <figure class="GraphPanel">
-                <div class="GraphViewport"><img src="ModuleDependencies.svg" alt="Nog 실행 파일과 9개 라이브러리의 의존성."></div>
+                <div class="GraphViewport"><img src="ModuleDependencies.svg" alt="Nog 실행 파일과 엔진 라이브러리의 의존성."></div>
                 <figcaption>화살표는 의존 대상. 실선 Public · 파선 Private · 파란 점선 실행 링크.</figcaption>
             </figure>
             <details class="DependencyDetails">
@@ -46,7 +46,7 @@
             </details>
         </section>
         <section id="Runtime" class="Section" aria-labelledby="RuntimeTitle">
-            <div class="SectionHeading"><h2 id="RuntimeTitle">한 프레임</h2><a href="./api/class_f_application.html">실행 코드 ↗</a></div>
+            <div class="SectionHeading"><h2 id="RuntimeTitle">한 프레임</h2><a href="./api/class_app_1_1_f_application.html">실행 코드 ↗</a></div>
             <figure class="GraphPanel">
                 <div class="GraphViewport"><img src="Graphs/Frame.svg" alt="입력과 UI, 월드 실행, 렌더 동기화, 장면과 UI 그리기, 화면 출력 순서로 반복."></div>
                 <figcaption>시작: 창 → 렌더러 → 에디터. 종료는 역순.</figcaption>
@@ -58,39 +58,81 @@
             <div class="ProjectList">
                 <details id="Project-Nog" class="ProjectDetails">
                     <summary><span class="ProjectName">Nog <small>Source/App</small></span><span>실행 루프</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Nog.svg" loading="lazy" alt="FApplication이 창, 렌더러, 에디터 엔진과 프레임 타이머를 소유하는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_f_application.html">FApplication</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/App">소스 ↗</a><a href="Graphs/Nog.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Nog.svg" loading="lazy" alt="FApplication이 창, 렌더러, 에디터 엔진과 프레임 타이머를 소유하는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_app_1_1_f_application.html">FApplication</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/App">소스 ↗</a><a href="Graphs/Nog.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-Platform" class="ProjectDetails">
                     <summary><span class="ProjectName">Platform</span><span>창·메시지</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Platform.svg" loading="lazy" alt="FWindowsApplication의 Win32 창 관리와 메시지 처리 관계."></div></figure><p class="SourceLinks"><a href="./api/class_f_windows_application.html">FWindowsApplication</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Platform">소스 ↗</a><a href="Graphs/Platform.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Platform.svg" loading="lazy" alt="FWindowsApplication의 Win32 창 관리와 메시지 처리 관계."></div></figure><p class="SourceLinks"><a href="./api/class_platform_1_1_f_windows_application.html">FWindowsApplication</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Platform">소스 ↗</a><a href="Graphs/Platform.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-Core" class="ProjectDetails">
                     <summary><span class="ProjectName">Core</span><span>수학·공통 타입</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Core.svg" loading="lazy" alt="FTransform과 FVector, FQuat, FMatrix의 수학 관계 및 FBox와 FRay의 FVector 포함 관계."></div></figure><p class="SourceLinks"><a href="./api/struct_f_transform.html">FTransform</a><a href="./api/class_f_archive.html">FArchive</a><a href="./api/class_f_frame_timer.html">FFrameTimer</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Core">소스 ↗</a><a href="Graphs/Core.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Core.svg" loading="lazy" alt="FTransform과 FVector, FQuat, FMatrix의 수학 관계 및 FBox와 FRay의 FVector 포함 관계."></div></figure><p class="SourceLinks"><a href="./api/struct_f_transform.html">FTransform</a><a href="./api/class_core_1_1_f_archive.html">FArchive</a><a href="./api/class_core_1_1_f_frame_timer.html">FFrameTimer</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Core">소스 ↗</a><a href="Graphs/Core.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-CoreUObject" class="ProjectDetails">
                     <summary><span class="ProjectName">CoreUObject</span><span>객체·리플렉션</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/CoreUObject.svg" loading="lazy" alt="UObject의 레지스트리 등록, 핸들 조회, UClass와 FProperty 메타데이터 관계."></div></figure><p class="SourceLinks"><a href="./api/class_u_object.html">UObject</a><a href="./api/class_f_object_registry.html">FObjectRegistry</a><a href="./api/class_u_class.html">UClass</a><a href="./api/class_f_property.html">FProperty</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/CoreUObject">소스 ↗</a><a href="Graphs/CoreUObject.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/CoreUObject.svg" loading="lazy" alt="UObject의 레지스트리 등록, 핸들 조회, UClass와 FProperty 메타데이터 관계."></div></figure><p class="SourceLinks"><a href="./api/class_core_u_object_1_1_u_object.html">UObject</a><a href="./api/class_core_u_object_1_1_f_object_registry.html">FObjectRegistry</a><a href="./api/class_core_u_object_1_1_u_class.html">UClass</a><a href="./api/class_core_u_object_1_1_f_property.html">FProperty</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/CoreUObject">소스 ↗</a><a href="Graphs/CoreUObject.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-Serialization" class="ProjectDetails">
                     <summary><span class="ProjectName">Serialization</span><span>JSON 입출력</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Serialization.svg" loading="lazy" alt="FJsonArchive가 FArchive를 구현하고 RapidJSON을 이용해 JSON 파일을 읽고 쓰는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_f_json_archive.html">FJsonArchive</a><a href="./api/class_f_archive.html">FArchive</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Serialization">소스 ↗</a><a href="Graphs/Serialization.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Serialization.svg" loading="lazy" alt="FJsonArchive가 FArchive를 구현하고 RapidJSON을 이용해 JSON 파일을 읽고 쓰는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_serialization_1_1_f_json_archive.html">FJsonArchive</a><a href="./api/class_core_1_1_f_archive.html">FArchive</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Serialization">소스 ↗</a><a href="Graphs/Serialization.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-RenderCore" class="ProjectDetails">
                     <summary><span class="ProjectName">RenderCore</span><span>렌더러 인터페이스</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/RenderCore.svg" loading="lazy" alt="FRenderer가 IRendererModule을 구현하며 장면, 뷰, 타깃과 통계 인터페이스를 연결하는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_i_renderer_module.html">IRendererModule</a><a href="./api/struct_f_render_stats.html">FRenderStats</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/RenderCore">소스 ↗</a><a href="Graphs/RenderCore.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/RenderCore.svg" loading="lazy" alt="FRenderer가 IRendererModule을 구현하며 장면, 뷰, 타깃과 통계 인터페이스를 연결하는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_render_core_1_1_i_renderer_module.html">IRendererModule</a><a href="./api/struct_render_core_1_1_f_render_stats.html">FRenderStats</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/RenderCore">소스 ↗</a><a href="Graphs/RenderCore.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-Engine" class="ProjectDetails">
                     <summary><span class="ProjectName">Engine</span><span>월드·액터·컴포넌트</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Engine.svg" loading="lazy" alt="UEngine에서 월드, 레벨, 액터와 컴포넌트로 이어지는 소유 관계 및 공간·프리미티브·정적 메시 컴포넌트 상속 관계."></div></figure><p class="SourceLinks"><a href="./api/class_u_engine.html">UEngine</a><a href="./api/class_u_world.html">UWorld</a><a href="./api/class_a_actor.html">AActor</a><a href="./api/class_u_actor_component.html">UActorComponent</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Engine">소스 ↗</a><a href="Graphs/Engine.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Engine.svg" loading="lazy" alt="UEngine에서 월드, 레벨, 액터와 컴포넌트로 이어지는 소유 관계 및 공간·프리미티브·정적 메시 컴포넌트 상속 관계."></div></figure><p class="SourceLinks"><a href="./api/class_engine_1_1_u_engine.html">UEngine</a><a href="./api/class_engine_1_1_u_world.html">UWorld</a><a href="./api/class_engine_1_1_a_actor.html">AActor</a><a href="./api/class_engine_1_1_u_actor_component.html">UActorComponent</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Engine">소스 ↗</a><a href="Graphs/Engine.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-Renderer" class="ProjectDetails">
                     <summary><span class="ProjectName">Renderer</span><span>D3D11 렌더링</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Renderer.svg" loading="lazy" alt="FRenderer의 인터페이스 구현, FScene의 프록시 보유, FSceneRenderer의 장면 렌더와 FDXRenderTarget 출력 관계."></div></figure><p class="SourceLinks"><a href="./api/class_f_renderer.html">FRenderer</a><a href="./api/class_f_scene.html">FScene</a><a href="./api/class_f_scene_renderer.html">FSceneRenderer</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Renderer">소스 ↗</a><a href="Graphs/Renderer.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Renderer.svg" loading="lazy" alt="FRenderer의 인터페이스 구현, FScene의 프록시 보유, FMeshPass의 드로 목록 구성과 FDXRenderTarget 출력 관계."></div></figure><p class="SourceLinks"><a href="./api/class_renderer_1_1_f_renderer.html">FRenderer</a><a href="./api/class_renderer_1_1_f_scene.html">FScene</a><a href="./api/class_renderer_1_1_f_mesh_pass.html">FMeshPass</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Renderer">소스 ↗</a><a href="Graphs/Renderer.svg">그림 확대 ↗</a></p></div>
                 </details>
                 <details id="Project-Editor" class="ProjectDetails">
                     <summary><span class="ProjectName">Editor</span><span>선택·편집·뷰포트</span></summary>
-                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Editor.svg" loading="lazy" alt="UEditorEngine이 편집 컨텍스트, 뷰포트와 UI를 소유하고 패널과 뷰포트 클라이언트가 같은 편집 컨텍스트를 참조하는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_u_editor_engine.html">UEditorEngine</a><a href="./api/class_f_editor_context.html">FEditorContext</a><a href="./api/class_f_editor_viewport.html">FEditorViewport</a><a href="./api/class_f_editor_viewport_client.html">FEditorViewportClient</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Editor">소스 ↗</a><a href="Graphs/Editor.svg">그림 확대 ↗</a></p></div>
+                    <div class="ProjectBody"><figure><div class="GraphViewport"><img src="Graphs/Editor.svg" loading="lazy" alt="UEditorEngine이 편집 컨텍스트, 뷰포트와 UI를 소유하고 패널과 뷰포트 클라이언트가 같은 편집 컨텍스트를 참조하는 관계."></div></figure><p class="SourceLinks"><a href="./api/class_editor_1_1_u_editor_engine.html">UEditorEngine</a><a href="./api/class_editor_1_1_f_editor_context.html">FEditorContext</a><a href="./api/class_editor_1_1_f_editor_viewport.html">FEditorViewport</a><a href="./api/class_editor_1_1_f_editor_viewport_client.html">FEditorViewportClient</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Editor">소스 ↗</a><a href="Graphs/Editor.svg">그림 확대 ↗</a></p></div>
+                </details>
+                <details id="Project-Asset" class="ProjectDetails">
+                    <summary><span class="ProjectName">Asset</span><span>에셋 저장·임포트</span></summary>
+                    <div class="ProjectBody">
+                        <p>프로젝트와 엔진 콘텐츠 경로를 해석하고 에셋의 로드·캐시·저장을 관리합니다.</p>
+                        <p class="SourceLinks"><a href="./api/class_asset_1_1_f_asset_manager.html">FAssetManager</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Asset">소스 ↗</a></p>
+                    </div>
+                </details>
+                <details id="Project-PhysicsRuntime" class="ProjectDetails">
+                    <summary><span class="ProjectName">PhysicsRuntime</span><span>PhysX 장면과 강체</span></summary>
+                    <div class="ProjectBody">
+                        <p>물리 장면을 고정 스텝으로 진행하고, 접촉 결과와 움직인 강체를 월드에 제공합니다.</p>
+                        <p class="SourceLinks"><a href="./api/class_physics_runtime_1_1_f_physics_scene.html">FPhysicsScene</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/PhysicsRuntime">소스 ↗</a></p>
+                    </div>
+                </details>
+                <details id="Project-Viewer" class="ProjectDetails">
+                    <summary><span class="ProjectName">Viewer</span><span>에셋 미리보기</span></summary>
+                    <div class="ProjectBody">
+                        <p>전용 월드와 렌더 장면에서 메시·애니메이션을 프리뷰하고 썸네일 캡처를 지원합니다.</p>
+                        <p class="SourceLinks"><a href="./api/class_viewer_1_1_f_preview_scene.html">FPreviewScene</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Viewer">소스 ↗</a></p>
+                    </div>
+                </details>
+                <details id="Project-Script" class="ProjectDetails">
+                    <summary><span class="ProjectName">Script</span><span>Lua 실행 환경</span></summary>
+                    <div class="ProjectBody">
+                        <p>Lua 청크를 로드하고 인스턴스마다 코루틴 작업과 생명주기 콜백을 준비합니다.</p>
+                        <p class="SourceLinks"><a href="./api/class_script_1_1_f_lua_v_m.html">FLuaVM</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/Script">소스 ↗</a></p>
+                    </div>
+                </details>
+                <details id="Project-NativeIDE" class="ProjectDetails">
+                    <summary><span class="ProjectName">NativeIDE</span><span>Lua·HLSL 편집</span></summary>
+                    <div class="ProjectBody">
+                        <p>에디터에서 스크립트와 셰이더를 열어 편집하고 빌드 진단과 자동 완성을 연결합니다.</p>
+                        <p class="SourceLinks"><a href="./api/class_native_i_d_e_1_1_f_i_d_e_content.html">FIDEContent</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/NativeIDE">소스 ↗</a></p>
+                    </div>
+                </details>
+                <details id="Project-TGL" class="ProjectDetails">
+                    <summary><span class="ProjectName">TGL</span><span>노드 그래프 편집</span></summary>
+                    <div class="ProjectBody">
+                        <p>머티리얼·애니메이션 도구가 사용하는 노드, 핀과 링크의 그래프 편집 UI를 제공합니다.</p>
+                        <p class="SourceLinks"><a href="./api/class_t_g_l_1_1_f_node_builder.html">FNodeBuilder</a><a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/Source/TGL">소스 ↗</a></p>
+                    </div>
                 </details>
                 <details id="Project-ImGui" class="ProjectDetails">
                     <summary><span class="ProjectName">ImGui <small>vcpkg 패키지</small></span><span>UI·백엔드</span></summary>

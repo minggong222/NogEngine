@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeBrush.h
+ * @brief 월드 거리의 브러시 반경과 감쇠를 높이 샘플 영역의 가중치로 변환합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector2.h"

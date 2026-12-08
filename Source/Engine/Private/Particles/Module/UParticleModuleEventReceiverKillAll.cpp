@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleEventReceiverKillAll.cpp
+ * @brief 수신한 이벤트에 맞춰 이미터의 활성 입자를 제거합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventReceiverKillAll.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"
 

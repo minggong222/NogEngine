@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeSplatMapSource.h
+ * @brief RGBA 스플랫맵을 샘플링해 각 지형 타일의 레이어 가중치 텍스처로 굽습니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Engine/Landscape/FLandscapeWeightmapData.h"

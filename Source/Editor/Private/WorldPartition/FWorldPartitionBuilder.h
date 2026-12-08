@@ -1,3 +1,9 @@
+/**
+ * @file FWorldPartitionBuilder.h
+ * @brief 편집 씬의 액터를 영속 레벨과 셀로 분류하고 빌드 결과의 유효성을 판단합니다.
+ * @ingroup Editor
+ */
+
 #pragma once
 
 #include "Core/Types.h"

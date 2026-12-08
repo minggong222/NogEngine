@@ -1,3 +1,5 @@
+-- 스크립트 인스턴스가 사용할 코루틴 작업과 생명주기 콜백 수집 함수를 정의합니다.
+
 local CreateThread, ResumeThread, ThreadStatus, YieldThread = coroutine.create, coroutine.resume, coroutine.status, coroutine.yield
 
 local function MakeTasks()

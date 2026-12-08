@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleCollision.cpp
+ * @brief 파티클 이동 경로의 충돌을 검사하고 충돌 반응과 이벤트를 처리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleCollision.h"
 #include "Core/Literals/UnitLiterals.h"
 #include "Engine/Particles/FBaseParticle.h"

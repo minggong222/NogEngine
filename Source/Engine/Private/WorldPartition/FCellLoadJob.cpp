@@ -1,3 +1,9 @@
+/**
+ * @file FCellLoadJob.cpp
+ * @brief 셀의 읽기와 객체 생성·등록 작업을 시간 예산에 맞춰 단계별로 진행합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/WorldPartition/FCellLoadJob.h"
 #include "CoreUObject/Reflection/NewObject.h"
 #include "Engine/ULevel.h"

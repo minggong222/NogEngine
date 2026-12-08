@@ -1,3 +1,8 @@
+/**
+ * @file LandscapeSplat.hlsli
+ * @brief 지형 가중치의 채널 배치에 따라 여러 레이어 재질을 합성합니다.
+ */
+
 #ifndef NogLandscapeSplatIncluded
 #define NogLandscapeSplatIncluded
 

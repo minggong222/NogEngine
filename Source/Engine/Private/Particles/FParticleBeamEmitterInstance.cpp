@@ -1,3 +1,9 @@
+/**
+ * @file FParticleBeamEmitterInstance.cpp
+ * @brief 빔의 시작과 끝, 노이즈 샘플을 렌더링할 스트립 데이터로 변환합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleBeamEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"

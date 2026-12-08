@@ -1,3 +1,9 @@
+/**
+ * @file UMaterialInstance.cpp
+ * @brief 부모 머티리얼에 파라미터 오버라이드를 적용할 인스턴스 데이터와 프리뷰 설정을 관리합니다.
+ * @ingroup Asset
+ */
+
 #include "Asset/MaterialGraph/UMaterialInstance.h"
 #include "Asset/FAssetManager.h"
 #include "Asset/UTexture2D.h"

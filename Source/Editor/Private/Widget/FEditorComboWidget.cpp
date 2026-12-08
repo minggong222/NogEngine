@@ -1,3 +1,9 @@
+/**
+ * @file FEditorComboWidget.cpp
+ * @brief 선택 가능한 항목을 팝업에 표시하고 선택 인덱스를 반영합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorComboWidget.h"
 #include "Editor/Widget/FEditorButtonWidget.h"
 

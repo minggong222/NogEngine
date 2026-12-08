@@ -1,4 +1,5 @@
 <Project>
+  <!-- 생성된 Visual Studio 프로젝트가 공유하는 vcpkg 설정과 경로를 정의합니다. -->
   <PropertyGroup>
     <VcpkgEnabled>true</VcpkgEnabled>
     <VcpkgEnableManifest>true</VcpkgEnableManifest>

@@ -1,3 +1,9 @@
+/**
+ * @file FRandomStream.cpp
+ * @brief 시드에서 재현 가능한 난수와 범위별 표본을 생성합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Math/FRandomStream.h"
 
 #include <algorithm>

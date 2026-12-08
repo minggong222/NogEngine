@@ -1,3 +1,8 @@
+/**
+ * @file PixelInput.hlsli
+ * @brief 정점과 픽셀 단계가 공유하는 위치·표면·텍스처 보간 데이터 형식입니다.
+ */
+
 #ifndef NogPixelInputIncluded
 #define NogPixelInputIncluded
 

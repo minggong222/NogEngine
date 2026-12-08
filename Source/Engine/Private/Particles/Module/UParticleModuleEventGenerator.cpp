@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleEventGenerator.cpp
+ * @brief 발생시킬 파티클 이벤트 종류와 이름을 설정하는 모듈입니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleEventGenerator.h"
 
 namespace Engine {

@@ -218,7 +218,7 @@ namespace Viewer {
          * @brief 외부에서 소유하며 직접 2D로 표시할 텍스처입니다.
          */
         CoreUObject::TObjectRef<Asset::UTexture2D> mTexture{};
-        
+
 
         /**
          * @brief 스켈레탈 미리보기의 본 변환과 스키닝 행렬입니다.
@@ -235,7 +235,7 @@ namespace Viewer {
          */
         Core::TArray<Viewer::FBoneShape> mSkeletonShapes{};
         bool mShowBones{};
-        
+
 
         /**
          * @brief Fit과 컬링에 사용하는 미리보기 대상의 월드 공간 AABB입니다.

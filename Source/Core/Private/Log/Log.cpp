@@ -1,3 +1,9 @@
+/**
+ * @file Log.cpp
+ * @brief 로그 호출을 카테고리와 심각도에 따라 공통 출력 경로로 전달합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Log/Log.h"
 
 #include "Core/Base/ErrorHandler.h"

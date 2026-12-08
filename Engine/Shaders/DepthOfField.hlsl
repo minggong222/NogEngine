@@ -103,6 +103,7 @@ float2 GetLayerWeights(float Depth, float Radius) {
     return Weights * (1.0f - Settings.zw);
 }
 
+// 절반 해상도의 출력 텍셀은 원본 2×2 픽셀의 색과 깊이를 읽어 전경·배경 커버리지를 각각 누적합니다.
 FDepthOfFieldSeparation SeparateDepthOfField(FVertexOutput Input) {
     const int2 FirstPixel = {int2(Input.mPosition.xy) * 2};
     const int2 LastPixel = {int2(ScreenSize.xy) - 1};

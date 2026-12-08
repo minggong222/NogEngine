@@ -1,3 +1,9 @@
+/**
+ * @file FEditorContentWidget.cpp
+ * @brief 에디터 위젯의 콘텐츠 영역과 필요한 레이아웃 크기를 계산하는 기반을 제공합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorContentWidget.h"
 
 #include <utility>

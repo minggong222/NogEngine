@@ -1,3 +1,9 @@
+/**
+ * @file FParticleEditorToolkit.cpp
+ * @brief 파티클 에셋의 작업 사본, 프리뷰 재생과 저장·닫기 흐름을 관리합니다.
+ * @ingroup Editor
+ */
+
 #include "FParticleEditorToolkit.h"
 
 #include "Asset/FAssetManager.h"

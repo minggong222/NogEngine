@@ -1,3 +1,9 @@
+/**
+ * @file FSubsystemCollection.cpp
+ * @brief 소유 범위별 서브시스템을 만들고 초기화·월드 변경·Tick·종료 이벤트를 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Subsystem/FSubsystemCollection.h"
 #include "Engine/Subsystem/UGameInstanceSubsystem.h"
 #include "Engine/Subsystem/UWorldSubsystem.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FMaterialInstanceEditorToolkit.cpp
+ * @brief 부모 머티리얼과 파라미터 오버라이드를 편집하고 결과를 메시 프리뷰에 표시합니다.
+ * @ingroup Editor
+ */
+
 #include "FMaterialInstanceEditorToolkit.h"
 #include "Asset/UStaticMesh.h"
 #include "Asset/UTexture2D.h"

@@ -1,3 +1,9 @@
+/**
+ * @file UParticleSystemComponent.cpp
+ * @brief 이미터 인스턴스, 파티클 이벤트와 렌더 프록시로 전달할 프레임 데이터를 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/UParticleSystemComponent.h"
 #include "Engine/Component/UCameraComponent.h"
 #include "Engine/Particles/FBaseParticle.h"

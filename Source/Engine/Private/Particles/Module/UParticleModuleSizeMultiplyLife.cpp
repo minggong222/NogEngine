@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleSizeMultiplyLife.cpp
+ * @brief 입자의 기준 크기에 수명 곡선 배율을 적용합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSizeMultiplyLife.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FGameUIRenderer.cpp
+ * @brief 위젯의 사각형·이미지·텍스트 그리기 명령을 D3D11 뷰포트 출력으로 변환합니다.
+ * @ingroup Renderer
+ */
+
 #include "FGameUIRenderer.h"
 #include "FTextRenderer.h"
 #include "Asset/UTexture2D.h"

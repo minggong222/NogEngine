@@ -1,3 +1,9 @@
+/**
+ * @file USubobjectDataSubsystem.cpp
+ * @brief 액터 컴포넌트의 편집 계층을 수집하고 컴포넌트 생성·부착·루트 교체를 중계합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/USubobjectDataSubsystem.h"
 #include "CoreUObject/Reflection/Cast.h"
 #include "CoreUObject/Reflection/FArrayOps.h"

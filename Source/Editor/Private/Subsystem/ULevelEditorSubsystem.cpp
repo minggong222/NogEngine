@@ -1,3 +1,9 @@
+/**
+ * @file ULevelEditorSubsystem.cpp
+ * @brief 레벨 파일 작업 및 Play·Simulate·Stop 요청을 레벨 편집 흐름에 전달합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/ULevelEditorSubsystem.h"
 #include "Editor/EditorEngine.h"
 

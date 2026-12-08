@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleColor.cpp
+ * @brief 생성된 입자의 색과 알파를 분포에서 정합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleColor.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

@@ -1,3 +1,9 @@
+/**
+ * @file FShaderAssets.cpp
+ * @brief 에셋 저장 시 기존 GUID를 보존하고 셰이더·머티리얼과 관련 에셋의 로드 및 저장을 연결합니다.
+ * @ingroup Asset
+ */
+
 #include "Asset/FAssetManager.h"
 
 #include "Asset/UMaterial.h"

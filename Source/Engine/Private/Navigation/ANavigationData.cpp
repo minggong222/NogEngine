@@ -1,3 +1,9 @@
+/**
+ * @file ANavigationData.cpp
+ * @brief 월드와 연결되는 내비게이션 데이터 액터의 공통 기반입니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Navigation/ANavigationData.h"
 
 #include "Engine/Navigation/UNavigationSystem.h"

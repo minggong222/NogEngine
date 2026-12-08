@@ -185,6 +185,7 @@ float4 ApplyFog(float2 UV, float4 Color, float Depth) {
     float LowerExponent = {clamp(-FogParameters.y * (min(StartHeight, EndHeight) - FogParameters.z), -80.0f, 40.0f)};
     float HeightDelta = {FogParameters.y * abs(EndHeight - StartHeight)};
     float Integral = {HeightDelta < 0.001f ? 1.0f - 0.5f * HeightDelta + HeightDelta * HeightDelta / 6.0f : (1.0f - exp(-HeightDelta)) / HeightDelta};
+    // 광선을 따라 적분한 밀도가 광학 깊이입니다. exp(-OpticalDepth)는 장면 색이 남는 비율입니다.
     float OpticalDepth = {FogParameters.x * exp(LowerExponent) * SegmentLength * Integral};
     float Opacity = {min(1.0f - exp(-OpticalDepth), FogParameters.w)};
 

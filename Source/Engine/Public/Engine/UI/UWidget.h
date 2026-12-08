@@ -1,3 +1,9 @@
+/**
+ * @file UWidget.h
+ * @brief 가시성, 히트 테스트, 배치와 포인터 입력을 정의하는 런타임 UI 기반입니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/Math/FVector2.h"

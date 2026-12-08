@@ -1,3 +1,8 @@
+/**
+ * @file PixelInput.hlsli
+ * @brief 정점과 픽셀 단계가 공유하는 위치·표면·텍스처 보간 데이터 형식입니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 #ifndef NogPixelInputIncluded
 #define NogPixelInputIncluded
 

@@ -1,3 +1,9 @@
+/**
+ * @file EProgressBarFillType.h
+ * @brief 진행률 표시가 채워지는 방향과 방식을 나타냅니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

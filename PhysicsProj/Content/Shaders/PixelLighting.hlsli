@@ -1,3 +1,8 @@
+/**
+ * @file PixelLighting.hlsli
+ * @brief 픽셀 위치와 표면 노멀을 사용해 광원 목록·그림자를 평가하는 조명 보조 함수입니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+ */
+
 #ifndef NogPixelLightingIncluded
 #define NogPixelLightingIncluded
 

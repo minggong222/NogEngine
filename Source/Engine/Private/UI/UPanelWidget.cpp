@@ -1,3 +1,9 @@
+/**
+ * @file UPanelWidget.cpp
+ * @brief 런타임 위젯의 자식 등록과 제거를 관리하는 패널의 공통 기반입니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UPanelWidget.h"
 
 #include <algorithm>

@@ -1,3 +1,9 @@
+/**
+ * @file OutputDeviceRedirector.cpp
+ * @brief 로그를 등록된 출력 장치로 전달하고 에디터가 조회할 최근 메시지를 보존합니다.
+ * @ingroup Core
+ */
+
 #include "Core/Log/OutputDeviceRedirector.h"
 #include "Core/Types.h"
 

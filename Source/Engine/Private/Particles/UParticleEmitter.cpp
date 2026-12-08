@@ -1,3 +1,9 @@
+/**
+ * @file UParticleEmitter.cpp
+ * @brief 이미터의 LOD와 모듈 저장 공간을 준비하고 실행 인스턴스를 생성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/UParticleEmitter.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

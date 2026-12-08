@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleSize.cpp
+ * @brief 생성 시 입자의 기준 크기를 분포에서 읽어 적용합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleSize.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"

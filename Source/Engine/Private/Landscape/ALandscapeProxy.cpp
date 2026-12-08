@@ -1,3 +1,9 @@
+/**
+ * @file ALandscapeProxy.cpp
+ * @brief 지형 타일과 공유 높이맵 영역을 소유하고 렌더·충돌 컴포넌트를 구성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ALandscapeProxy.h"
 #include "FLandscapeHeightmapSource.h"
 

@@ -1,3 +1,9 @@
+/**
+ * @file UCanvasPanel.cpp
+ * @brief 앵커와 위치에 맞춰 자식 위젯을 배치하고 포인터 이벤트를 전달합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UCanvasPanel.h"
 
 namespace Engine {

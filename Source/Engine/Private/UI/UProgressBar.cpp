@@ -1,3 +1,9 @@
+/**
+ * @file UProgressBar.cpp
+ * @brief 진행률과 목표값을 보간해 배경·채움 형태로 그립니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UI/UProgressBar.h"
 
 #include <algorithm>

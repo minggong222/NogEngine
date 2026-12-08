@@ -155,9 +155,11 @@ namespace Core {
             return false;
         }
 
+        // 화면은 아래쪽이 +Y이고 NDC는 위쪽이 +Y이므로 Y를 뒤집습니다.
         const float X{Screen.x * 2.0f / Size.x - 1.0f};
         const float Y{1.0f - Screen.y * 2.0f / Size.y};
 
+        // D3D NDC의 깊이 0과 1을 각각 역투영한 두 월드 점으로 같은 픽셀을 통과하는 광선을 만듭니다.
         Ray.mOrigin = Inverse.TransformPosition({X, Y, 0.0f});
         Ray.mDirection = Inverse.TransformPosition({X, Y, 1.0f}) - Ray.mOrigin;
 

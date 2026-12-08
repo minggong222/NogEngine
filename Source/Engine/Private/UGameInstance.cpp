@@ -1,3 +1,9 @@
+/**
+ * @file UGameInstance.cpp
+ * @brief 여러 씬 전환 동안 유지되는 게임 인스턴스와 그 서브시스템을 관리합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/UGameInstance.h"
 #include "Engine/UWorld.h"
 

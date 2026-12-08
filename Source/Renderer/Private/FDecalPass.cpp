@@ -119,6 +119,7 @@ namespace Renderer {
                 Normal = nullptr;
             }
 
+            // 노멀 합성 시 같은 G-buffer 텍스처를 읽고 쓸 수 없으므로 수신면 노멀을 별도 텍스처에 복사합니다.
             if (Normal != nullptr && ReceiverSource == nullptr) {
                 ReceiverSource = Target.GetDecalNormalSource(Device, false);
 
@@ -138,6 +139,7 @@ namespace Renderer {
             Asset::UTexture2D* PreviousNormals{ReceiverSource};
             D3D11_RECT Overlap{};
 
+            // 앞선 데칼과 겹치는 영역은 앞선 합성 결과 위에 쌓이도록 현재 G-buffer의 노멀을 다시 복사합니다.
             if (Normal != nullptr && IntersectRect(&Overlap, &WrittenNormals, &Scissor)) {
                 PreviousNormals = Target.GetDecalNormalSource(Device, true);
 

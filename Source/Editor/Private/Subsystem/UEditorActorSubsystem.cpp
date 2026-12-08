@@ -1,3 +1,9 @@
+/**
+ * @file UEditorActorSubsystem.cpp
+ * @brief 씬 액터의 선택·생성·복제·삭제를 에디터 컨텍스트에 전달합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Subsystem/UEditorActorSubsystem.h"
 #include "Editor/EditorEngine.h"
 #include "Editor/FEditorContext.h"

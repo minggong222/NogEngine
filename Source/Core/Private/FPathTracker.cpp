@@ -1,3 +1,9 @@
+/**
+ * @file FPathTracker.cpp
+ * @brief 파일의 상태를 추적해 이전 관찰 이후 변경된 경로를 수집합니다.
+ * @ingroup Core
+ */
+
 #include "Core/FPathTracker.h"
 
 #include <chrono>

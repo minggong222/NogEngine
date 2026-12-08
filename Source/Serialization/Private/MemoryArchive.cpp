@@ -40,6 +40,10 @@ namespace Serialization {
         return mReadBytes.size() - mReadOffset;
     }
 
+    /**
+     * @brief 현재 오프셋부터 요청한 범위를 읽고 커서를 전진시킵니다.
+     * @return 원본 버퍼를 빌리는 뷰입니다. 버퍼가 해제되거나 재할당되기 전까지 사용할 수 있습니다.
+     */
     std::span<const Uint8> Serialization::FMemoryArchive::ReadBytes(std::size_t Size) {
         if (HasError()) {
             return {};

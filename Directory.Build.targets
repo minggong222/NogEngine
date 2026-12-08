@@ -1,4 +1,5 @@
 <Project>
+  <!-- 빌드가 끝난 뒤 실행에 필요한 리소스를 배치하는 MSBuild 규칙입니다. -->
   <PropertyGroup>
     <NogToolBuild>$([System.String]::Copy('$(MSBuildProjectDirectory.ToUpperInvariant())\').StartsWith('$(MSBuildThisFileDirectory.ToUpperInvariant()).TOOLS\'))</NogToolBuild>
   </PropertyGroup>

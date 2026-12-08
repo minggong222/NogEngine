@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleTypeDataBeam.cpp
+ * @brief 빔 개수와 렌더링 방식에 맞는 이미터 인스턴스 및 설정을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataBeam.h"
 #include "Engine/Particles/FParticleBeamEmitterInstance.h"
 

@@ -1,3 +1,8 @@
+/**
+ * @file DeferredLighting.hlsl
+ * @brief G-buffer에서 표면 정보를 읽어 조명 결과 또는 선택한 버퍼 시각화를 출력합니다.
+ */
+
 #define LIGHTING_MODEL_PHONG 1
 #define NOG_RECEIVE_SHADOWS 1
 #include "PixelLighting.hlsli"

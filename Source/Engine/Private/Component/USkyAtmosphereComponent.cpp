@@ -1,3 +1,9 @@
+/**
+ * @file USkyAtmosphereComponent.cpp
+ * @brief 지표 반경과 대기 산란 계수를 설정하고 렌더 장면의 대기 프록시를 갱신합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Component/USkyAtmosphereComponent.h"
 
 #include "Engine/FSceneInterface.h"

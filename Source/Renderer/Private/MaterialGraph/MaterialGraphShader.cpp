@@ -1,3 +1,9 @@
+/**
+ * @file MaterialGraphShader.cpp
+ * @brief 머티리얼 그래프 표현식을 HLSL로 생성하고 컴파일 오류를 원본 노드로 역추적합니다.
+ * @ingroup Renderer
+ */
+
 #include "MaterialGraphShader.h"
 
 #include <bit>

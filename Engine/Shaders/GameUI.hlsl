@@ -1,3 +1,8 @@
+/**
+ * @file GameUI.hlsl
+ * @brief 위젯 사각형과 텍스처를 화면 공간 좌표로 그리는 UI 셰이더입니다.
+ */
+
 // 스크린 공간 게임 UI 사각형 및 텍스처 출력 셰이더
 
 cbuffer GameUIConstants : register(b0) {

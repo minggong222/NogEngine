@@ -1,0 +1,1925 @@
+# NogEngine 전체 파일 목록
+
+Git에서 관리하는 1,753개 파일을 폴더별로 찾을 수 있습니다. 모든 파일명은 저장소 내부 경로에 연결됩니다.
+자체 소스와 셰이더의 파일 설명은 소스에 있는 주석을 사용합니다. 에셋과 바이너리는 파일 경로로, 외부 코드는 원래 위치로 연결합니다.
+
+[포트폴리오 기술 문서](Portfolio.md) · [README](../README.md)
+
+| 위치 | 파일 수 | 내용 |
+| --- | ---: | --- |
+| [Source](#source) | 1,142 | 엔진 모듈, 실행 진입점, 헤더 도구와 포함된 외부 코드 |
+| [Engine](#engine) | 69 | 엔진 에셋과 공용 셰이더 |
+| [PhysicsProj](#physicsproj) | 343 | 샘플 프로젝트의 장면, 에셋과 프로젝트 셰이더 |
+| [Templates](#templates) | 71 | 새 프로젝트에 복사하는 기본 구성과 콘텐츠 |
+| [Samples](#samples) | 16 | 기능 확인용 샘플 프로젝트와 리소스 |
+| [Resources](#resources) | 21 | Win32 리소스, 편집기 글꼴·아이콘과 Lua API 선언 |
+| [OBJFiles](#objfiles) | 7 | OBJ 임포트와 뷰어에서 사용할 메시 샘플 |
+| [scenes](#scenes) | 2 | 씬 저장 형식과 예제 데이터 |
+| [Docs](#docs) | 25 | README에서 이어지는 기술 문서, 도표와 생성 설정 |
+| [Scripts](#scripts) | 7 | 솔루션·문서 생성 및 실행 파일과 콘텐츠 배치 도구 |
+| [VcpkgPorts](#vcpkgports) | 37 | 외부 라이브러리의 버전과 빌드 방법을 고정하는 포트 정의 |
+| [저장소 루트](#저장소-루트) | 13 | 빌드 진입점, 모듈·패키지 설정과 Git 설정 |
+
+## Source
+
+### Source/App
+
+- [Application.cpp](../Source/App/Application.cpp) — 플랫폼, 렌더러와 에디터를 연결하는 애플리케이션 수명을 관리합니다.
+- [Application.h](../Source/App/Application.h) — 플랫폼, 렌더러와 에디터를 연결하는 애플리케이션 수명을 관리합니다.
+- [FObjViewerApplication.cpp](../Source/App/FObjViewerApplication.cpp) — 독립 OBJ 뷰어의 실행과 파일 열기입니다.
+- [FObjViewerApplication.h](../Source/App/FObjViewerApplication.h) — 프로젝트 브라우저 없이 실행하는 OBJ 뷰어입니다.
+- [Main.cpp](../Source/App/Main.cpp) — Windows 실행 진입점에서 애플리케이션을 시작합니다.
+- [Nog.rc](../Source/App/Nog.rc) — Windows 실행 파일에 앱 아이콘 리소스를 연결합니다.
+
+### Source/Asset
+
+- [Private/Animation/FAnimDataModel.cpp](../Source/Asset/Private/Animation/FAnimDataModel.cpp) — 시퀀스의 원시 트랙·키프레임과 프레임률 데이터를 관리합니다.
+- [Private/Animation/FAnimStateMachineData.cpp](../Source/Asset/Private/Animation/FAnimStateMachineData.cpp) — 상태별 포즈 그래프와 전이 조건을 보관하고 직렬화하는 상태 머신 에셋 데이터입니다.
+- [Private/Animation/FFrameRate.cpp](../Source/Asset/Private/Animation/FFrameRate.cpp) — 분자·분모 기반의 애니메이션 프레임률과 시간 변환을 제공합니다.
+- [Private/Animation/UAnimGraph.cpp](../Source/Asset/Private/Animation/UAnimGraph.cpp) — 노드·링크·변수로 이루어진 애니메이션 그래프 에셋입니다.
+- [Private/Animation/UAnimSequence.cpp](../Source/Asset/Private/Animation/UAnimSequence.cpp) — 임포트한 본 트랙과 프레임 레이트를 소유하는 애니메이션 클립입니다.
+- [Private/Animation/UBlendSpace.cpp](../Source/Asset/Private/Animation/UBlendSpace.cpp) — 입력 좌표에 따라 샘플 애니메이션의 가중치를 계산하는 에셋의 기반입니다.
+- [Private/Animation/UBlendSpace1D.cpp](../Source/Asset/Private/Animation/UBlendSpace1D.cpp) — X 축 하나에 샘플을 늘어놓고, 입력 양옆의 두 샘플을 거리 비율로 섞습니다.
+- [Private/AssetStats.cpp](../Source/Asset/Private/AssetStats.cpp) — 에셋 로드·임포트와 캐시 사용 통계를 정의합니다.
+- [Private/ETextureUsage.cpp](../Source/Asset/Private/ETextureUsage.cpp) — 텍스처의 GPU 사용 용도 플래그와 비트 연산에 대한 구현입니다.
+- [Private/FAssetFile.cpp](../Source/Asset/Private/FAssetFile.cpp) — 에셋 파일의 종류, 버전, 무결성 검사와 바이너리 입출력에 대한 구현입니다.
+- [Private/FAssetImportScope.cpp](../Source/Asset/Private/FAssetImportScope.cpp) — 임포트 전용 디렉터리의 롤백 구현입니다.
+- [Private/FAssetImportScope.h](../Source/Asset/Private/FAssetImportScope.h) — 임포트 실패 시 새로 만든 의존 에셋을 정리합니다.
+- [Private/FAssetManager.cpp](../Source/Asset/Private/FAssetManager.cpp) — 프로젝트 콘텐츠 경로와 에셋 로드·저장·캐시를 구현합니다.
+- [Private/FAssetSerialization.h](../Source/Asset/Private/FAssetSerialization.h) — 메시 배열의 원소 개수 검증과 바이너리 직렬화에 대한 선언입니다.
+- [Private/FClothingAssetFactory.cpp](../Source/Asset/Private/FClothingAssetFactory.cpp) — 스켈레탈 메시의 섹션으로 천 에셋을 만들고 섹션에 연결하는 함수를 구현합니다.
+- [Private/FClothingSectionData.cpp](../Source/Asset/Private/FClothingSectionData.cpp) — 스켈레탈 메시의 섹션 하나가 천 에셋을 따르기 위한 연결 데이터를 구현합니다.
+- [Private/FMaterialAssetData.cpp](../Source/Asset/Private/FMaterialAssetData.cpp) — 재질의 저장 가능한 설정을 보관하고 직렬화·참조 검증·런타임 재질 적용을 처리합니다.
+- [Private/FMaterialAssetData.h](../Source/Asset/Private/FMaterialAssetData.h) — 재질의 저장 가능한 설정을 보관하고 직렬화·참조 검증·런타임 재질 적용을 처리합니다.
+- [Private/FMaterialFile.cpp](../Source/Asset/Private/FMaterialFile.cpp) — 재질 직렬화와 프로젝트 참조 검증을 구현합니다.
+- [Private/FMaterialFile.h](../Source/Asset/Private/FMaterialFile.h) — 재질 에셋의 검증, 로드와 안전한 저장을 선언합니다.
+- [Private/FMeshData.cpp](../Source/Asset/Private/FMeshData.cpp) — 메시 정점 속성·인덱스의 검증과 CPU 데이터 처리에 대한 구현입니다.
+- [Private/FMeshImportIOSystem.cpp](../Source/Asset/Private/FMeshImportIOSystem.cpp) — MTL 읽기에서 지원하지 않는 Prfl 행을 제거하는 Assimp 파일 입출력입니다.
+- [Private/FMeshImportIOSystem.h](../Source/Asset/Private/FMeshImportIOSystem.h) — MTL 읽기에서 지원하지 않는 Prfl 행을 제거하는 Assimp 파일 입출력입니다.
+- [Private/FMeshMaterialSlot.cpp](../Source/Asset/Private/FMeshMaterialSlot.cpp) — 메시 재질 슬롯의 구현입니다.
+- [Private/FPhysicsAssetUtils.cpp](../Source/Asset/Private/FPhysicsAssetUtils.cpp) — 스켈레탈 메시의 뼈와 정점으로 물리 에셋을 자동으로 만듭니다.
+- [Private/FShaderAssets.cpp](../Source/Asset/Private/FShaderAssets.cpp) — 에셋 저장 시 기존 GUID를 보존하고 셰이더·머티리얼과 관련 에셋의 로드 및 저장을 연결합니다.
+- [Private/FSubMesh.cpp](../Source/Asset/Private/FSubMesh.cpp) — 재질별 메시 구간의 구현입니다.
+- [Private/FTextureAssetData.cpp](../Source/Asset/Private/FTextureAssetData.cpp) — 텍스처 에셋의 바이너리 직렬화와 이미지 복원을 구현합니다.
+- [Private/FTextureAssetData.h](../Source/Asset/Private/FTextureAssetData.h) — 텍스처 에셋의 공통 저장 필드와 복원 절차를 선언합니다.
+- [Private/Import/FAssetImportOption.cpp](../Source/Asset/Private/Import/FAssetImportOption.cpp) — 메시 임포터가 공통으로 따르는 좌표축·변환·메시 구성·재질 임포트 옵션입니다.
+- [Private/Import/FAssimpMeshImporter.cpp](../Source/Asset/Private/Import/FAssimpMeshImporter.cpp) — Assimp로 원본 메시를 삼각형·좌수 좌표계로 변환하고 재질과 텍스처 참조를 수집합니다.
+- [Private/Import/FFBXImageProcessor.cpp](../Source/Asset/Private/Import/FFBXImageProcessor.cpp) — FBX 장면의 파일 텍스처를 내장 바이트나 외부 파일에서 찾아 형태를 판별하고 재질 슬롯 정책을 적용합니다.
+- [Private/Import/FFBXImporter.cpp](../Source/Asset/Private/Import/FFBXImporter.cpp) — FBX SDK의 메시·재질·임베디드 텍스처를 에셋 임포트 결과로 변환합니다.
+- [Private/Import/FMeshImportAnimation.cpp](../Source/Asset/Private/Import/FMeshImportAnimation.cpp) — 임포트한 애니메이션 트랙과 시퀀스 메타데이터를 보관합니다.
+- [Private/Import/FMeshImportBone.cpp](../Source/Asset/Private/Import/FMeshImportBone.cpp) — 원본 스켈레톤 계층에서 읽은 본의 이름·부모·부모 본 기준 바인드 포즈입니다.
+- [Private/Import/FMeshImportMaterial.cpp](../Source/Asset/Private/Import/FMeshImportMaterial.cpp) — 메시 임포트에서 읽은 재질 이름·기본색·양면 설정과 텍스처 참조입니다.
+- [Private/Import/FMeshImportMesh.cpp](../Source/Asset/Private/Import/FMeshImportMesh.cpp) — 임포트 결과의 메시 하나와 그 재질 슬롯이 가리키는 결과 재질 인덱스입니다.
+- [Private/Import/FMeshImportResult.cpp](../Source/Asset/Private/Import/FMeshImportResult.cpp) — 임포트한 메시 목록과 원본 재질·스켈레톤 본 목록을 함께 보관하는 메시 임포트 결과입니다.
+- [Private/Import/FMeshImportSkinWeight.cpp](../Source/Asset/Private/Import/FMeshImportSkinWeight.cpp) — 정점 하나에 영향을 주는 본 인덱스와 가중치입니다.
+- [Private/Import/FMeshImportTexture.cpp](../Source/Asset/Private/Import/FMeshImportTexture.cpp) — 원본 재질 텍스처가 없는지, 외부 파일인지, 내장 참조인지 구분하는 값 객체입니다.
+- [Private/Import/FMeshImportTransform.cpp](../Source/Asset/Private/Import/FMeshImportTransform.cpp) — 원본 메시 공간의 위치·방향·탄젠트 부호를 엔진 공간으로 옮기는 임포터 공용 변환입니다.
+- [Private/Import/FMeshImportTransform.h](../Source/Asset/Private/Import/FMeshImportTransform.h) — 원본 메시 공간의 위치·방향·탄젠트 부호를 엔진 공간으로 옮기는 임포터 공용 변환입니다.
+- [Private/Import/IMeshImporter.cpp](../Source/Asset/Private/Import/IMeshImporter.cpp) — 원본 파일에서 메시 데이터와 재질 참조를 가져오는 임포터의 공통 인터페이스입니다.
+- [Private/MaterialGraph/FMaterialGraph.cpp](../Source/Asset/Private/MaterialGraph/FMaterialGraph.cpp) — 노드와 핀 연결에서 머티리얼 표현식을 검증하고 컴파일에 사용할 그래프를 구성합니다.
+- [Private/MaterialGraph/UMaterialInstance.cpp](../Source/Asset/Private/MaterialGraph/UMaterialInstance.cpp) — 부모 머티리얼에 파라미터 오버라이드를 적용할 인스턴스 데이터와 프리뷰 설정을 관리합니다.
+- [Private/Sequence/FSequenceBinding.cpp](../Source/Asset/Private/Sequence/FSequenceBinding.cpp) — 시퀀스 안에서 애니메이션 대상을 가리키는 바인딩에 대한 선언입니다.
+- [Private/Sequence/FSequenceChannel.cpp](../Source/Asset/Private/Sequence/FSequenceChannel.cpp) — 시간순 키에서 단일 float 값을 계산하는 채널에 대한 선언입니다.
+- [Private/Sequence/FSequencePropertyTrack.cpp](../Source/Asset/Private/Sequence/FSequencePropertyTrack.cpp) — 바인딩 대상의 float 프로퍼티를 제어하는 트랙에 대한 선언입니다.
+- [Private/Sequence/FSequenceTrack.cpp](../Source/Asset/Private/Sequence/FSequenceTrack.cpp) — 바인딩에 속한 시퀀스 트랙의 공통 인터페이스입니다.
+- [Private/Sequence/FSequenceTransformSection.cpp](../Source/Asset/Private/Sequence/FSequenceTransformSection.cpp) — 시간 구간의 위치·회전·스케일 채널에 대한 선언입니다.
+- [Private/Sequence/FSequenceTransformTrack.cpp](../Source/Asset/Private/Sequence/FSequenceTransformTrack.cpp) — 바인딩 대상의 변환을 제어하는 트랙에 대한 선언입니다.
+- [Private/Sequence/ULevelSequence.cpp](../Source/Asset/Private/Sequence/ULevelSequence.cpp) — 시네마틱 재생 구간과 바인딩을 저장하는 시퀀스 에셋에 대한 선언입니다.
+- [Private/UMaterial.cpp](../Source/Asset/Private/UMaterial.cpp) — 셰이더 참조·기본색·텍스처·양면 정책과 GPU 상수를 관리합니다.
+- [Private/USkeletalMesh.cpp](../Source/Asset/Private/USkeletalMesh.cpp) — 본 데이터 검증과 공유 바인드 형상 및 GPU 스킨 가중치를 관리합니다.
+- [Private/USkeleton.cpp](../Source/Asset/Private/USkeleton.cpp) — 본 계층, 로컬 기준 포즈, 전역 바인드·역바인드 행렬을 공유하는 스켈레톤 에셋입니다.
+- [Private/UStaticMesh.cpp](../Source/Asset/Private/UStaticMesh.cpp) — CPU 메시 데이터와 Direct3D 정점·인덱스 버퍼 관리에 대한 구현입니다.
+- [Private/UTexture.cpp](../Source/Asset/Private/UTexture.cpp) — 텍스처 크기와 픽셀 형식의 공통 인터페이스에 대한 구현입니다.
+- [Private/UTexture2D.cpp](../Source/Asset/Private/UTexture2D.cpp) — 2차원 텍스처의 CPU 픽셀과 Direct3D 리소스 관리에 대한 구현입니다.
+- [Public/Asset/Animation/FAnimDataModel.h](../Source/Asset/Public/Asset/Animation/FAnimDataModel.h) — 애니메이션 시퀀스가 소유하는 원본 본 트랙과 시간 정보입니다.
+- [Public/Asset/Animation/FAnimStateMachineData.h](../Source/Asset/Public/Asset/Animation/FAnimStateMachineData.h) — 상태별 포즈 그래프와 전이 조건을 보관하고 직렬화하는 상태 머신 에셋 데이터입니다.
+- [Public/Asset/Animation/FBoneAnimationTrack.h](../Source/Asset/Public/Asset/Animation/FBoneAnimationTrack.h) — 본 하나의 위치·회전·스케일 키 배열입니다.
+- [Public/Asset/Animation/FFrameRate.h](../Source/Asset/Public/Asset/Animation/FFrameRate.h) — 분수로 표현한 애니메이션 샘플레이트입니다.
+- [Public/Asset/Animation/UAnimationAsset.h](../Source/Asset/Public/Asset/Animation/UAnimationAsset.h) — 모든 애니메이션 에셋의 공통 기반입니다.
+- [Public/Asset/Animation/UAnimGraph.h](../Source/Asset/Public/Asset/Animation/UAnimGraph.h) — 에디터에서 노드를 배치하고 연결해 만드는 애니메이션 그래프 에셋입니다.
+- [Public/Asset/Animation/UAnimSequence.h](../Source/Asset/Public/Asset/Animation/UAnimSequence.h) — 본별 키 트랙을 일정 간격으로 저장한 애니메이션 클립 에셋입니다.
+- [Public/Asset/Animation/UAnimSequenceBase.h](../Source/Asset/Public/Asset/Animation/UAnimSequenceBase.h) — 시간축을 가진 애니메이션 에셋의 기반입니다.
+- [Public/Asset/Animation/UBlendSpace.h](../Source/Asset/Public/Asset/Animation/UBlendSpace.h) — 입력 값에 따라 여러 애니메이션 시퀀스를 섞는 블렌드 스페이스 에셋의 기반입니다.
+- [Public/Asset/Animation/UBlendSpace1D.h](../Source/Asset/Public/Asset/Animation/UBlendSpace1D.h) — 입력 값 하나로 샘플을 선형 보간하는 블렌드 스페이스입니다.
+- [Public/Asset/AssetStats.h](../Source/Asset/Public/Asset/AssetStats.h) — 에셋 로드·임포트 처리 시간과 캐시 적중을 측정하는 통계 항목을 선언합니다.
+- [Public/Asset/EBlendMode.h](../Source/Asset/Public/Asset/EBlendMode.h) — 머티리얼 표면의 불투명·반투명 합성 방식을 구분합니다.
+- [Public/Asset/ETextureFormat.h](../Source/Asset/Public/Asset/ETextureFormat.h) — 텍스처 픽셀·깊이 형식과 열거형 리플렉션에 대한 선언입니다.
+- [Public/Asset/ETextureUsage.h](../Source/Asset/Public/Asset/ETextureUsage.h) — 텍스처의 GPU 사용 용도 플래그와 비트 연산에 대한 선언입니다.
+- [Public/Asset/FAssetFile.h](../Source/Asset/Public/Asset/FAssetFile.h) — 에셋 파일의 종류, 버전, 무결성 검사와 바이너리 입출력에 대한 선언입니다.
+- [Public/Asset/FAssetManager.h](../Source/Asset/Public/Asset/FAssetManager.h) — 프로젝트 콘텐츠 경로와 에셋 로드·저장·캐시 및 파티클 정의 관리의 선언입니다.
+- [Public/Asset/FClothingAssetFactory.h](../Source/Asset/Public/Asset/FClothingAssetFactory.h) — 스켈레탈 메시의 섹션으로 천 에셋을 만들고 섹션에 연결하는 함수를 선언합니다.
+- [Public/Asset/FClothingSectionData.h](../Source/Asset/Public/Asset/FClothingSectionData.h) — 스켈레탈 메시의 섹션 하나가 천 에셋을 따르기 위한 연결 데이터를 선언합니다.
+- [Public/Asset/FMeshData.h](../Source/Asset/Public/Asset/FMeshData.h) — CPU 메시의 위치·법선 정점, 인덱스와 로컬 경계 상자입니다.
+- [Public/Asset/FMeshMaterialSlot.h](../Source/Asset/Public/Asset/FMeshMaterialSlot.h) — 메시 재질 슬롯의 이름과 에셋 경로입니다.
+- [Public/Asset/FMeshVertex.h](../Source/Asset/Public/Asset/FMeshVertex.h) — CPU 메시 정점의 위치와 표면 법선입니다.
+- [Public/Asset/FPhysicsAssetUtils.h](../Source/Asset/Public/Asset/FPhysicsAssetUtils.h) — 스켈레탈 메시의 뼈와 정점으로 물리 에셋을 자동으로 만드는 함수를 선언합니다.
+- [Public/Asset/FSubMesh.h](../Source/Asset/Public/Asset/FSubMesh.h) — 공유 정점 버퍼에서 재질별로 그릴 인덱스 구간입니다.
+- [Public/Asset/Import/FAssetImportOption.h](../Source/Asset/Public/Asset/Import/FAssetImportOption.h) — 메시 임포터가 공통으로 따르는 좌표축·변환·메시 구성·재질 임포트 옵션입니다.
+- [Public/Asset/Import/FAssimpMeshImporter.h](../Source/Asset/Public/Asset/Import/FAssimpMeshImporter.h) — Assimp로 원본 메시를 삼각형·좌수 좌표계로 변환하고 재질과 텍스처 참조를 수집합니다.
+- [Public/Asset/Import/FFBXImageProcessor.h](../Source/Asset/Public/Asset/Import/FFBXImageProcessor.h) — FBX 장면의 파일 텍스처를 내장 바이트나 외부 파일에서 찾아 형태를 판별하고 재질 슬롯 정책을 적용합니다.
+- [Public/Asset/Import/FFBXImporter.h](../Source/Asset/Public/Asset/Import/FFBXImporter.h) — Autodesk FBX SDK로 원본 FBX 장면을 삼각형으로 분할해 엔진 좌표계로 변환하고 재질과 텍스처 참조를 수집합니다.
+- [Public/Asset/Import/FFBXImporterTemplates.h](../Source/Asset/Public/Asset/Import/FFBXImporterTemplates.h) — FFBXImporter의 템플릿 멤버 함수 구현입니다.
+- [Public/Asset/Import/FMeshImportAnimation.h](../Source/Asset/Public/Asset/Import/FMeshImportAnimation.h) — 원본 파일의 애니메이션 스택 하나를 재샘플링한 결과입니다.
+- [Public/Asset/Import/FMeshImportBone.h](../Source/Asset/Public/Asset/Import/FMeshImportBone.h) — 원본 스켈레톤 계층에서 읽은 본의 이름·부모·부모 본 기준 바인드 포즈입니다.
+- [Public/Asset/Import/FMeshImportMaterial.h](../Source/Asset/Public/Asset/Import/FMeshImportMaterial.h) — 메시 임포트에서 읽은 재질 이름·기본색·양면 설정과 텍스처 참조입니다.
+- [Public/Asset/Import/FMeshImportMesh.h](../Source/Asset/Public/Asset/Import/FMeshImportMesh.h) — 임포트 결과의 메시 하나와 그 재질 슬롯이 가리키는 결과 재질 인덱스입니다.
+- [Public/Asset/Import/FMeshImportResult.h](../Source/Asset/Public/Asset/Import/FMeshImportResult.h) — 임포트한 메시 목록과 원본 재질·스켈레톤 본 목록을 함께 보관하는 메시 임포트 결과입니다.
+- [Public/Asset/Import/FMeshImportSkinWeight.h](../Source/Asset/Public/Asset/Import/FMeshImportSkinWeight.h) — 정점 하나에 영향을 주는 본 인덱스와 가중치입니다.
+- [Public/Asset/Import/FMeshImportTexture.h](../Source/Asset/Public/Asset/Import/FMeshImportTexture.h) — 원본 재질 텍스처가 없는지, 외부 파일인지, 내장 참조인지 구분하는 값 객체입니다.
+- [Public/Asset/Import/IMeshImporter.h](../Source/Asset/Public/Asset/Import/IMeshImporter.h) — 원본 파일에서 메시 데이터와 재질 참조를 가져오는 임포터의 공통 인터페이스입니다.
+- [Public/Asset/MaterialGraph/FMaterialGraph.h](../Source/Asset/Public/Asset/MaterialGraph/FMaterialGraph.h) — 노드와 핀 연결에서 머티리얼 표현식을 검증하고 컴파일에 사용할 그래프를 구성합니다.
+- [Public/Asset/MaterialGraph/UMaterialInstance.h](../Source/Asset/Public/Asset/MaterialGraph/UMaterialInstance.h) — 부모 머티리얼에 파라미터 오버라이드를 적용할 인스턴스 데이터와 프리뷰 설정을 관리합니다.
+- [Public/Asset/Sequence/ESequenceInterpolation.h](../Source/Asset/Public/Asset/Sequence/ESequenceInterpolation.h) — 시퀀스 키에서 다음 키까지의 보간 방식을 구분합니다.
+- [Public/Asset/Sequence/ESequenceTrackType.h](../Source/Asset/Public/Asset/Sequence/ESequenceTrackType.h) — 시퀀스 트랙의 구체 타입을 구분합니다.
+- [Public/Asset/Sequence/FSequenceBinding.h](../Source/Asset/Public/Asset/Sequence/FSequenceBinding.h) — 시퀀스 안에서 애니메이션 대상을 가리키는 바인딩에 대한 선언입니다.
+- [Public/Asset/Sequence/FSequenceCameraCut.h](../Source/Asset/Public/Asset/Sequence/FSequenceCameraCut.h) — 지정한 시간부터 사용할 카메라를 가리키는 컷에 대한 선언입니다.
+- [Public/Asset/Sequence/FSequenceChannel.h](../Source/Asset/Public/Asset/Sequence/FSequenceChannel.h) — 시간순 키에서 단일 float 값을 계산하는 채널에 대한 선언입니다.
+- [Public/Asset/Sequence/FSequenceKey.h](../Source/Asset/Public/Asset/Sequence/FSequenceKey.h) — 시퀀스 채널의 단일 키에 대한 선언입니다.
+- [Public/Asset/Sequence/FSequencePropertyTrack.h](../Source/Asset/Public/Asset/Sequence/FSequencePropertyTrack.h) — 바인딩 대상의 float 프로퍼티를 제어하는 트랙에 대한 선언입니다.
+- [Public/Asset/Sequence/FSequenceTrack.h](../Source/Asset/Public/Asset/Sequence/FSequenceTrack.h) — 바인딩에 속한 시퀀스 트랙의 공통 인터페이스입니다.
+- [Public/Asset/Sequence/FSequenceTransformSection.h](../Source/Asset/Public/Asset/Sequence/FSequenceTransformSection.h) — 시간 구간의 위치·회전·스케일 채널에 대한 선언입니다.
+- [Public/Asset/Sequence/FSequenceTransformTrack.h](../Source/Asset/Public/Asset/Sequence/FSequenceTransformTrack.h) — 바인딩 대상의 변환을 제어하는 트랙에 대한 선언입니다.
+- [Public/Asset/Sequence/ULevelSequence.h](../Source/Asset/Public/Asset/Sequence/ULevelSequence.h) — 시네마틱 재생 구간과 바인딩을 저장하는 시퀀스 에셋에 대한 선언입니다.
+- [Public/Asset/UMaterial.h](../Source/Asset/Public/Asset/UMaterial.h) — 셰이더 참조·기본색·텍스처·양면 정책과 GPU 상수를 관리합니다.
+- [Public/Asset/USkeletalMesh.h](../Source/Asset/Public/Asset/USkeletalMesh.h) — 바인드 형상과 GPU 스킨 가중치를 공유하는 스켈레탈 메시 에셋입니다.
+- [Public/Asset/USkeleton.h](../Source/Asset/Public/Asset/USkeleton.h) — 본 계층, 로컬 기준 포즈, 전역 바인드·역바인드 행렬을 공유하는 스켈레톤 에셋입니다.
+- [Public/Asset/UStaticMesh.h](../Source/Asset/Public/Asset/UStaticMesh.h) — CPU 메시 데이터와 Direct3D 정점·인덱스 버퍼 관리에 대한 선언입니다.
+- [Public/Asset/UTexture.h](../Source/Asset/Public/Asset/UTexture.h) — 텍스처 크기와 픽셀 형식의 공통 인터페이스에 대한 선언입니다.
+- [Public/Asset/UTexture2D.h](../Source/Asset/Public/Asset/UTexture2D.h) — 2차원 텍스처의 CPU 픽셀과 Direct3D 리소스 관리에 대한 선언입니다.
+
+### Source/Core
+
+- [Private/Archive.cpp](../Source/Core/Private/Archive.cpp) — 로드·저장 공통 아카이브와 복합 수학 값 직렬화를 제공합니다.
+- [Private/Base/ErrorHandler.cpp](../Source/Core/Private/Base/ErrorHandler.cpp) — 로그, 시스템 오류 문자열과 치명적 오류 종료를 제공합니다.
+- [Private/FAllocationHeader.h](../Source/Core/Private/FAllocationHeader.h) — 정렬된 할당 직전에 보관하는 원본 주소와 요청 크기입니다.
+- [Private/FAtomicFileWriter.cpp](../Source/Core/Private/FAtomicFileWriter.cpp) — 임시 파일의 생성, 검증, 교체와 실패 시 정리를 구현합니다.
+- [Private/FilePath.cpp](../Source/Core/Private/FilePath.cpp) — 파일 시스템 경로와 UTF-8 문자열의 변환을 구현합니다.
+- [Private/FName.cpp](../Source/Core/Private/FName.cpp) — 대소문자 구분 없는 공유 이름 식별자입니다.
+- [Private/FPathTracker.cpp](../Source/Core/Private/FPathTracker.cpp) — 파일의 상태를 추적해 이전 관찰 이후 변경된 경로를 수집합니다.
+- [Private/FrameTimer.cpp](../Source/Core/Private/FrameTimer.cpp) — 프레임 간 경과 시간을 측정합니다.
+- [Private/FRevision.cpp](../Source/Core/Private/FRevision.cpp) — 변경 감지 리비전 카운터를 갱신합니다.
+- [Private/Guid.cpp](../Source/Core/Private/Guid.cpp) — GUID 생성, 파싱과 문자열 변환을 제공합니다.
+- [Private/GuidHash.cpp](../Source/Core/Private/GuidHash.cpp) — GUID의 해시 컨테이너 연동을 제공합니다.
+- [Private/Input.cpp](../Source/Core/Private/Input.cpp) — 플랫폼 입력을 프레임별 키 전이·마우스 상태로 저장하고 애플리케이션·게임 경로에 제공합니다.
+- [Private/LoadingStatus.cpp](../Source/Core/Private/LoadingStatus.cpp) — 로딩 진행 메시지를 등록된 수신기에 전달합니다.
+- [Private/Log/Log.cpp](../Source/Core/Private/Log/Log.cpp) — 로그 호출을 카테고리와 심각도에 따라 공통 출력 경로로 전달합니다.
+- [Private/Log/LogCategory.cpp](../Source/Core/Private/Log/LogCategory.cpp) — 카테고리 이름과 실행 중 로그 필터가 사용하는 설정을 관리합니다.
+- [Private/Log/OutputDeviceRedirector.cpp](../Source/Core/Private/Log/OutputDeviceRedirector.cpp) — 로그를 등록된 출력 장치로 전달하고 에디터가 조회할 최근 메시지를 보존합니다.
+- [Private/Math/FBox.cpp](../Source/Core/Private/Math/FBox.cpp) — 최솟값과 최댓값으로 정의하는 축 정렬 경계 상자입니다.
+- [Private/Math/FMatrix.cpp](../Source/Core/Private/Math/FMatrix.cpp) — 행 벡터 변환 규약을 사용하는 16바이트 정렬 4×4 행렬입니다.
+- [Private/Math/FQuat.cpp](../Source/Core/Private/Math/FQuat.cpp) — 회전의 합성과 보간에 사용하는 단위 쿼터니언입니다.
+- [Private/Math/FRandomStream.cpp](../Source/Core/Private/Math/FRandomStream.cpp) — 시드에서 재현 가능한 난수와 범위별 표본을 생성합니다.
+- [Private/Math/FRay.cpp](../Source/Core/Private/Math/FRay.cpp) — 원점과 방향으로 정의하는 월드 공간 광선입니다.
+- [Private/Math/FRotator.cpp](../Source/Core/Private/Math/FRotator.cpp) — 도 단위의 Pitch, Yaw, Roll로 표현하는 오일러 회전입니다.
+- [Private/Math/FTransform.cpp](../Source/Core/Private/Math/FTransform.cpp) — 위치, 쿼터니언 회전과 축별 스케일을 묶은 공간 변환입니다.
+- [Private/Math/FVector.cpp](../Source/Core/Private/Math/FVector.cpp) — 16바이트 정렬 SIMD 저장소를 사용하는 3차원 벡터입니다.
+- [Private/Math/FVector2.cpp](../Source/Core/Private/Math/FVector2.cpp) — 16바이트 정렬 SIMD 저장소를 사용하는 2차원 벡터입니다.
+- [Private/Math/FVector4.cpp](../Source/Core/Private/Math/FVector4.cpp) — 16바이트 정렬 SIMD 저장소를 사용하는 동차 4차원 벡터입니다.
+- [Private/Math/MathUtility.cpp](../Source/Core/Private/Math/MathUtility.cpp) — 각도 변환, 교차 검사와 화면 투영 유틸리티를 제공합니다.
+- [Private/Math/QuantityUnits.cpp](../Source/Core/Private/Math/QuantityUnits.cpp) — 길이·시간·각도 등 입력 단위를 해석하고 엔진의 기준 단위와 표시 단위 사이를 변환합니다.
+- [Private/Math/SimdMath.cpp](../Source/Core/Private/Math/SimdMath.cpp) — 수학 타입 내부의 SSE 레인, 벡터와 쿼터니언 연산을 제공합니다.
+- [Private/Math/SimdMath.h](../Source/Core/Private/Math/SimdMath.h) — 수학 타입 내부의 SSE 레인, 벡터와 쿼터니언 연산을 제공합니다.
+- [Private/Memory.cpp](../Source/Core/Private/Memory.cpp) — 정렬된 UObject 메모리 할당과 통계를 제공합니다.
+- [Private/Reflection/EPropertyFlags.cpp](../Source/Core/Private/Reflection/EPropertyFlags.cpp) — 프로퍼티의 편집, 저장, 읽기 전용 및 일시 상태를 지정하는 비트 플래그입니다.
+- [Private/Stats.cpp](../Source/Core/Private/Stats.cpp) — 프레임 통계의 등록·기록·집계와 범위 기반 시간 측정을 제공합니다.
+- [Public/Core/Archive.h](../Source/Core/Public/Core/Archive.h) — 로드·저장 공통 아카이브와 복합 수학 값 직렬화를 제공합니다.
+- [Public/Core/Base/ErrorHandler.h](../Source/Core/Public/Core/Base/ErrorHandler.h) — 로그, 시스템 오류 문자열과 치명적 오류 종료를 제공합니다.
+- [Public/Core/FAtomicFileWriter.h](../Source/Core/Public/Core/FAtomicFileWriter.h) — 임시 파일 기록과 원본 파일 교체의 수명을 관리합니다.
+- [Public/Core/FilePath.h](../Source/Core/Public/Core/FilePath.h) — UTF-8 문자열과 파일 시스템 경로 사이의 공통 변환을 제공합니다.
+- [Public/Core/FMemoryStats.h](../Source/Core/Public/Core/FMemoryStats.h) — 객체 개수와 추적 중인 힙 사용량의 스냅샷입니다.
+- [Public/Core/FName.h](../Source/Core/Public/Core/FName.h) — 대소문자 구분 없는 공유 이름 식별자입니다.
+- [Public/Core/FPathTracker.h](../Source/Core/Public/Core/FPathTracker.h) — 파일 상태와 감시 경로를 추적하는 유틸리티를 선언합니다.
+- [Public/Core/FrameTimer.h](../Source/Core/Public/Core/FrameTimer.h) — 프레임 간 경과 시간을 측정합니다.
+- [Public/Core/FRevision.h](../Source/Core/Public/Core/FRevision.h) — 프로세스 전체에서 중복되지 않는 데이터 변경 번호를 정의합니다.
+- [Public/Core/Guid.h](../Source/Core/Public/Core/Guid.h) — GUID 생성, 파싱과 문자열 변환을 제공합니다.
+- [Public/Core/GuidHash.h](../Source/Core/Public/Core/GuidHash.h) — GUID의 해시 컨테이너 연동을 제공합니다.
+- [Public/Core/Input.h](../Source/Core/Public/Core/Input.h) — 플랫폼 입력을 프레임별 키 전이·마우스 상태로 저장하고 애플리케이션·게임 경로에 제공합니다.
+- [Public/Core/Literals.h](../Source/Core/Public/Core/Literals.h) — 물리량 타입, 단위 리터럴과 각도 유틸리티를 한 번에 포함합니다.
+- [Public/Core/Literals/AngleFunctions.h](../Source/Core/Public/Core/Literals/AngleFunctions.h) — FAngle을 받는 삼각함수, 각도 정규화, 보간과 FRotator 변환 유틸리티를 정의합니다.
+- [Public/Core/Literals/FDimension.h](../Source/Core/Public/Core/Literals/FDimension.h) — 물리량의 차원을 기본 차원 지수로 표현하는 타입과 자주 쓰는 차원 상수를 정의합니다.
+- [Public/Core/Literals/QuantityTypes.h](../Source/Core/Public/Core/Literals/QuantityTypes.h) — 자주 쓰는 물리량의 float 기반 타입 별칭을 정의합니다.
+- [Public/Core/Literals/QuantityUnits.h](../Source/Core/Public/Core/Literals/QuantityUnits.h) — 물리량을 표시하거나 편집할 때 사용하는 단위 정보를 선언합니다.
+- [Public/Core/Literals/TQuantity.h](../Source/Core/Public/Core/Literals/TQuantity.h) — 컴파일 타임 차원을 가진 물리량 값 타입과 차원 연산을 정의합니다.
+- [Public/Core/Literals/UnitLiterals.h](../Source/Core/Public/Core/Literals/UnitLiterals.h) — 실세계 단위로 물리량을 만드는 사용자 정의 리터럴을 정의합니다.
+- [Public/Core/LoadingStatus.h](../Source/Core/Public/Core/LoadingStatus.h) — 긴 초기화 작업의 단계와 처리 중인 파일을 로딩 화면에 알립니다.
+- [Public/Core/Log/Log.h](../Source/Core/Public/Core/Log/Log.h) — 로그 기록 진입점과 로그 범주를 사용하는 매크로를 선언합니다.
+- [Public/Core/Log/LogCategory.h](../Source/Core/Public/Core/Log/LogCategory.h) — 로그 범주 및 상세도 설정을 표현하는 타입과 매크로를 선언합니다.
+- [Public/Core/Log/OutputDevice.h](../Source/Core/Public/Core/Log/OutputDevice.h) — 로그 메시지를 받는 출력 장치의 인터페이스를 선언합니다.
+- [Public/Core/Log/OutputDeviceRedirector.h](../Source/Core/Public/Core/Log/OutputDeviceRedirector.h) — 로그를 등록된 출력 장치에 전달하는 리디렉터를 선언합니다.
+- [Public/Core/Math.h](../Source/Core/Public/Core/Math.h) — 엔진 수학 타입과 수학 유틸리티를 한 번에 포함합니다.
+- [Public/Core/Math/FBox.h](../Source/Core/Public/Core/Math/FBox.h) — 최솟값과 최댓값으로 정의하는 축 정렬 경계 상자입니다.
+- [Public/Core/Math/FMatrix.h](../Source/Core/Public/Core/Math/FMatrix.h) — 행 벡터 변환 규약을 사용하는 16바이트 정렬 4×4 행렬입니다.
+- [Public/Core/Math/FQuat.h](../Source/Core/Public/Core/Math/FQuat.h) — 회전의 합성과 보간에 사용하는 단위 쿼터니언입니다.
+- [Public/Core/Math/FRandomStream.h](../Source/Core/Public/Core/Math/FRandomStream.h) — 시드로 재현 가능한 선형 합동 난수 스트림입니다.
+- [Public/Core/Math/FRay.h](../Source/Core/Public/Core/Math/FRay.h) — 원점과 방향으로 정의하는 월드 공간 광선입니다.
+- [Public/Core/Math/FRotator.h](../Source/Core/Public/Core/Math/FRotator.h) — 도 단위의 Pitch, Yaw, Roll로 표현하는 오일러 회전입니다.
+- [Public/Core/Math/FTransform.h](../Source/Core/Public/Core/Math/FTransform.h) — 위치, 쿼터니언 회전과 축별 스케일을 묶은 공간 변환입니다.
+- [Public/Core/Math/FVector.h](../Source/Core/Public/Core/Math/FVector.h) — 16바이트 정렬 SIMD 저장소를 사용하는 3차원 벡터입니다.
+- [Public/Core/Math/FVector2.h](../Source/Core/Public/Core/Math/FVector2.h) — 16바이트 정렬 SIMD 저장소를 사용하는 2차원 벡터입니다.
+- [Public/Core/Math/FVector4.h](../Source/Core/Public/Core/Math/FVector4.h) — 16바이트 정렬 SIMD 저장소를 사용하는 동차 4차원 벡터입니다.
+- [Public/Core/Math/MathUtility.h](../Source/Core/Public/Core/Math/MathUtility.h) — 각도 변환, 교차 검사와 화면 투영 유틸리티를 제공합니다.
+- [Public/Core/Memory.h](../Source/Core/Public/Core/Memory.h) — 정렬된 UObject 메모리 할당과 통계를 제공합니다.
+- [Public/Core/Reflection/EPropertyFlags.h](../Source/Core/Public/Core/Reflection/EPropertyFlags.h) — 프로퍼티의 편집, 저장, 읽기 전용 및 일시 상태를 지정하는 비트 플래그입니다.
+- [Public/Core/Reflection/FPropertyMetaData.h](../Source/Core/Public/Core/Reflection/FPropertyMetaData.h) — 프로퍼티에 붙는 에디터용 키·값 메타데이터 목록입니다.
+- [Public/Core/ReflectionMacros.h](../Source/Core/Public/Core/ReflectionMacros.h) — 코드 생성에 사용하는 리플렉션 선언 또는 구현 매크로입니다.
+- [Public/Core/Stats.h](../Source/Core/Public/Core/Stats.h) — 프레임 통계의 등록·기록·집계와 범위 기반 시간 측정을 제공합니다.
+- [Public/Core/TRevisionCache.h](../Source/Core/Public/Core/TRevisionCache.h) — 입력 스탬프가 같을 때만 결과를 재사용하는 범용 캐시와 축출 정책을 정의합니다.
+- [Public/Core/Types.h](../Source/Core/Public/Core/Types.h) — 모듈 공통 정수, 문자열 및 컨테이너 별칭을 정의합니다.
+
+### Source/CoreUObject
+
+- [Private/FObjectDuplicationContext.cpp](../Source/CoreUObject/Private/FObjectDuplicationContext.cpp) — 복제 원본과 복제본의 비소유 대응표를 관리합니다.
+- [Private/FObjectHandle.cpp](../Source/CoreUObject/Private/FObjectHandle.cpp) — 슬롯 인덱스와 세대로 구성되어 재사용된 슬롯의 오참조를 막는 핸들입니다.
+- [Private/FObjectReference.cpp](../Source/CoreUObject/Private/FObjectReference.cpp) — GUID로 저장되고 세대 핸들로 해석되는 UObject 약한 참조입니다.
+- [Private/FObjectRegistry.cpp](../Source/CoreUObject/Private/FObjectRegistry.cpp) — 프로세스 전역 객체 등록과 슬롯 세대 검사를 통한 핸들 해석을 담당합니다.
+- [Private/Reflection/EClassFlags.cpp](../Source/CoreUObject/Private/Reflection/EClassFlags.cpp) — 리플렉션 클래스의 인스턴스 생성 정책을 지정하는 비트 플래그입니다.
+- [Private/Reflection/EReflectionType.h](../Source/CoreUObject/Private/Reflection/EReflectionType.h) — 레지스트리 정의가 클래스, 구조체 또는 열거형인지 구분합니다.
+- [Private/Reflection/FProperty.cpp](../Source/CoreUObject/Private/Reflection/FProperty.cpp) — 타입이 지워진 프로퍼티의 읽기, 쓰기, 편집 및 직렬화 규약입니다.
+- [Private/Reflection/FPropertyValue.cpp](../Source/CoreUObject/Private/Reflection/FPropertyValue.cpp) — 프로퍼티가 지원하는 스칼라·수학 타입과 불투명 주소의 variant입니다.
+- [Private/Reflection/FReflectionBuilder.cpp](../Source/CoreUObject/Private/Reflection/FReflectionBuilder.cpp) — 생성된 등록 코드가 소유 타입에 프로퍼티를 추가하는 진입점입니다.
+- [Private/Reflection/FReflectionDefinition.cpp](../Source/CoreUObject/Private/Reflection/FReflectionDefinition.cpp) — 중복 등록의 호환성을 검사하는 네이티브 타입 정의입니다.
+- [Private/Reflection/FReflectionDefinition.h](../Source/CoreUObject/Private/Reflection/FReflectionDefinition.h) — 중복 등록의 호환성을 검사하는 네이티브 타입 정의입니다.
+- [Private/Reflection/FReflectionRegistry.cpp](../Source/CoreUObject/Private/Reflection/FReflectionRegistry.cpp) — 네이티브 타입 정의를 검사하고 프로세스 수명의 메타데이터를 등록합니다.
+- [Private/Reflection/FRegisteredType.h](../Source/CoreUObject/Private/Reflection/FRegisteredType.h) — 타입 정의와 소유 중인 리플렉션 메타데이터를 묶은 등록 항목입니다.
+- [Private/Reflection/RegisterCoreUObject.cpp](../Source/CoreUObject/Private/Reflection/RegisterCoreUObject.cpp) — Core 및 CoreUObject 모듈의 리플렉션 등록 진입점입니다.
+- [Private/Reflection/UClass.cpp](../Source/CoreUObject/Private/Reflection/UClass.cpp) — UObject 상속 관계, 팩터리와 상속된 프로퍼티를 기술하는 메타데이터입니다.
+- [Private/Reflection/UEnum.cpp](../Source/CoreUObject/Private/Reflection/UEnum.cpp) — 열거형의 이름과 정수 값 목록을 보관하는 메타데이터입니다.
+- [Private/Reflection/UScriptStruct.cpp](../Source/CoreUObject/Private/Reflection/UScriptStruct.cpp) — 일반 C++ 타입의 프로퍼티와 구조체 상속 관계를 기술합니다.
+- [Private/Reflection/UStruct.cpp](../Source/CoreUObject/Private/Reflection/UStruct.cpp) — 네이티브 타입의 이름, 크기와 프로퍼티 메타데이터를 관리합니다.
+- [Private/TObjectRef.cpp](../Source/CoreUObject/Private/TObjectRef.cpp) — 객체를 소유하지 않고 세대 핸들과 GUID를 보관하는 형식 지정 객체 참조입니다.
+- [Private/UObject.cpp](../Source/CoreUObject/Private/UObject.cpp) — GUID, 세대 핸들, 리플렉션과 직렬화를 제공하는 객체의 기반 클래스입니다.
+- [Public/CoreUObject/FObjectDuplicationContext.h](../Source/CoreUObject/Public/CoreUObject/FObjectDuplicationContext.h) — 복제 객체의 참조 재연결을 위한 비소유 대응표를 정의합니다.
+- [Public/CoreUObject/FObjectHandle.h](../Source/CoreUObject/Public/CoreUObject/FObjectHandle.h) — 전역 슬롯 인덱스와 세대로 구성되어 재사용된 슬롯의 오참조를 막는 핸들입니다.
+- [Public/CoreUObject/FObjectReference.h](../Source/CoreUObject/Public/CoreUObject/FObjectReference.h) — GUID로 저장되고 세대 핸들로 해석되는 UObject 약한 참조입니다.
+- [Public/CoreUObject/FObjectRegistry.h](../Source/CoreUObject/Public/CoreUObject/FObjectRegistry.h) — 프로세스 전역 객체 등록과 슬롯 세대 검사를 통한 핸들 해석을 담당합니다.
+- [Public/CoreUObject/FPropertyChangedEvent.h](../Source/CoreUObject/Public/CoreUObject/FPropertyChangedEvent.h) — 에디터에서 변경한 프로퍼티와 연속 편집 여부를 전달합니다.
+- [Public/CoreUObject/Reflection/Cast.h](../Source/CoreUObject/Public/CoreUObject/Reflection/Cast.h) — 리플렉션 상속 관계를 검사하는 UObject 포인터 변환을 선언합니다.
+- [Public/CoreUObject/Reflection/CastTemplates.h](../Source/CoreUObject/Public/CoreUObject/Reflection/CastTemplates.h) — UObject 포인터의 타입 검사 변환 템플릿의 정의입니다.
+- [Public/CoreUObject/Reflection/EClassFlags.h](../Source/CoreUObject/Public/CoreUObject/Reflection/EClassFlags.h) — 리플렉션 클래스의 인스턴스 생성 정책을 지정하는 비트 플래그입니다.
+- [Public/CoreUObject/Reflection/EPropertyType.h](../Source/CoreUObject/Public/CoreUObject/Reflection/EPropertyType.h) — 프로퍼티 값의 저장 및 직렬화에 지원하는 타입을 구분합니다.
+- [Public/CoreUObject/Reflection/FArrayOps.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FArrayOps.h) — 타입이 지워진 TArray를 다루는 프로퍼티별 함수 테이블입니다.
+- [Public/CoreUObject/Reflection/FEnumValue.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FEnumValue.h) — 열거값의 표시 이름과 Int32 저장 값을 묶습니다.
+- [Public/CoreUObject/Reflection/FNativeType.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FNativeType.h) — 네이티브 타입의 크기, 정렬과 컴파일러 타입 식별 문자열입니다.
+- [Public/CoreUObject/Reflection/FProperty.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FProperty.h) — 타입이 지워진 프로퍼티의 읽기, 쓰기, 편집 및 직렬화 규약입니다.
+- [Public/CoreUObject/Reflection/FPropertyValue.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FPropertyValue.h) — 프로퍼티가 지원하는 스칼라·수학 타입과 불투명 주소의 variant입니다.
+- [Public/CoreUObject/Reflection/FReflectionBuilder.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FReflectionBuilder.h) — 생성된 등록 코드가 소유 타입에 프로퍼티를 추가하는 진입점입니다.
+- [Public/CoreUObject/Reflection/FReflectionRegistry.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FReflectionRegistry.h) — 네이티브 타입 정의를 검사하고 프로세스 수명의 메타데이터를 등록합니다.
+- [Public/CoreUObject/Reflection/FStructOps.h](../Source/CoreUObject/Public/CoreUObject/Reflection/FStructOps.h) — 타입이 지워진 네이티브 구조체 값을 복제하고 파괴하는 함수 테이블입니다.
+- [Public/CoreUObject/Reflection/NativeReflection.h](../Source/CoreUObject/Public/CoreUObject/Reflection/NativeReflection.h) — 네이티브 타입 판별과 프로퍼티 어댑터 등록 함수를 제공합니다.
+- [Public/CoreUObject/Reflection/NativeReflectionTemplates.h](../Source/CoreUObject/Public/CoreUObject/Reflection/NativeReflectionTemplates.h) — 네이티브 타입 판별과 프로퍼티 어댑터 템플릿의 정의입니다.
+- [Public/CoreUObject/Reflection/NewObject.h](../Source/CoreUObject/Public/CoreUObject/Reflection/NewObject.h) — 등록된 UObject 생성과 네이티브 클래스 정의 템플릿을 선언합니다.
+- [Public/CoreUObject/Reflection/NewObjectTemplates.h](../Source/CoreUObject/Public/CoreUObject/Reflection/NewObjectTemplates.h) — UObject 생성과 클래스 메타데이터 등록 템플릿의 정의입니다.
+- [Public/CoreUObject/Reflection/ReflectionMacros.h](../Source/CoreUObject/Public/CoreUObject/Reflection/ReflectionMacros.h) — 코드 생성에 사용하는 리플렉션 선언 또는 구현 매크로입니다.
+- [Public/CoreUObject/Reflection/RegisterCoreUObject.h](../Source/CoreUObject/Public/CoreUObject/Reflection/RegisterCoreUObject.h) — Core 및 CoreUObject 모듈의 리플렉션 등록 진입점입니다.
+- [Public/CoreUObject/Reflection/TMemberPointerTraits.h](../Source/CoreUObject/Public/CoreUObject/Reflection/TMemberPointerTraits.h) — 멤버 포인터에서 소유 타입과 값 타입을 추출합니다.
+- [Public/CoreUObject/Reflection/TNativeEnum.h](../Source/CoreUObject/Public/CoreUObject/Reflection/TNativeEnum.h) — ADL을 통해 네이티브 열거형 메타데이터를 찾기 위한 타입 태그입니다.
+- [Public/CoreUObject/Reflection/UClass.h](../Source/CoreUObject/Public/CoreUObject/Reflection/UClass.h) — UObject 상속 관계, 팩터리와 상속된 프로퍼티를 기술하는 메타데이터입니다.
+- [Public/CoreUObject/Reflection/UEnum.h](../Source/CoreUObject/Public/CoreUObject/Reflection/UEnum.h) — 열거형의 이름과 정수 값 목록을 보관하는 메타데이터입니다.
+- [Public/CoreUObject/Reflection/UScriptStruct.h](../Source/CoreUObject/Public/CoreUObject/Reflection/UScriptStruct.h) — 일반 C++ 타입의 프로퍼티와 구조체 상속 관계를 기술합니다.
+- [Public/CoreUObject/Reflection/UStruct.h](../Source/CoreUObject/Public/CoreUObject/Reflection/UStruct.h) — 네이티브 타입의 이름, 크기와 프로퍼티 메타데이터를 관리합니다.
+- [Public/CoreUObject/TDelegate.h](../Source/CoreUObject/Public/CoreUObject/TDelegate.h) — 여러 호출 함수를 등록해 한 번에 호출하고, UObject 구독자의 생존을 세대 핸들로 확인하는 델리게이트입니다.
+- [Public/CoreUObject/TObjectIterator.h](../Source/CoreUObject/Public/CoreUObject/TObjectIterator.h) — 타입과 Outer로 필터링하는 객체 스냅샷 반복자입니다.
+- [Public/CoreUObject/TObjectRef.h](../Source/CoreUObject/Public/CoreUObject/TObjectRef.h) — 객체를 소유하지 않고 세대 핸들과 GUID를 보관하는 형식 지정 객체 참조입니다.
+- [Public/CoreUObject/UObject.h](../Source/CoreUObject/Public/CoreUObject/UObject.h) — GUID, 세대 핸들, 리플렉션과 직렬화를 제공하는 객체의 기반 클래스입니다.
+- [Public/CoreUObject/UObjectTemplates.h](../Source/CoreUObject/Public/CoreUObject/UObjectTemplates.h) — UObject의 템플릿 타입 검사 함수 정의입니다.
+
+### Source/Editor
+
+- [Private/BufferVisualization.h](../Source/Editor/Private/BufferVisualization.h) — 버퍼 시각화 메뉴의 모드와 표시 이름 대응을 정의합니다.
+- [Private/ClothEditing.cpp](../Source/Editor/Private/ClothEditing.cpp) — 에디터 명령과 메시 뷰어가 함께 쓰는 천 에셋 만들기, 설정 항목 표, 가중치 칠하기 도구를 구현합니다.
+- [Private/ClothEditing.h](../Source/Editor/Private/ClothEditing.h) — 에디터 명령과 메시 뷰어가 함께 쓰는 천 에셋 만들기, 빼기, 설정 목록을 선언합니다.
+- [Private/EditorEngine.cpp](../Source/Editor/Private/EditorEngine.cpp) — 엔진, UI 독립 편집 컨텍스트와 UI 호스트의 수명을 연결합니다.
+- [Private/EditorStyle.cpp](../Source/Editor/Private/EditorStyle.cpp) — 에디터 공통 벡터 아이콘과 툴바 버튼 스타일을 구현합니다.
+- [Private/EditorStyle.h](../Source/Editor/Private/EditorStyle.h) — 에디터에서 공유하는 벡터 아이콘과 툴바 표시 함수를 선언합니다.
+- [Private/FAnimAssetGraphDocuments.cpp](../Source/Editor/Private/FAnimAssetGraphDocuments.cpp) — AnimGraph 포즈 및 상태 머신의 TGL 뷰, 연결 규칙과 편집 적용을 구현합니다.
+- [Private/FAnimAssetGraphDocuments.h](../Source/Editor/Private/FAnimAssetGraphDocuments.h) — AnimGraph 에셋과 상태 머신을 TGL 문서, 스키마, 편집 대상으로 연결합니다.
+- [Private/FAnimGraphEditor.cpp](../Source/Editor/Private/FAnimGraphEditor.cpp) — 언리얼 AnimGraph 편집기처럼 노드를 배치하고 포즈 핀을 연결해 그래프 에셋을 만듭니다.
+- [Private/FAnimGraphEditor.h](../Source/Editor/Private/FAnimGraphEditor.h) — 애니메이션 그래프 에셋의 노드를 배치·연결하고 변수와 파라미터를 편집하는 창입니다.
+- [Private/FAnimGraphStateMachineEditor.cpp](../Source/Editor/Private/FAnimGraphStateMachineEditor.cpp) — 상태 머신과 전이 조건의 노드 편집 UI를 구현합니다.
+- [Private/FAnimSequenceEditor.cpp](../Source/Editor/Private/FAnimSequenceEditor.cpp) — 애니메이션 시퀀스의 복사본을 편집하고 독립 뷰어에서 재생하는 에디터입니다.
+- [Private/FAnimSequenceEditor.h](../Source/Editor/Private/FAnimSequenceEditor.h) — 애니메이션 시퀀스의 복사본을 편집하고 독립 뷰어에서 재생하는 에디터입니다.
+- [Private/FAnimSequenceTimeline.cpp](../Source/Editor/Private/FAnimSequenceTimeline.cpp) — 시퀀스의 프레임 눈금, 탐색 구간과 재생 조작 UI를 관리합니다.
+- [Private/FAnimSequenceTimeline.h](../Source/Editor/Private/FAnimSequenceTimeline.h) — 시퀀스의 프레임 눈금, 탐색 구간과 재생 조작 UI를 관리합니다.
+- [Private/FAnimSequenceViewportClient.cpp](../Source/Editor/Private/FAnimSequenceViewportClient.cpp) — 애니메이션 뷰어의 이미지 표시, 카메라 입력과 오버레이를 연결합니다.
+- [Private/FAnimSequenceViewportClient.h](../Source/Editor/Private/FAnimSequenceViewportClient.h) — 애니메이션 뷰어의 이미지 표시, 카메라 입력과 오버레이를 연결합니다.
+- [Private/FAnimTransitionGraphEditor.cpp](../Source/Editor/Private/FAnimTransitionGraphEditor.cpp) — 전이 조건의 입력·출력 타입 검사, 편집 적용 및 공용 그래프 표시를 구현합니다.
+- [Private/FAnimTransitionGraphEditor.h](../Source/Editor/Private/FAnimTransitionGraphEditor.h) — 상태 전이 조건과 TGL 공용 편집기를 연결합니다.
+- [Private/FAssetEditorManager.cpp](../Source/Editor/Private/FAssetEditorManager.cpp) — 에셋 종류별 편집기를 열고 활성 탭과 편집기 수명을 관리합니다.
+- [Private/FAssetEditorManager.h](../Source/Editor/Private/FAssetEditorManager.h) — 에셋 종류별 편집기를 열고 활성 탭과 편집기 수명을 관리합니다.
+- [Private/FAssetEditorToolkit.cpp](../Source/Editor/Private/FAssetEditorToolkit.cpp) — 에셋 경로와 최상위 탭을 보관하고 편집기의 갱신·명령·변경 통지를 연결합니다.
+- [Private/FAssetEditorToolkit.h](../Source/Editor/Private/FAssetEditorToolkit.h) — 에셋 경로와 주 탭을 보관하고 편집기의 갱신·명령·변경 통지를 연결합니다.
+- [Private/FAssetImportController.cpp](../Source/Editor/Private/FAssetImportController.cpp) — 파일 선택과 드롭을 가져오기 옵션·대상 디렉터리·완료 통지에 연결합니다.
+- [Private/FAssetImportController.h](../Source/Editor/Private/FAssetImportController.h) — 파일 선택과 드롭을 가져오기 옵션·대상 디렉터리·완료 통지에 연결합니다.
+- [Private/FAssetPicker.cpp](../Source/Editor/Private/FAssetPicker.cpp) — 공유 에셋 선택기의 썸네일·검색·드롭 구현입니다.
+- [Private/FAssetThumbnailCache.cpp](../Source/Editor/Private/FAssetThumbnailCache.cpp) — 공통 에셋 뷰어에서 촬영한 이미지를 캐시하고 변경된 에셋의 생성을 예약합니다.
+- [Private/FAssetThumbnailRendering.cpp](../Source/Editor/Private/FAssetThumbnailRendering.cpp) — 메시·애니메이션 등의 미리보기 장면을 구성하고 콘텐츠 브라우저용 이미지를 캡처합니다.
+- [Private/FAssetThumbnailRendering.h](../Source/Editor/Private/FAssetThumbnailRendering.h) — 에셋 미리보기 썸네일을 만드는 내부 렌더링 진입점을 선언합니다.
+- [Private/FBlendSpaceEditor.cpp](../Source/Editor/Private/FBlendSpaceEditor.cpp) — 블렌드 스페이스 하나를 편집 사본으로 열어 축 범위와 샘플(시퀀스·위치)을 편집하고 저장합니다.
+- [Private/FBlendSpaceEditor.h](../Source/Editor/Private/FBlendSpaceEditor.h) — 블렌드 스페이스 에셋의 축과 샘플을 편집하고 가중치를 미리 보는 창입니다.
+- [Private/FConsoleCommandInput.cpp](../Source/Editor/Private/FConsoleCommandInput.cpp) — 명령 실행과 자동 완성 후보 및 입력 기록을 제공하는 콘솔 입력 위젯입니다.
+- [Private/FConsoleCommandRegistry.cpp](../Source/Editor/Private/FConsoleCommandRegistry.cpp) — 고정·동적 콘솔 명령의 실행·도움말·자동 완성을 제공합니다.
+- [Private/FContentBrowserWidget.cpp](../Source/Editor/Private/FContentBrowserWidget.cpp) — 콘텐츠 탐색과 에셋 생성·가져오기·이름 변경·삭제를 제공합니다.
+- [Private/FContentBrowserWidget.h](../Source/Editor/Private/FContentBrowserWidget.h) — 콘텐츠 탐색과 에셋 생성·가져오기·이름 변경·삭제를 제공합니다.
+- [Private/FEditorAnimation.cpp](../Source/Editor/Private/FEditorAnimation.cpp) — ImGui 식별자와 채널별로 에디터 UI의 값·색상·등장 애니메이션을 관리합니다.
+- [Private/FEditorAnimation.h](../Source/Editor/Private/FEditorAnimation.h) — ImGui 식별자와 채널별로 에디터 UI의 값·색상·등장 애니메이션을 관리합니다.
+- [Private/FEditorAssetCatalog.cpp](../Source/Editor/Private/FEditorAssetCatalog.cpp) — 실제 Content 경로를 사용하는 에셋 목록의 구현입니다.
+- [Private/FEditorCommands.cpp](../Source/Editor/Private/FEditorCommands.cpp) — 레벨·프로젝트 전환과 저장·실행·내보내기·종료 명령을 조정합니다.
+- [Private/FEditorCommands.h](../Source/Editor/Private/FEditorCommands.h) — 레벨·프로젝트 전환과 저장·실행·내보내기·종료 명령을 조정합니다.
+- [Private/FEditorConsoleCommands.cpp](../Source/Editor/Private/FEditorConsoleCommands.cpp) — 에디터·렌더링·통계 설정을 콘솔로 조회하고 변경합니다.
+- [Private/FEditorContext.cpp](../Source/Editor/Private/FEditorContext.cpp) — UI와 독립적인 선택, 장면 상태와 공통 편집 연산을 구현합니다.
+- [Private/FEditorDrawerManager.cpp](../Source/Editor/Private/FEditorDrawerManager.cpp) — 하단 드로어의 열기·닫기·애니메이션과 도킹 전환 및 설정을 관리합니다.
+- [Private/FEditorDrawerManager.h](../Source/Editor/Private/FEditorDrawerManager.h) — 하단 드로어의 열기·닫기·애니메이션과 도킹 전환 및 설정을 관리합니다.
+- [Private/FEditorSettings.cpp](../Source/Editor/Private/FEditorSettings.cpp) — 에디터 설정의 표시·직렬화·지연 저장과 테마 적용을 관리합니다.
+- [Private/FEditorSettings.h](../Source/Editor/Private/FEditorSettings.h) — 에디터 설정의 표시·직렬화·지연 저장과 테마 적용을 관리합니다.
+- [Private/FEditorShell.cpp](../Source/Editor/Private/FEditorShell.cpp) — 주 메뉴·도구 모음·상태 표시줄과 실행 제어를 그립니다.
+- [Private/FEditorShell.h](../Source/Editor/Private/FEditorShell.h) — 주 메뉴·도구 모음·상태 표시줄과 실행 제어를 그립니다.
+- [Private/FEditorTab.cpp](../Source/Editor/Private/FEditorTab.cpp) — 위젯 또는 툴킷 호스트를 담는 창의 표시·포커스·닫기와 도킹 속성을 관리합니다.
+- [Private/FEditorTabManager.cpp](../Source/Editor/Private/FEditorTabManager.cpp) — 탭과 위젯의 등록·지연 생성·표시 및 기본 도킹 배치를 관리합니다.
+- [Private/FEditorToolkit.cpp](../Source/Editor/Private/FEditorToolkit.cpp) — 에디터 기능 단위의 프레임 갱신·그리기 인터페이스입니다.
+- [Private/FEditorToolkitHost.cpp](../Source/Editor/Private/FEditorToolkitHost.cpp) — 주 탭 내부의 도킹 공간과 위젯 탭·도구 모음·배치 생성을 관리합니다.
+- [Private/FEditorUI.cpp](../Source/Editor/Private/FEditorUI.cpp) — ImGui 컨텍스트와 Win32·D3D11 백엔드를 초기화하고 레벨 편집기 프레임을 구동합니다.
+- [Private/FEditorUI.h](../Source/Editor/Private/FEditorUI.h) — ImGui 컨텍스트와 Win32·D3D11 백엔드를 초기화하고 레벨 편집기 프레임을 구동합니다.
+- [Private/FEditorViewport.cpp](../Source/Editor/Private/FEditorViewport.cpp) — 독립 에디터 뷰포트의 수명, ImGui 표시와 입력 전달을 구현합니다.
+- [Private/FEditorViewportClient.cpp](../Source/Editor/Private/FEditorViewportClient.cpp) — 에디터 카메라, 선택, 공통 명령과 기즈모 입력을 처리합니다.
+- [Private/FEditorViewportLayout.cpp](../Source/Editor/Private/FEditorViewportLayout.cpp) — 뷰포트 분할 프리셋·최대화·활성 입력과 ImGui 설정 저장을 관리합니다.
+- [Private/FEditorViewportLayout.h](../Source/Editor/Private/FEditorViewportLayout.h) — 뷰포트 분할 프리셋·최대화·활성 입력과 ImGui 설정 저장을 관리합니다.
+- [Private/FEditorWorkspace.cpp](../Source/Editor/Private/FEditorWorkspace.cpp) — 최상위 탭과 레벨 편집기 내부 패널의 도킹 배치·포커스·배치 버전을 관리합니다.
+- [Private/FEditorWorkspace.h](../Source/Editor/Private/FEditorWorkspace.h) — 최상위 탭과 레벨 편집기 내부 패널의 도킹 배치·포커스·배치 버전을 관리합니다.
+- [Private/FGameExporter.cpp](../Source/Editor/Private/FGameExporter.cpp) — 프로젝트를 독립 실행 게임 폴더로 내보내는 기능을 구현합니다.
+- [Private/FGizmoCore.cpp](../Source/Editor/Private/FGizmoCore.cpp) — 편집 대상과 무관한 기즈모 핸들 표시, 교차 판정과 드래그 계산을 선언합니다.
+- [Private/FImGuiThemeCatalog.cpp](../Source/Editor/Private/FImGuiThemeCatalog.cpp) — 기본 테마와 ImThemes TOML에서 읽은 이름·작성자·설명·ImGui 스타일을 관리합니다.
+- [Private/FImGuiThemeCatalog.h](../Source/Editor/Private/FImGuiThemeCatalog.h) — 기본 테마와 ImThemes TOML에서 읽은 이름·작성자·설명·ImGui 스타일을 관리합니다.
+- [Private/FImGuiUIScale.cpp](../Source/Editor/Private/FImGuiUIScale.cpp) — 창의 DPI와 사용자 설정에 따라 ImGui 스타일과 글꼴 배율을 적용합니다.
+- [Private/FLevelEditorModeManager.cpp](../Source/Editor/Private/FLevelEditorModeManager.cpp) — 레벨 에디터 모드와 패널을 등록하고 모드에 따라 활성 편집 도구를 전환합니다.
+- [Private/FLevelEditorModeManager.h](../Source/Editor/Private/FLevelEditorModeManager.h) — 레벨 편집기 모드 등록, 전환과 그리기를 관리하는 타입을 선언합니다.
+- [Private/FLevelEditorToolkit.cpp](../Source/Editor/Private/FLevelEditorToolkit.cpp) — 레벨 편집기의 뷰포트·탭·드로어와 공유 서비스를 구성하고 구동합니다.
+- [Private/FLevelEditorToolkit.h](../Source/Editor/Private/FLevelEditorToolkit.h) — 레벨 편집기의 뷰포트·탭·드로어와 공유 서비스를 구성하고 구동합니다.
+- [Private/FMeshViewer.cpp](../Source/Editor/Private/FMeshViewer.cpp) — 독립 메시 미리보기와 궤도 카메라의 구현입니다.
+- [Private/FMeshViewerCloth.cpp](../Source/Editor/Private/FMeshViewerCloth.cpp) — 메시 뷰어의 천 칸(섹션 표, 설정, 칠하기, 충돌, 저장)과 미리 보기 천 시뮬레이션을 구현합니다.
+- [Private/FMeshViewerCollision.cpp](../Source/Editor/Private/FMeshViewerCollision.cpp) — 정적 메시 뷰어에서 단순 충돌 형상(상자, 구, 캡슐)을 편집하는 칸을 구현합니다.
+- [Private/FMessageBox.cpp](../Source/Editor/Private/FMessageBox.cpp) — 모달 알림과 저장 확인을 표시하고 버튼 결과를 호출부에 돌려줍니다.
+- [Private/FMessageBox.h](../Source/Editor/Private/FMessageBox.h) — 편집기 모달 메시지와 사용자 응답 콜백의 인터페이스를 선언합니다.
+- [Private/FParticleEditorProperties.cpp](../Source/Editor/Private/FParticleEditorProperties.cpp) — 파티클 모듈의 값과 분포 곡선을 편집하는 속성 UI를 그립니다.
+- [Private/FParticleEditorToolkit.cpp](../Source/Editor/Private/FParticleEditorToolkit.cpp) — 파티클 에셋의 작업 사본, 프리뷰 재생과 저장·닫기 흐름을 관리합니다.
+- [Private/FParticleEditorToolkit.h](../Source/Editor/Private/FParticleEditorToolkit.h) — 파티클 편집기 작업 사본, 미리보기와 모듈 편집 명령을 선언합니다.
+- [Private/FPhysicsAssetDrawing.cpp](../Source/Editor/Private/FPhysicsAssetDrawing.cpp) — 물리 에셋 편집기가 바디 설명서의 충돌 형상을 선으로 그리는 함수를 구현합니다.
+- [Private/FPhysicsAssetDrawing.h](../Source/Editor/Private/FPhysicsAssetDrawing.h) — 물리 에셋 편집기가 바디 설명서의 충돌 형상을 선으로 그리는 함수를 정의합니다.
+- [Private/FPhysicsAssetEditing.cpp](../Source/Editor/Private/FPhysicsAssetEditing.cpp) — 물리 에셋 편집기가 바디 설명서의 충돌 형상을 찾고 추가하고 지우는 도우미를 구현합니다.
+- [Private/FPhysicsAssetEditing.h](../Source/Editor/Private/FPhysicsAssetEditing.h) — 물리 에셋 편집기가 바디 설명서의 충돌 형상을 찾고 추가하고 지우는 도우미를 정의합니다.
+- [Private/FPhysicsAssetEditorToolkit.cpp](../Source/Editor/Private/FPhysicsAssetEditorToolkit.cpp) — 스켈레탈 메시의 물리 에셋을 미리보기와 함께 편집하는 에셋 툴킷을 구현합니다.
+- [Private/FPhysicsAssetEditorToolkit.h](../Source/Editor/Private/FPhysicsAssetEditorToolkit.h) — 스켈레탈 메시의 물리 에셋을 미리보기와 함께 편집하는 에셋 툴킷을 정의합니다.
+- [Private/FPhysicsAssetViewerContent.cpp](../Source/Editor/Private/FPhysicsAssetViewerContent.cpp) — 물리 에셋 편집기가 스켈레탈 메시와 물리 장면을 담아 두는 미리보기 뷰어 콘텐츠를 구현합니다.
+- [Private/FPhysicsAssetViewerContent.h](../Source/Editor/Private/FPhysicsAssetViewerContent.h) — 물리 에셋 편집기가 스켈레탈 메시와 물리 장면을 담아 두는 미리보기 뷰어 콘텐츠를 정의합니다.
+- [Private/FPlayInEditorSession.cpp](../Source/Editor/Private/FPlayInEditorSession.cpp) — 편집 월드 복제와 PIE 실행 세션의 수명 관리에 대한 구현입니다.
+- [Private/FPlayInEditorWindow.cpp](../Source/Editor/Private/FPlayInEditorWindow.cpp) — 별도 PIE 창과 스왑 체인·게임 뷰포트 및 입력 캡처를 관리합니다.
+- [Private/FPlayInEditorWindow.h](../Source/Editor/Private/FPlayInEditorWindow.h) — 별도 PIE 창과 스왑 체인·게임 뷰포트 및 입력 캡처를 관리합니다.
+- [Private/FProjectBrowser.cpp](../Source/Editor/Private/FProjectBrowser.cpp) — 최근 프로젝트 탐색·선택과 템플릿 기반 프로젝트 생성을 제공합니다.
+- [Private/FProjectDialog.cpp](../Source/Editor/Private/FProjectDialog.cpp) — 프로젝트 파일 생성 및 열기용 Windows 대화상자에 대한 구현입니다.
+- [Private/FProjectTemplatePicker.cpp](../Source/Editor/Private/FProjectTemplatePicker.cpp) — 프로젝트 템플릿 목록과 미리보기 이미지를 읽고 선택 UI를 제공합니다.
+- [Private/FTextureEditorToolkit.cpp](../Source/Editor/Private/FTextureEditorToolkit.cpp) — 텍스처 정보를 표시하고 이미지 미리 보기를 제공하는 에셋 툴킷입니다.
+- [Private/FTextureEditorToolkit.h](../Source/Editor/Private/FTextureEditorToolkit.h) — 텍스처 정보를 표시하고 이미지 미리 보기를 제공하는 에셋 툴킷입니다.
+- [Private/FTextureImageTools.cpp](../Source/Editor/Private/FTextureImageTools.cpp) — 이미지 편집기의 CPU 픽셀을 GPU 텍스처로 연결하고 도구가 사용한 리소스를 해제합니다.
+- [Private/FTextureImageTools.h](../Source/Editor/Private/FTextureImageTools.h) — 이미지 편집 및 검사 UI의 DX11 연결과 리소스 해제를 선언합니다.
+- [Private/FViewportCommandInfo.cpp](../Source/Editor/Private/FViewportCommandInfo.cpp) — 뷰포트 명령의 공통 정의, 식별자 조회와 단축키 이름 변환을 구현합니다.
+- [Private/FViewportStatistics.cpp](../Source/Editor/Private/FViewportStatistics.cpp) — 통계 그룹 명령을 처리하고 패널과 뷰포트 오버레이에 측정값을 표시합니다.
+- [Private/FWidgetEditorToolkit.cpp](../Source/Editor/Private/FWidgetEditorToolkit.cpp) — 위젯 에셋의 디자인 캔버스, 계층과 속성 편집, 작업 사본의 저장 흐름을 관리합니다.
+- [Private/FWidgetEditorToolkit.h](../Source/Editor/Private/FWidgetEditorToolkit.h) — 위젯 에셋의 디자인 캔버스, 계층과 속성 편집, 작업 사본의 저장 흐름을 관리합니다.
+- [Private/Gizmo.cpp](../Source/Editor/Private/Gizmo.cpp) — 이동, 회전과 스케일 기즈모의 드래그 결과를 선택한 액터에 적용합니다.
+- [Private/Landscape/FLandscapeWidget.cpp](../Source/Editor/Private/Landscape/FLandscapeWidget.cpp) — 지형 에셋 설정과 브러시 도구를 편집 모드의 UI에 연결합니다.
+- [Private/MaterialGraph/FMaterialEditorToolkit.cpp](../Source/Editor/Private/MaterialGraph/FMaterialEditorToolkit.cpp) — 머티리얼 속성·미리 보기·저장과 변경 확인을 제공하는 에셋 툴킷입니다.
+- [Private/MaterialGraph/FMaterialEditorToolkit.h](../Source/Editor/Private/MaterialGraph/FMaterialEditorToolkit.h) — 머티리얼 속성·미리 보기·저장과 변경 확인을 제공하는 에셋 툴킷입니다.
+- [Private/MaterialGraph/FMaterialGraphDocument.cpp](../Source/Editor/Private/MaterialGraph/FMaterialGraphDocument.cpp) — 머티리얼 그래프 편집 상태와 편집 명령을 관리하고 검증 결과를 기록합니다.
+- [Private/MaterialGraph/FMaterialGraphDocument.h](../Source/Editor/Private/MaterialGraph/FMaterialGraphDocument.h) — 머티리얼 그래프 편집 상태와 편집 명령을 관리하고 검증 결과를 기록합니다.
+- [Private/MaterialGraph/FMaterialInstanceEditorToolkit.cpp](../Source/Editor/Private/MaterialGraph/FMaterialInstanceEditorToolkit.cpp) — 부모 머티리얼과 파라미터 오버라이드를 편집하고 결과를 메시 프리뷰에 표시합니다.
+- [Private/MaterialGraph/FMaterialInstanceEditorToolkit.h](../Source/Editor/Private/MaterialGraph/FMaterialInstanceEditorToolkit.h) — 부모 머티리얼과 파라미터 오버라이드를 편집하고 결과를 메시 프리뷰에 표시합니다.
+- [Private/Panel/FEditorPanel.cpp](../Source/Editor/Private/Panel/FEditorPanel.cpp) — 자식 위젯을 수평·수직·겹침 방식으로 배치하는 복합 위젯입니다.
+- [Private/Subsystem/UAssetEditorSubsystem.cpp](../Source/Editor/Private/Subsystem/UAssetEditorSubsystem.cpp) — 선택한 에셋·Lua·HLSL 파일을 알맞은 편집기로 열고 열린 문서 상태를 조회합니다.
+- [Private/Subsystem/UEditorActorSubsystem.cpp](../Source/Editor/Private/Subsystem/UEditorActorSubsystem.cpp) — 씬 액터의 선택·생성·복제·삭제를 에디터 컨텍스트에 전달합니다.
+- [Private/Subsystem/UEditorSubsystem.cpp](../Source/Editor/Private/Subsystem/UEditorSubsystem.cpp) — 에디터 범위 서브시스템에서 소유 에디터 엔진을 조회하는 공통 경로를 제공합니다.
+- [Private/Subsystem/ULevelEditorSubsystem.cpp](../Source/Editor/Private/Subsystem/ULevelEditorSubsystem.cpp) — 레벨 파일 작업 및 Play·Simulate·Stop 요청을 레벨 편집 흐름에 전달합니다.
+- [Private/Subsystem/USubobjectDataSubsystem.cpp](../Source/Editor/Private/Subsystem/USubobjectDataSubsystem.cpp) — 액터 컴포넌트의 편집 계층을 수집하고 컴포넌트 생성·부착·루트 교체를 중계합니다.
+- [Private/ViewportToolbar.cpp](../Source/Editor/Private/ViewportToolbar.cpp) — 공통 스타일과 뷰포트 클라이언트 명령으로 변환 도구 툴바를 구성합니다.
+- [Private/ViewportToolbar.h](../Source/Editor/Private/ViewportToolbar.h) — 뷰포트 클라이언트의 명령과 상태를 표시하는 툴바를 선언합니다.
+- [Private/Widget/ActorTransformMenu.cpp](../Source/Editor/Private/Widget/ActorTransformMenu.cpp) — 현재 선택의 이동 잠금 상태를 에디터 변환 메뉴에 연결합니다.
+- [Private/Widget/ActorTransformMenu.h](../Source/Editor/Private/Widget/ActorTransformMenu.h) — 씬 편집기의 액터 변환 메뉴를 그리는 함수를 선언합니다.
+- [Private/Widget/FAnimGraphWidget.cpp](../Source/Editor/Private/Widget/FAnimGraphWidget.cpp) — 애니메이션 인스턴스의 노드 그래프를 언리얼 AnimGraph처럼 오른쪽의 Output Pose로 모이는 노드와 링크로 그립니다.
+- [Private/Widget/FAssetTileWidget.cpp](../Source/Editor/Private/Widget/FAssetTileWidget.cpp) — 콘텐츠 브라우저에서 에셋 타입 아이콘, 썸네일과 이름을 파일 카드로 표시합니다.
+- [Private/Widget/FAssetTileWidget.h](../Source/Editor/Private/Widget/FAssetTileWidget.h) — 에셋 타일의 표시 데이터와 입력 결과를 선언합니다.
+- [Private/Widget/FConsoleWidget.cpp](../Source/Editor/Private/Widget/FConsoleWidget.cpp) — 콘솔 로그와 명령 입력을 표시하는 에디터 패널입니다.
+- [Private/Widget/FCurveEditorWidget.cpp](../Source/Editor/Private/Widget/FCurveEditorWidget.cpp) — 시간·값 곡선의 뷰 범위, 키 선택과 보간 제어를 편집합니다.
+- [Private/Widget/FDetailsWidget.cpp](../Source/Editor/Private/Widget/FDetailsWidget.cpp) — 선택한 객체의 리플렉션 프로퍼티를 표시하고 편집합니다.
+- [Private/Widget/FEditorButtonWidget.cpp](../Source/Editor/Private/Widget/FEditorButtonWidget.cpp) — 에디터 버튼의 텍스트·아이콘·클릭 영역과 눌림 동작을 연결합니다.
+- [Private/Widget/FEditorCheckBoxWidget.cpp](../Source/Editor/Private/Widget/FEditorCheckBoxWidget.cpp) — 불리언 편집 값을 체크박스로 표시하고 클릭에 따른 변경을 전달합니다.
+- [Private/Widget/FEditorColorInputWidget.cpp](../Source/Editor/Private/Widget/FEditorColorInputWidget.cpp) — 색상 속성을 색 선택 UI에서 편집할 수 있게 합니다.
+- [Private/Widget/FEditorComboWidget.cpp](../Source/Editor/Private/Widget/FEditorComboWidget.cpp) — 선택 가능한 항목을 팝업에 표시하고 선택 인덱스를 반영합니다.
+- [Private/Widget/FEditorContentWidget.cpp](../Source/Editor/Private/Widget/FEditorContentWidget.cpp) — 에디터 위젯의 콘텐츠 영역과 필요한 레이아웃 크기를 계산하는 기반을 제공합니다.
+- [Private/Widget/FEditorContextWidget.cpp](../Source/Editor/Private/Widget/FEditorContextWidget.cpp) — 패널과 에디터 작업 사이에서 사용할 편집 컨텍스트를 전달합니다.
+- [Private/Widget/FEditorNumberInputWidget.cpp](../Source/Editor/Private/Widget/FEditorNumberInputWidget.cpp) — 숫자 속성의 입력과 드래그 결과를 편집 값으로 변환합니다.
+- [Private/Widget/FEditorQuantityInputWidget.cpp](../Source/Editor/Private/Widget/FEditorQuantityInputWidget.cpp) — 물리 단위를 포함한 입력과 다중 선택의 혼합 값을 편집 UI에 표시합니다.
+- [Private/Widget/FEditorSectionWidget.cpp](../Source/Editor/Private/Widget/FEditorSectionWidget.cpp) — 에디터 속성 그룹의 헤더와 접을 수 있는 본문을 표시합니다.
+- [Private/Widget/FEditorSliderWidget.cpp](../Source/Editor/Private/Widget/FEditorSliderWidget.cpp) — 정수·실수 값을 제한된 범위에서 드래그하거나 슬라이더로 편집합니다.
+- [Private/Widget/FEditorTextInputWidget.cpp](../Source/Editor/Private/Widget/FEditorTextInputWidget.cpp) — 입력 중인 문자열과 편집 확정 이벤트를 에디터 속성에 전달합니다.
+- [Private/Widget/FEditorWidget.cpp](../Source/Editor/Private/Widget/FEditorWidget.cpp) — 에디터 위젯의 크기 측정과 그리기 진입점을 제공하는 공통 기반입니다.
+- [Private/Widget/FOutlinerWidget.cpp](../Source/Editor/Private/Widget/FOutlinerWidget.cpp) — 월드의 액터 목록과 선택 상태를 표시합니다.
+- [Private/Widget/FPlaceActorsWidget.cpp](../Source/Editor/Private/Widget/FPlaceActorsWidget.cpp) — 검색과 분류를 통해 액터 프리셋을 배치하는 에디터 패널입니다.
+- [Private/Widget/FSequencerWidget.cpp](../Source/Editor/Private/Widget/FSequencerWidget.cpp) — 시퀀스 액터의 타임라인 편집과 프리뷰를 제공하는 에디터 패널입니다.
+- [Private/Widget/FWorldSettingsWidget.cpp](../Source/Editor/Private/Widget/FWorldSettingsWidget.cpp) — 현재 월드의 게임 모드와 월드 속성을 에셋 탐색 및 속성 편집 UI에 연결합니다.
+- [Private/Widget/ObjectRow.cpp](../Source/Editor/Private/Widget/ObjectRow.cpp) — Outliner·Details가 공유하는 객체 아이콘·색상·선택 행을 그립니다.
+- [Private/Widget/ObjectRow.h](../Source/Editor/Private/Widget/ObjectRow.h) — 아웃라이너와 디테일 패널이 공유하는 객체 테이블 행 표시 함수를 선언합니다.
+- [Private/WorldPartition/FWorldPartitionBuilder.cpp](../Source/Editor/Private/WorldPartition/FWorldPartitionBuilder.cpp) — 편집 씬의 액터를 영속 레벨과 셀로 분류하고 빌드 결과의 유효성을 판단합니다.
+- [Private/WorldPartition/FWorldPartitionBuilder.h](../Source/Editor/Private/WorldPartition/FWorldPartitionBuilder.h) — 편집 씬의 액터를 영속 레벨과 셀로 분류하고 빌드 결과의 유효성을 판단합니다.
+- [Private/WorldPartition/FWorldPartitionWidget.cpp](../Source/Editor/Private/WorldPartition/FWorldPartitionWidget.cpp) — 파티션 빌드 상태, 편집 격자와 실행 중 셀 상태를 에디터에 표시합니다.
+- [Private/WorldPartition/FWorldPartitionWidget.h](../Source/Editor/Private/WorldPartition/FWorldPartitionWidget.h) — 파티션 빌드 상태, 편집 격자와 실행 중 셀 상태를 에디터에 표시합니다.
+- [Public/Editor/EditorEngine.h](../Source/Editor/Public/Editor/EditorEngine.h) — 편집 모델, 뷰포트 클라이언트와 UI 호스트를 조합합니다.
+- [Public/Editor/EEditorIcon.h](../Source/Editor/Public/Editor/EEditorIcon.h) — 명령 정의와 에디터 UI가 공유하는 벡터 아이콘 식별자를 선언합니다.
+- [Public/Editor/EEditorViewportLayoutPreset.h](../Source/Editor/Public/Editor/EEditorViewportLayoutPreset.h) — 뷰포트 분할 트리의 기본 배치 프리셋입니다.
+- [Public/Editor/EEditorViewportType.h](../Source/Editor/Public/Editor/EEditorViewportType.h) — 원근·정사영 뷰 방향을 선택합니다.
+- [Public/Editor/EViewportCommand.h](../Source/Editor/Public/Editor/EViewportCommand.h) — 툴바, 메뉴와 단축키가 공유하는 뷰포트 명령을 정의합니다.
+- [Public/Editor/FAssetDragDrop.h](../Source/Editor/Public/Editor/FAssetDragDrop.h) — 에셋 종류별 드래그 페이로드 식별자를 정의합니다.
+- [Public/Editor/FAssetPicker.h](../Source/Editor/Public/Editor/FAssetPicker.h) — 썸네일·검색·드래그 앤 드롭을 공유하는 에셋 선택기입니다.
+- [Public/Editor/FAssetThumbnailCache.h](../Source/Editor/Public/Editor/FAssetThumbnailCache.h) — 공통 에셋 뷰어에서 촬영한 이미지를 캐시하고 변경된 에셋의 생성을 예약합니다.
+- [Public/Editor/FConsoleCommandInput.h](../Source/Editor/Public/Editor/FConsoleCommandInput.h) — 명령 실행과 자동 완성 후보 및 입력 기록을 제공하는 콘솔 입력 위젯입니다.
+- [Public/Editor/FConsoleCommandRegistry.h](../Source/Editor/Public/Editor/FConsoleCommandRegistry.h) — 고정·동적 콘솔 명령의 실행·도움말·자동 완성을 제공합니다.
+- [Public/Editor/FEditorAssetCatalog.h](../Source/Editor/Public/Editor/FEditorAssetCatalog.h) — 실제 에셋 경로와 사용자에게 표시할 폴더·이름의 목록입니다.
+- [Public/Editor/FEditorContext.h](../Source/Editor/Public/Editor/FEditorContext.h) — UI와 독립적인 편집 대상, 선택, 장면 상태와 공통 편집 경로를 정의합니다.
+- [Public/Editor/FEditorTab.h](../Source/Editor/Public/Editor/FEditorTab.h) — 위젯 또는 툴킷 호스트를 담는 창의 표시·포커스·닫기와 도킹 속성을 관리합니다.
+- [Public/Editor/FEditorTabManager.h](../Source/Editor/Public/Editor/FEditorTabManager.h) — 탭과 위젯의 등록·지연 생성·표시 및 기본 도킹 배치를 관리합니다.
+- [Public/Editor/FEditorToolkit.h](../Source/Editor/Public/Editor/FEditorToolkit.h) — 에디터 기능 단위의 프레임 갱신·그리기 인터페이스입니다.
+- [Public/Editor/FEditorToolkitHost.h](../Source/Editor/Public/Editor/FEditorToolkitHost.h) — 주 탭 내부의 도킹 공간과 위젯 탭·도구 모음·배치 생성을 관리합니다.
+- [Public/Editor/FEditorViewport.h](../Source/Editor/Public/Editor/FEditorViewport.h) — 카메라, 기즈모와 장면 타깃을 소유하는 독립 에디터 뷰포트를 정의합니다.
+- [Public/Editor/FEditorViewportClient.h](../Source/Editor/Public/Editor/FEditorViewportClient.h) — 에디터 카메라, 선택, 공통 명령과 기즈모 입력을 처리합니다.
+- [Public/Editor/FGameExporter.h](../Source/Editor/Public/Editor/FGameExporter.h) — 프로젝트를 독립 실행 게임 폴더로 내보내는 기능을 선언합니다.
+- [Public/Editor/FGizmoCore.h](../Source/Editor/Public/Editor/FGizmoCore.h) — 편집 대상과 무관한 기즈모 핸들 표시, 교차 판정과 드래그 계산을 선언합니다.
+- [Public/Editor/FGizmoSettings.h](../Source/Editor/Public/Editor/FGizmoSettings.h) — 뷰포트 기즈모의 스냅 간격과 화면 크기 설정에 대한 선언입니다.
+- [Public/Editor/FImGuiUIScale.h](../Source/Editor/Public/Editor/FImGuiUIScale.h) — 창의 DPI와 사용자 설정에 따라 ImGui 스타일과 글꼴 배율을 적용합니다.
+- [Public/Editor/FMeshViewer.h](../Source/Editor/Public/Editor/FMeshViewer.h) — 에디터와 독립 실행 모드에서 공유하는 정적·스켈레탈 메시 뷰어입니다.
+- [Public/Editor/FPlayInEditorSession.h](../Source/Editor/Public/Editor/FPlayInEditorSession.h) — 편집 월드 복제와 PIE 실행 세션의 수명 관리에 대한 선언입니다.
+- [Public/Editor/FProjectBrowser.h](../Source/Editor/Public/Editor/FProjectBrowser.h) — 프로젝트 열기·생성 및 최근 프로젝트 선택 UI를 처리합니다.
+- [Public/Editor/FProjectDialog.h](../Source/Editor/Public/Editor/FProjectDialog.h) — 프로젝트 파일 생성 및 열기용 Windows 대화상자에 대한 선언입니다.
+- [Public/Editor/FProjectTemplatePicker.h](../Source/Editor/Public/Editor/FProjectTemplatePicker.h) — 프로젝트 템플릿 목록과 미리보기 이미지를 읽고 선택 UI를 제공합니다.
+- [Public/Editor/FViewportCommandInfo.h](../Source/Editor/Public/Editor/FViewportCommandInfo.h) — 툴바, 메뉴와 입력 처리가 공유하는 뷰포트 명령의 표시 정보와 단축키를 정의합니다.
+- [Public/Editor/FViewportStatistics.h](../Source/Editor/Public/Editor/FViewportStatistics.h) — 프레임 시간, 객체, 메모리와 렌더링 통계를 표시합니다.
+- [Public/Editor/Gizmo.h](../Source/Editor/Public/Editor/Gizmo.h) — 이동, 회전과 스케일 기즈모의 화면 질의와 드래그를 구현합니다.
+- [Public/Editor/Landscape/FLandscapeCreateSettings.h](../Source/Editor/Public/Editor/Landscape/FLandscapeCreateSettings.h) — 레벨 편집기에서 새 지형의 배치 및 격자 해상도를 지정하는 설정을 선언합니다.
+- [Public/Editor/Landscape/FLandscapeWidget.h](../Source/Editor/Public/Editor/Landscape/FLandscapeWidget.h) — 지형 생성 설정을 입력하고 편집 월드에 적용하는 위젯을 선언합니다.
+- [Public/Editor/Panel/FEditorPanel.h](../Source/Editor/Public/Editor/Panel/FEditorPanel.h) — 자식 위젯을 수평·수직·겹침 방식으로 배치하는 복합 위젯입니다.
+- [Public/Editor/Subsystem/UAssetEditorSubsystem.h](../Source/Editor/Public/Editor/Subsystem/UAssetEditorSubsystem.h) — 에디터 작업 공간 안의 에셋 편집기와 소스 탭을 관리하는 서비스를 선언합니다.
+- [Public/Editor/Subsystem/UEditorActorSubsystem.h](../Source/Editor/Public/Editor/Subsystem/UEditorActorSubsystem.h) — 편집 월드의 액터 조회, 선택과 편집 작업을 제공하는 서브시스템을 선언합니다.
+- [Public/Editor/Subsystem/UEditorSubsystem.h](../Source/Editor/Public/Editor/Subsystem/UEditorSubsystem.h) — 에디터 엔진의 생명 주기를 따르는 서브시스템 기반 타입을 선언합니다.
+- [Public/Editor/Subsystem/ULevelEditorSubsystem.h](../Source/Editor/Public/Editor/Subsystem/ULevelEditorSubsystem.h) — 레벨의 생성·저장·로드와 에디터 플레이 세션 제어를 선언합니다.
+- [Public/Editor/Subsystem/USubobjectDataSubsystem.h](../Source/Editor/Public/Editor/Subsystem/USubobjectDataSubsystem.h) — 액터 컴포넌트 계층 조회와 편집 작업을 제공하는 엔진 서브시스템을 선언합니다.
+- [Public/Editor/Widget/FAnimGraphWidget.h](../Source/Editor/Public/Editor/Widget/FAnimGraphWidget.h) — 선택한 스켈레탈 메시 컴포넌트의 애니메이션 노드 그래프를 노드 에디터로 보여 주는 패널입니다.
+- [Public/Editor/Widget/FConsoleWidget.h](../Source/Editor/Public/Editor/Widget/FConsoleWidget.h) — 로그 출력과 콘솔 명령 입력을 함께 표시하는 에디터 위젯입니다.
+- [Public/Editor/Widget/FCurveEditorWidget.h](../Source/Editor/Public/Editor/Widget/FCurveEditorWidget.h) — 곡선 키를 표시하고 상호작용을 받는 편집기 위젯을 선언합니다.
+- [Public/Editor/Widget/FDetailsWidget.h](../Source/Editor/Public/Editor/Widget/FDetailsWidget.h) — 선택한 객체의 리플렉션 프로퍼티를 표시하고 편집합니다.
+- [Public/Editor/Widget/FEditorButtonWidget.h](../Source/Editor/Public/Editor/Widget/FEditorButtonWidget.h) — 편집기 버튼의 표시 옵션과 클릭 콜백을 선언합니다.
+- [Public/Editor/Widget/FEditorCheckBoxWidget.h](../Source/Editor/Public/Editor/Widget/FEditorCheckBoxWidget.h) — 불리언 속성에 연결하는 편집기 체크 상자를 선언합니다.
+- [Public/Editor/Widget/FEditorColorInputWidget.h](../Source/Editor/Public/Editor/Widget/FEditorColorInputWidget.h) — 색상 속성을 색 선택 UI에서 편집할 수 있게 합니다.
+- [Public/Editor/Widget/FEditorComboWidget.h](../Source/Editor/Public/Editor/Widget/FEditorComboWidget.h) — 목록의 항목을 선택하는 편집기 콤보 상자를 선언합니다.
+- [Public/Editor/Widget/FEditorContentWidget.h](../Source/Editor/Public/Editor/Widget/FEditorContentWidget.h) — 에디터 콘텐츠에 연결되는 위젯의 공통 인터페이스를 선언합니다.
+- [Public/Editor/Widget/FEditorContextWidget.h](../Source/Editor/Public/Editor/Widget/FEditorContextWidget.h) — 편집 월드의 컨텍스트를 참조하는 위젯의 공통 인터페이스를 선언합니다.
+- [Public/Editor/Widget/FEditorNumberInputWidget.h](../Source/Editor/Public/Editor/Widget/FEditorNumberInputWidget.h) — 숫자 속성의 입력과 드래그 결과를 편집 값으로 변환합니다.
+- [Public/Editor/Widget/FEditorQuantityInputWidget.h](../Source/Editor/Public/Editor/Widget/FEditorQuantityInputWidget.h) — 단위를 표시하고 물리량을 편집하는 입력 위젯을 선언합니다.
+- [Public/Editor/Widget/FEditorSectionWidget.h](../Source/Editor/Public/Editor/Widget/FEditorSectionWidget.h) — 에디터 속성 그룹의 헤더와 접을 수 있는 본문을 표시합니다.
+- [Public/Editor/Widget/FEditorSliderWidget.h](../Source/Editor/Public/Editor/Widget/FEditorSliderWidget.h) — 범위를 갖는 수치 값을 편집하는 슬라이더 위젯을 선언합니다.
+- [Public/Editor/Widget/FEditorTextInputWidget.h](../Source/Editor/Public/Editor/Widget/FEditorTextInputWidget.h) — 텍스트 값 입력과 변경 알림을 연결하는 위젯을 선언합니다.
+- [Public/Editor/Widget/FEditorWidget.h](../Source/Editor/Public/Editor/Widget/FEditorWidget.h) — 공용 편집기 위젯의 그리기, 가시성과 입력 처리 기반을 선언합니다.
+- [Public/Editor/Widget/FOutlinerWidget.h](../Source/Editor/Public/Editor/Widget/FOutlinerWidget.h) — 월드의 액터 목록과 선택 상태를 표시합니다.
+- [Public/Editor/Widget/FPlaceActorsWidget.h](../Source/Editor/Public/Editor/Widget/FPlaceActorsWidget.h) — 검색과 분류를 통해 액터 프리셋을 배치하는 에디터 패널입니다.
+- [Public/Editor/Widget/FSequencerWidget.h](../Source/Editor/Public/Editor/Widget/FSequencerWidget.h) — 시퀀스 액터의 타임라인 편집과 프리뷰를 제공하는 에디터 패널입니다.
+- [Public/Editor/Widget/FWorldSettingsWidget.h](../Source/Editor/Public/Editor/Widget/FWorldSettingsWidget.h) — 현재 월드의 게임 모드와 월드 속성을 에셋 탐색 및 속성 편집 UI에 연결합니다.
+- [ThirdParty/ImGuiImageEditor/addons/imguibindings/stb_image.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguibindings/stb_image.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguitoolbar/imguitoolbar.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguitoolbar/imguitoolbar.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor.cpp](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor.cpp)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/jo_gif.cpp](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/jo_gif.cpp)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/lodepng.cpp](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/lodepng.cpp)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/lodepng.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/lodepng.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/nanosvg.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/nanosvg.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/nanosvgrast.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/nanosvgrast.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/qoi.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/qoi.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/stb_image_resize.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/stb_image_resize.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/stb_image_write.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/stb_image_write.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/tiny_ico.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/tiny_ico.h)
+- [ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/tiny_jpeg.h](../Source/Editor/ThirdParty/ImGuiImageEditor/addons/imguiyesaddons/imguiimageeditor_plugins/tiny_jpeg.h)
+- [ThirdParty/ImGuiImageEditor/LICENSE.txt](../Source/Editor/ThirdParty/ImGuiImageEditor/LICENSE.txt)
+- [ThirdParty/ImGuiTexInspect/backends/tex_inspect_directx11.cpp](../Source/Editor/ThirdParty/ImGuiTexInspect/backends/tex_inspect_directx11.cpp)
+- [ThirdParty/ImGuiTexInspect/backends/tex_inspect_directx11.h](../Source/Editor/ThirdParty/ImGuiTexInspect/backends/tex_inspect_directx11.h)
+- [ThirdParty/ImGuiTexInspect/imgui_tex_inspect.cpp](../Source/Editor/ThirdParty/ImGuiTexInspect/imgui_tex_inspect.cpp)
+- [ThirdParty/ImGuiTexInspect/imgui_tex_inspect.h](../Source/Editor/ThirdParty/ImGuiTexInspect/imgui_tex_inspect.h)
+- [ThirdParty/ImGuiTexInspect/imgui_tex_inspect_internal.h](../Source/Editor/ThirdParty/ImGuiTexInspect/imgui_tex_inspect_internal.h)
+- [ThirdParty/ImGuiTexInspect/LICENSE.txt](../Source/Editor/ThirdParty/ImGuiTexInspect/LICENSE.txt)
+
+### Source/Engine
+
+- [Private/AActor.cpp](../Source/Engine/Private/AActor.cpp) — 컴포넌트를 소유하고 루트 컴포넌트를 통해 공간 변환을 제공하는 월드 객체입니다.
+- [Private/AAmbientLightActor.cpp](../Source/Engine/Private/AAmbientLightActor.cpp) — 환경광 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Private/ACameraActor.cpp](../Source/Engine/Private/ACameraActor.cpp) — 카메라 컴포넌트를 갖고 이동·회전 입력을 처리하는 액터에 대한 구현입니다.
+- [Private/ACharacter.cpp](../Source/Engine/Private/ACharacter.cpp) — 캡슐·스켈레탈 메시·이동 컴포넌트를 묶어 조작 가능한 캐릭터를 구성합니다.
+- [Private/ADecalActor.cpp](../Source/Engine/Private/ADecalActor.cpp) — 데칼 컴포넌트를 루트로 소유하는 장면 액터입니다.
+- [Private/ADirectionalLightActor.cpp](../Source/Engine/Private/ADirectionalLightActor.cpp) — 방향광 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Private/AExponentionFogActor.cpp](../Source/Engine/Private/AExponentionFogActor.cpp) — 높이 기반 지수 안개 컴포넌트를 루트로 생성하여 에디터에서 배치하는 액터입니다.
+- [Private/AGameMode.cpp](../Source/Engine/Private/AGameMode.cpp) — 플레이 시작 위치와 폰 클래스를 선택하고 플레이어의 생성 및 재시작을 조정합니다.
+- [Private/AHUD.cpp](../Source/Engine/Private/AHUD.cpp) — 플레이어의 런타임 위젯을 관리하고 화면 표시와 포인터 전달을 연결합니다.
+- [Private/ALevelSequenceActor.cpp](../Source/Engine/Private/ALevelSequenceActor.cpp) — 씬에 배치되어 시퀀스 에셋을 재생하는 액터에 대한 선언입니다.
+- [Private/ALevelTransitionVolume.cpp](../Source/Engine/Private/ALevelTransitionVolume.cpp) — 트리거 진입을 다른 레벨로 전환하는 요청으로 바꿉니다.
+- [Private/Animation/FAnimationRuntime.cpp](../Source/Engine/Private/Animation/FAnimationRuntime.cpp) — 본 포즈 블렌딩과 루트 모션 변환 계산을 제공합니다.
+- [Private/Animation/FAnimGraphNodeRegistry.cpp](../Source/Engine/Private/Animation/FAnimGraphNodeRegistry.cpp) — 애니메이션 그래프 노드의 형식·파라미터와 생성 콜백을 등록합니다.
+- [Private/Animation/FAnimNode_AssetPlayerBase.cpp](../Source/Engine/Private/Animation/FAnimNode_AssetPlayerBase.cpp) — 재생 속도·반복 여부와 재생 위치를 관리하는 에셋 플레이어의 기반입니다.
+- [Private/Animation/FAnimNode_Base.cpp](../Source/Engine/Private/Animation/FAnimNode_Base.cpp) — 애니메이션 그래프 노드의 기반입니다.
+- [Private/Animation/FAnimNode_BlendSpacePlayer.cpp](../Source/Engine/Private/Animation/FAnimNode_BlendSpacePlayer.cpp) — 입력 X로 블렌드 스페이스의 샘플 가중치를 구하고, 샘플 포즈를 그 가중치로 섞어 출력합니다.
+- [Private/Animation/FAnimNode_RigidBody.cpp](../Source/Engine/Private/Animation/FAnimNode_RigidBody.cpp) — 입력 포즈의 일부 뼈를 피직스 에셋으로 독립 시뮬레이션하는 노드를 구현합니다.
+- [Private/Animation/FAnimNode_SequencePlayer.cpp](../Source/Engine/Private/Animation/FAnimNode_SequencePlayer.cpp) — 시퀀스 하나를 재생 위치에서 샘플링해 포즈로 출력합니다.
+- [Private/Animation/FAnimNode_StateMachine.cpp](../Source/Engine/Private/Animation/FAnimNode_StateMachine.cpp) — 상태별 포즈를 갱신하고 조건에 따른 전이와 루트 모션 블렌딩을 수행합니다.
+- [Private/Animation/FAnimNode_TwoWayBlend.cpp](../Source/Engine/Private/Animation/FAnimNode_TwoWayBlend.cpp) — 입력 A와 B를 Alpha 비율로 섞습니다. Alpha가 0이면 A, 1이면 B입니다.
+- [Private/Animation/FAnimValueNode.cpp](../Source/Engine/Private/Animation/FAnimValueNode.cpp) — 애니메이션 값 노드와 자료형을 검증하는 입력 연결을 제공합니다.
+- [Private/Animation/UAnimGraphInstance.cpp](../Source/Engine/Private/Animation/UAnimGraphInstance.cpp) — 에디터에서 만든 UAnimGraph 에셋을 실행합니다.
+- [Private/Animation/UAnimInstance.cpp](../Source/Engine/Private/Animation/UAnimInstance.cpp) — 컴포넌트 하나의 애니메이션 변수와 노드 그래프를 소유하고 포즈를 계산합니다.
+- [Private/Animation/UAnimSingleNodeInstance.cpp](../Source/Engine/Private/Animation/UAnimSingleNodeInstance.cpp) — USkeletalMeshComponent::PlayAnimation이 사용하는, 시퀀스 하나의 재생 시간·반복·속도를 관리하는 인스턴스입니다.
+- [Private/AParticleSystemActor.cpp](../Source/Engine/Private/AParticleSystemActor.cpp) — 월드에 배치할 수 있도록 파티클 시스템 컴포넌트를 액터로 노출합니다.
+- [Private/APawn.cpp](../Source/Engine/Private/APawn.cpp) — Pawn 이동 입력의 누적과 소비를 처리합니다.
+- [Private/APlayerCameraManager.cpp](../Source/Engine/Private/APlayerCameraManager.cpp) — 뷰 타깃에서 매 프레임 카메라 시점을 계산하고 캐시하는 카메라 관리자입니다.
+- [Private/APlayerController.cpp](../Source/Engine/Private/APlayerController.cpp) — 플레이어 입력 모드, 폰 빙의와 카메라·HUD 연결을 관리합니다.
+- [Private/APlayerStart.cpp](../Source/Engine/Private/APlayerStart.cpp) — 플레이어 생성 위치·방향과 선택에 사용할 태그를 정의합니다.
+- [Private/APointLightActor.cpp](../Source/Engine/Private/APointLightActor.cpp) — 점광원 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Private/ASkeletalMeshActor.cpp](../Source/Engine/Private/ASkeletalMeshActor.cpp) — 스켈레탈 메시 액터의 기본 컴포넌트를 구성합니다.
+- [Private/ASkyAtmosphereActor.cpp](../Source/Engine/Private/ASkyAtmosphereActor.cpp) — 대기 산란 설정을 장면에 배치할 수 있는 액터로 제공합니다.
+- [Private/ASkyDomeActor.cpp](../Source/Engine/Private/ASkyDomeActor.cpp) — 파노라마 하늘을 표현하는 컴포넌트를 장면 배치용 액터에 연결합니다.
+- [Private/ASpotLightActor.cpp](../Source/Engine/Private/ASpotLightActor.cpp) — 스포트라이트 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Private/AStaticMeshActor.cpp](../Source/Engine/Private/AStaticMeshActor.cpp) — 기본 UStaticMeshComponent를 생성하는 프리미티브 액터입니다.
+- [Private/ATeleportVolume.cpp](../Source/Engine/Private/ATeleportVolume.cpp) — 트리거 진입 시 플레이어를 지정한 위치로 옮기는 규칙을 관리합니다.
+- [Private/AWindSourceActor.cpp](../Source/Engine/Private/AWindSourceActor.cpp) — 바람 원천 컴포넌트를 기본으로 가지는 액터를 구현합니다.
+- [Private/Collision/FHitResult.cpp](../Source/Engine/Private/Collision/FHitResult.cpp) — 광선 또는 도형 추적의 적중 위치·법선과 비소유 객체 참조입니다.
+- [Private/Component/UActorComponent.cpp](../Source/Engine/Private/Component/UActorComponent.cpp) — 소유 액터와 월드 등록 수명을 갖는 컴포넌트의 기반 클래스입니다.
+- [Private/Component/UAmbientLightComponent.cpp](../Source/Engine/Private/Component/UAmbientLightComponent.cpp) — 위치와 방향에 무관한 환경광을 렌더 장면에 전달합니다.
+- [Private/Component/UArrowComponent.cpp](../Source/Engine/Private/Component/UArrowComponent.cpp) — 방향과 크기를 에디터에서 볼 수 있는 화살표와 경계로 표현합니다.
+- [Private/Component/UBillboardComponent.cpp](../Source/Engine/Private/Component/UBillboardComponent.cpp) — 카메라 정렬과 고정 평면 텍스처 스프라이트를 제공합니다.
+- [Private/Component/UBillboardTextComponent.cpp](../Source/Engine/Private/Component/UBillboardTextComponent.cpp) — 카메라에 정렬한 월드 텍스트를 렌더 장면에 등록합니다.
+- [Private/Component/UBoxComponent.cpp](../Source/Engine/Private/Component/UBoxComponent.cpp) — 로컬 반길이로 정의한 상자 충돌 컴포넌트입니다.
+- [Private/Component/UCameraComponent.cpp](../Source/Engine/Private/Component/UCameraComponent.cpp) — 시야각 설정과 월드 변환으로부터 카메라 뷰 생성에 대한 구현입니다.
+- [Private/Component/UCapsuleComponent.cpp](../Source/Engine/Private/Component/UCapsuleComponent.cpp) — Z축 중심 선분과 반구를 가진 캡슐 충돌 컴포넌트입니다.
+- [Private/Component/UCharacterMovementComponent.cpp](../Source/Engine/Private/Component/UCharacterMovementComponent.cpp) — 캐릭터 입력과 중력, 스윕 충돌 및 이동 모드에 따라 캡슐 위치를 갱신합니다.
+- [Private/Component/UDecalComponent.cpp](../Source/Engine/Private/Component/UDecalComponent.cpp) — 박스 영역에 색상·노멀 텍스처를 투영하고 데칼 프록시를 장면과 동기화합니다.
+- [Private/Component/UDirectionalLightComponent.cpp](../Source/Engine/Private/Component/UDirectionalLightComponent.cpp) — 방향광과 캐스케이드 그림자 설정을 관리합니다.
+- [Private/Component/UHeightFogComponent.cpp](../Source/Engine/Private/Component/UHeightFogComponent.cpp) — 밀도·높이 감쇠·거리·불투명도·산란 색상을 검증하고 렌더 장면의 안개 프록시를 동기화합니다.
+- [Private/Component/ULightComponent.cpp](../Source/Engine/Private/Component/ULightComponent.cpp) — 광원의 그림자 생성 여부와 해상도·바이어스 설정을 관리합니다.
+- [Private/Component/ULightComponentBase.cpp](../Source/Engine/Private/Component/ULightComponentBase.cpp) — 광원의 색상·밝기·표시 상태와 렌더 장면 등록을 관리합니다.
+- [Private/Component/ULuaScriptComponent.cpp](../Source/Engine/Private/Component/ULuaScriptComponent.cpp) — 컴포넌트 수명과 Tick을 Lua 인스턴스의 시작·갱신·종료에 연결합니다.
+- [Private/Component/UMeshComponent.cpp](../Source/Engine/Private/Component/UMeshComponent.cpp) — 메시의 공통 머티리얼 참조와 슬롯별 덮어쓰기를 관리합니다.
+- [Private/Component/UMovementComponent.cpp](../Source/Engine/Private/Component/UMovementComponent.cpp) — 이동 대상의 수명과 월드 공간 이동을 처리합니다.
+- [Private/Component/UParticleSystemComponent.cpp](../Source/Engine/Private/Component/UParticleSystemComponent.cpp) — 이미터 인스턴스, 파티클 이벤트와 렌더 프록시로 전달할 프레임 데이터를 관리합니다.
+- [Private/Component/UPathFollowingComponent.cpp](../Source/Engine/Private/Component/UPathFollowingComponent.cpp) — 내비게이션 경로의 다음 지점으로 캐릭터를 이동시키고 완료·실패 상태를 관리합니다.
+- [Private/Component/UPawnMovementComponent.cpp](../Source/Engine/Private/Component/UPawnMovementComponent.cpp) — 이동 대상의 소유권을 확인하고 입력을 Pawn에 전달합니다.
+- [Private/Component/UPointLightComponent.cpp](../Source/Engine/Private/Component/UPointLightComponent.cpp) — 반경과 감쇠 지수를 갖는 점광원을 관리합니다.
+- [Private/Component/UPrimitiveComponent.cpp](../Source/Engine/Private/Component/UPrimitiveComponent.cpp) — 렌더링과 충돌에 쓰이는 기하 형태를 가진 컴포넌트의 기반 클래스입니다.
+- [Private/Component/UProjectileMovementComponent.cpp](../Source/Engine/Private/Component/UProjectileMovementComponent.cpp) — Game과 PIE 월드에서 초기 속도·중력·최대 속도에 따라 소유 액터를 이동하는 발사체 컴포넌트입니다.
+- [Private/Component/URotationMovementComponent.cpp](../Source/Engine/Private/Component/URotationMovementComponent.cpp) — Game과 PIE 월드에서 지정한 이동 대상을 피벗 중심으로 회전합니다.
+- [Private/Component/USceneComponent.cpp](../Source/Engine/Private/Component/USceneComponent.cpp) — 검증된 위치, 회전과 스케일을 보관하는 공간 컴포넌트입니다.
+- [Private/Component/UShapeComponent.cpp](../Source/Engine/Private/Component/UShapeComponent.cpp) — 렌더 프록시 없이 단순 충돌 형상을 제공하고 에디터 보조 선으로 표시하는 프리미티브 컴포넌트입니다.
+- [Private/Component/USimpleVehicleMovementComponent.cpp](../Source/Engine/Private/Component/USimpleVehicleMovementComponent.cpp) — 바퀴별 제어와 물리 자세를 차량에 적용합니다.
+- [Private/Component/USkeletalMeshComponent.cpp](../Source/Engine/Private/Component/USkeletalMeshComponent.cpp) — 스켈레탈 메시 참조와 객체별 포즈·재질·직렬화를 구현합니다.
+- [Private/Component/USkyAtmosphereComponent.cpp](../Source/Engine/Private/Component/USkyAtmosphereComponent.cpp) — 지표 반경과 대기 산란 계수를 설정하고 렌더 장면의 대기 프록시를 갱신합니다.
+- [Private/Component/USkyDomeComponent.cpp](../Source/Engine/Private/Component/USkyDomeComponent.cpp) — 파노라마 텍스처와 회전을 읽어 하늘 렌더 프록시에 반영합니다.
+- [Private/Component/USphereComponent.cpp](../Source/Engine/Private/Component/USphereComponent.cpp) — 로컬 반지름으로 정의한 구 충돌 컴포넌트입니다.
+- [Private/Component/USpotLightComponent.cpp](../Source/Engine/Private/Component/USpotLightComponent.cpp) — 내부·외부 원뿔각으로 제한되는 스포트라이트를 관리합니다.
+- [Private/Component/USpringArmComponent.cpp](../Source/Engine/Private/Component/USpringArmComponent.cpp) — 카메라 암의 목표 위치를 구하고 충돌 시 길이를 줄여 가려짐을 완화합니다.
+- [Private/Component/USpriteComponent.cpp](../Source/Engine/Private/Component/USpriteComponent.cpp) — 로컬 YZ 평면의 고정 텍스처 스프라이트를 제공합니다.
+- [Private/Component/UStaticMeshComponent.cpp](../Source/Engine/Private/Component/UStaticMeshComponent.cpp) — 기본 프리미티브 또는 정적 메시 에셋을 머티리얼과 함께 표시하는 컴포넌트입니다.
+- [Private/Component/USubUVComponent.cpp](../Source/Engine/Private/Component/USubUVComponent.cpp) — 아틀라스 격자 UV의 자동 재생을 제공합니다.
+- [Private/Component/UVehicleMovementComponent.cpp](../Source/Engine/Private/Component/UVehicleMovementComponent.cpp) — 차체 수명, 차량 입력과 물리 결과를 연결합니다.
+- [Private/Component/UVehicleMovementComponent2W.cpp](../Source/Engine/Private/Component/UVehicleMovementComponent2W.cpp) — 차체에 2륜 구동계를 등록합니다.
+- [Private/Component/UVehicleMovementComponent4W.cpp](../Source/Engine/Private/Component/UVehicleMovementComponent4W.cpp) — 차체에 4륜 구동계를 등록합니다.
+- [Private/Component/UVehicleMovementComponentTank.cpp](../Source/Engine/Private/Component/UVehicleMovementComponentTank.cpp) — 차체에 탱크 구동계를 등록합니다.
+- [Private/Component/UWindSourceComponent.cpp](../Source/Engine/Private/Component/UWindSourceComponent.cpp) — 월드에 바람을 내는 원천 컴포넌트를 구현합니다.
+- [Private/Curves/FFloatCurveKey.cpp](../Source/Engine/Private/Curves/FFloatCurveKey.cpp) — 스칼라 곡선의 시간·값 및 접선 설정을 저장하고 불러옵니다.
+- [Private/EditorMesh.cpp](../Source/Engine/Private/EditorMesh.cpp) — 기즈모에 사용하는 편집기 기본 메시 데이터에 대한 구현입니다.
+- [Private/Engine.cpp](../Source/Engine/Private/Engine.cpp) — 현재 월드 컨텍스트와 렌더러 연결을 관리합니다.
+- [Private/EngineStats.cpp](../Source/Engine/Private/EngineStats.cpp) — 엔진·월드 처리의 시간과 개수를 측정하는 통계 항목입니다.
+- [Private/EViewMode.cpp](../Source/Engine/Private/EViewMode.cpp) — 장면 전체에 적용하는 메시 채우기 방식입니다.
+- [Private/FEditorCameraState.cpp](../Source/Engine/Private/FEditorCameraState.cpp) — 원근 편집 카메라의 검증과 직렬화입니다.
+- [Private/FGameViewportClient.cpp](../Source/Engine/Private/FGameViewportClient.cpp) — 실행 월드의 활성 카메라 선택과 입력·뷰포트 갱신에 대한 구현입니다.
+- [Private/FHeightFogSceneProxy.cpp](../Source/Engine/Private/FHeightFogSceneProxy.cpp) — 컴포넌트에서 렌더 장면으로 복사하는 안개 설정과 에디터 아이콘의 비소유 참조입니다.
+- [Private/FLightSceneProxy.cpp](../Source/Engine/Private/FLightSceneProxy.cpp) — 렌더 장면에 복사하는 광원 상태와 에디터 아이콘의 비소유 참조입니다.
+- [Private/FLuaBindings.cpp](../Source/Engine/Private/FLuaBindings.cpp) — 액터·컴포넌트와 엔진 서비스를 Lua VM에서 호출할 수 있는 API로 등록합니다.
+- [Private/FLuaRuntime.cpp](../Source/Engine/Private/FLuaRuntime.cpp) — 월드의 Lua 컴포넌트 실행·갱신과 파일 단위 핫 리로드를 조정합니다.
+- [Private/FLuaRuntime.h](../Source/Engine/Private/FLuaRuntime.h) — 월드의 Lua 스크립트 컴포넌트를 실행하는 런타임과 컴포넌트별 실행 인스턴스를 선언합니다.
+- [Private/FMinimalViewInfo.cpp](../Source/Engine/Private/FMinimalViewInfo.cpp) — 카메라 위치·회전·시야각과 전환 블렌딩을 계산합니다.
+- [Private/FPrimitiveDrawInterface.cpp](../Source/Engine/Private/FPrimitiveDrawInterface.cpp) — 에디터 보조 선분을 프레임 단위로 수집합니다.
+- [Private/FPrimitiveSceneProxy.cpp](../Source/Engine/Private/FPrimitiveSceneProxy.cpp) — 프리미티브의 기본 정점 팩토리 선택을 렌더 경계에 제공합니다.
+- [Private/FProject.cpp](../Source/Engine/Private/FProject.cpp) — 프로젝트 설정 파일, 시작 장면과 에셋 관리자에 대한 구현입니다.
+- [Private/FRenderTarget.cpp](../Source/Engine/Private/FRenderTarget.cpp) — 렌더 타깃의 크기와 UI 표시용 네이티브 리소스를 노출합니다.
+- [Private/FSceneInterface.cpp](../Source/Engine/Private/FSceneInterface.cpp) — 엔진이 렌더 장면의 프리미티브를 추가, 갱신, 제거하는 추상 인터페이스입니다.
+- [Private/FSceneLoadJob.cpp](../Source/Engine/Private/FSceneLoadJob.cpp) — 씬 읽기, 객체 생성, 참조 복원과 월드 준비를 여러 프레임으로 나눕니다.
+- [Private/FSceneView.cpp](../Source/Engine/Private/FSceneView.cpp) — 카메라 행렬과 화면 좌표의 월드 광선 변환을 제공합니다.
+- [Private/FSceneViewport.cpp](../Source/Engine/Private/FSceneViewport.cpp) — 뷰포트 클라이언트와 렌더 타깃의 입력 및 그리기 호출을 연결합니다.
+- [Private/FSkeletalMeshPose.cpp](../Source/Engine/Private/FSkeletalMeshPose.cpp) — 부모 계층과 역바인드 행렬로 현재 포즈 및 CPU 선택 형상을 계산합니다.
+- [Private/FSkeletalMeshSceneProxy.cpp](../Source/Engine/Private/FSkeletalMeshSceneProxy.cpp) — 스켈레탈 메시와 포즈의 스키닝 행렬 및 개정 정보를 렌더러에 노출합니다.
+- [Private/FViewportClient.cpp](../Source/Engine/Private/FViewportClient.cpp) — 뷰포트별 입력과 장면 그리기를 구현하는 인터페이스입니다.
+- [Private/FWindField.cpp](../Source/Engine/Private/FWindField.cpp) — 월드의 바람 원천을 모아 위치별 바람 속도를 계산합니다.
+- [Private/FWorldCloner.cpp](../Source/Engine/Private/FWorldCloner.cpp) — 새 식별자 발급과 참조 재연결을 포함한 월드 복제를 구현합니다.
+- [Private/FWorldContext.cpp](../Source/Engine/Private/FWorldContext.cpp) — 하나의 월드와 엔진 식별자를 연결하는 수명 경계입니다.
+- [Private/FWorldHandle.cpp](../Source/Engine/Private/FWorldHandle.cpp) — 월드 핸들의 형식 검증과 식별 값 비교를 구현합니다.
+- [Private/FWorldSerializer.cpp](../Source/Engine/Private/FWorldSerializer.cpp) — 월드 액터와 컴포넌트의 직렬화 및 객체 참조 복원에 대한 구현입니다.
+- [Private/Landscape/ALandscape.cpp](../Source/Engine/Private/Landscape/ALandscape.cpp) — 루트 지형의 타일 생성, 높이 편집과 연결된 스트리밍 프록시를 조정합니다.
+- [Private/Landscape/ALandscapeProxy.cpp](../Source/Engine/Private/Landscape/ALandscapeProxy.cpp) — 지형 타일과 공유 높이맵 영역을 소유하고 렌더·충돌 컴포넌트를 구성합니다.
+- [Private/Landscape/ALandscapeStreamingProxy.cpp](../Source/Engine/Private/Landscape/ALandscapeStreamingProxy.cpp) — 분할 지형의 개별 영역을 루트 지형에 연결하고 영역 위치를 보존합니다.
+- [Private/Landscape/FLandscapeBrush.cpp](../Source/Engine/Private/Landscape/FLandscapeBrush.cpp) — 월드 거리의 브러시 반경과 감쇠를 높이 샘플 영역의 가중치로 변환합니다.
+- [Private/Landscape/FLandscapeComponentSceneProxy.cpp](../Source/Engine/Private/Landscape/FLandscapeComponentSceneProxy.cpp) — 지형 타일의 격자, 높이맵·가중치맵과 재질 데이터를 렌더러에 제공합니다.
+- [Private/Landscape/FLandscapeHeightEdit.cpp](../Source/Engine/Private/Landscape/FLandscapeHeightEdit.cpp) — 스컬프트 중 높이 샘플을 읽고 쓰며 수정 영역을 관리합니다.
+- [Private/Landscape/FLandscapeHeightmapRegion.cpp](../Source/Engine/Private/Landscape/FLandscapeHeightmapRegion.cpp) — 공유 높이 텍스처의 특정 영역에서 타일의 높이 샘플을 읽습니다.
+- [Private/Landscape/FLandscapeHeightmapSource.cpp](../Source/Engine/Private/Landscape/FLandscapeHeightmapSource.cpp) — 원본 텍스처 포맷별 높이값을 읽고 지형 생성에 필요한 좌표를 샘플링합니다.
+- [Private/Landscape/FLandscapeHeightmapSource.h](../Source/Engine/Private/Landscape/FLandscapeHeightmapSource.h) — 텍스처에서 읽은 높이 샘플을 지형 격자에 대응시키는 CPU 원본을 선언합니다.
+- [Private/Landscape/FLandscapeInfo.cpp](../Source/Engine/Private/Landscape/FLandscapeInfo.cpp) — 루트 지형에 소속된 프록시와 여러 타일을 좌표로 조회할 수 있게 등록합니다.
+- [Private/Landscape/FLandscapeSculptTool.cpp](../Source/Engine/Private/Landscape/FLandscapeSculptTool.cpp) — 브러시 스트로크의 생명주기와 높이 변경·스무딩·평탄화 동작을 연결합니다.
+- [Private/Landscape/FLandscapeSection.cpp](../Source/Engine/Private/Landscape/FLandscapeSection.cpp) — 지형 컴포넌트가 사용하는 섹션의 격자 위치를 나타냅니다.
+- [Private/Landscape/FLandscapeSplatMapSource.cpp](../Source/Engine/Private/Landscape/FLandscapeSplatMapSource.cpp) — RGBA 스플랫맵을 샘플링해 각 지형 타일의 레이어 가중치 텍스처로 굽습니다.
+- [Private/Landscape/FLandscapeSplatMapSource.h](../Source/Engine/Private/Landscape/FLandscapeSplatMapSource.h) — RGBA 스플랫맵을 샘플링해 각 지형 타일의 레이어 가중치 텍스처로 굽습니다.
+- [Private/Landscape/ULandscapeComponent.cpp](../Source/Engine/Private/Landscape/ULandscapeComponent.cpp) — 지형 타일의 메시·경계·레이 질의와 렌더 상태를 월드에 등록합니다.
+- [Private/Landscape/ULandscapeHeightfieldCollisionComponent.cpp](../Source/Engine/Private/Landscape/ULandscapeHeightfieldCollisionComponent.cpp) — 지형 렌더 컴포넌트의 높이맵 영역을 물리 높이필드 충돌로 연결합니다.
+- [Private/Landscape/ULandscapeSubsystem.cpp](../Source/Engine/Private/Landscape/ULandscapeSubsystem.cpp) — 월드의 루트 지형, 스트리밍 프록시와 타일 등록을 관리합니다.
+- [Private/MeshPicking.cpp](../Source/Engine/Private/MeshPicking.cpp) — 월드 공간 광선과 CPU 메시 삼각형의 교차 검사에 대한 구현입니다.
+- [Private/Navigation/ANavigationData.cpp](../Source/Engine/Private/Navigation/ANavigationData.cpp) — 월드와 연결되는 내비게이션 데이터 액터의 공통 기반입니다.
+- [Private/Navigation/ANavMeshBoundsVolume.cpp](../Source/Engine/Private/Navigation/ANavMeshBoundsVolume.cpp) — 내비게이션 빌드 영역을 월드에 등록하고 영역 경계를 제공합니다.
+- [Private/Navigation/ARecastNavMesh.cpp](../Source/Engine/Private/Navigation/ARecastNavMesh.cpp) — Recast/Detour 내비게이션 메시의 빌드 설정과 경로·투영 질의를 노출합니다.
+- [Private/Navigation/RecastHelpers.cpp](../Source/Engine/Private/Navigation/RecastHelpers.cpp) — 엔진과 Recast/Detour의 좌표계 및 내비게이션 보조 값을 변환합니다.
+- [Private/Navigation/RecastHelpers.h](../Source/Engine/Private/Navigation/RecastHelpers.h) — 엔진과 Recast/Detour의 좌표계 및 내비게이션 보조 값을 변환합니다.
+- [Private/Navigation/RecastNavMeshDebugDraw.cpp](../Source/Engine/Private/Navigation/RecastNavMeshDebugDraw.cpp) — Detour 메시의 디버그 선과 폴리곤을 엔진 그리기 인터페이스로 변환합니다.
+- [Private/Navigation/RecastNavMeshDebugDraw.h](../Source/Engine/Private/Navigation/RecastNavMeshDebugDraw.h) — Detour 메시의 디버그 선과 폴리곤을 엔진 그리기 인터페이스로 변환합니다.
+- [Private/Navigation/RecastNavMeshGenerator.cpp](../Source/Engine/Private/Navigation/RecastNavMeshGenerator.cpp) — 월드 충돌 표면을 보행 가능한 타일 폴리곤과 Detour 데이터로 구축합니다.
+- [Private/Navigation/RecastNavMeshGenerator.h](../Source/Engine/Private/Navigation/RecastNavMeshGenerator.h) — 월드 충돌 표면을 보행 가능한 타일 폴리곤과 Detour 데이터로 구축합니다.
+- [Private/Navigation/UNavigationSystem.cpp](../Source/Engine/Private/Navigation/UNavigationSystem.cpp) — 월드의 내비게이션 영역과 데이터를 관리하고 빌드·경로 질의를 중계합니다.
+- [Private/Particles/FParticleBeamEmitterInstance.cpp](../Source/Engine/Private/Particles/FParticleBeamEmitterInstance.cpp) — 빔의 시작과 끝, 노이즈 샘플을 렌더링할 스트립 데이터로 변환합니다.
+- [Private/Particles/FParticleDistribution.cpp](../Source/Engine/Private/Particles/FParticleDistribution.cpp) — 파티클 모듈의 상수·난수 범위·곡선 분포를 굽고 실행 간격에서 평가합니다.
+- [Private/Particles/FParticleEmitterInstance.cpp](../Source/Engine/Private/Particles/FParticleEmitterInstance.cpp) — 활성 파티클 슬롯, 모듈별 상태 바이트, 생성·갱신·수명 종료를 관리합니다.
+- [Private/Particles/FParticleMeshEmitterInstance.cpp](../Source/Engine/Private/Particles/FParticleMeshEmitterInstance.cpp) — 입자의 위치·크기·회전을 메시 인스턴스 렌더 데이터로 변환합니다.
+- [Private/Particles/FParticleRibbonEmitterInstance.cpp](../Source/Engine/Private/Particles/FParticleRibbonEmitterInstance.cpp) — 리본 입자의 점 순서와 폭을 연결된 트레일 렌더 데이터로 구성합니다.
+- [Private/Particles/Module/UParticleModuleAcceleration.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleAcceleration.cpp) — 생성 시 기준 가속도를 샘플링하고 매 프레임 속도에 적분합니다.
+- [Private/Particles/Module/UParticleModuleBeamNoise.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleBeamNoise.cpp) — 빔 경로의 노이즈 상태와 시간에 따른 변화량을 갱신합니다.
+- [Private/Particles/Module/UParticleModuleCollision.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleCollision.cpp) — 파티클 이동 경로의 충돌을 검사하고 충돌 반응과 이벤트를 처리합니다.
+- [Private/Particles/Module/UParticleModuleColor.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleColor.cpp) — 생성된 입자의 색과 알파를 분포에서 정합니다.
+- [Private/Particles/Module/UParticleModuleColorOverLife.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleColorOverLife.cpp) — 입자의 정규화 수명으로 색·알파 곡선을 평가합니다.
+- [Private/Particles/Module/UParticleModuleEventGenerator.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleEventGenerator.cpp) — 발생시킬 파티클 이벤트 종류와 이름을 설정하는 모듈입니다.
+- [Private/Particles/Module/UParticleModuleEventReceiverBase.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleEventReceiverBase.cpp) — 조건에 맞는 파티클 이벤트를 선별해 수신 동작으로 전달합니다.
+- [Private/Particles/Module/UParticleModuleEventReceiverKillAll.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleEventReceiverKillAll.cpp) — 수신한 이벤트에 맞춰 이미터의 활성 입자를 제거합니다.
+- [Private/Particles/Module/UParticleModuleEventReceiverSpawn.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleEventReceiverSpawn.cpp) — 수신한 이벤트 위치와 속도에서 생성할 입자 수를 계산합니다.
+- [Private/Particles/Module/UParticleModuleLifetime.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleLifetime.cpp) — 생성 시점에 입자의 전체 수명을 지정합니다.
+- [Private/Particles/Module/UParticleModuleLocation.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleLocation.cpp) — 위치 분포를 샘플링해 입자의 생성 위치 오프셋을 적용합니다.
+- [Private/Particles/Module/UParticleModuleMeshRotationRate.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleMeshRotationRate.cpp) — 메시 입자마다 시작 회전율을 정해 런타임 상태에 전달합니다.
+- [Private/Particles/Module/UParticleModuleRequired.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleRequired.cpp) — 이미터의 루프, 지속 시간, 재질과 공간 등 공통 동작 설정을 제공합니다.
+- [Private/Particles/Module/UParticleModuleSize.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleSize.cpp) — 생성 시 입자의 기준 크기를 분포에서 읽어 적용합니다.
+- [Private/Particles/Module/UParticleModuleSizeMultiplyLife.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleSizeMultiplyLife.cpp) — 입자의 기준 크기에 수명 곡선 배율을 적용합니다.
+- [Private/Particles/Module/UParticleModuleSpawn.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleSpawn.cpp) — 연속 생성률과 시간대별 버스트 이벤트의 개수를 평가합니다.
+- [Private/Particles/Module/UParticleModuleSubUV.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleSubUV.cpp) — 아틀라스의 서브 이미지 번호를 고르고 입자별 프레임 상태를 갱신합니다.
+- [Private/Particles/Module/UParticleModuleTypeDataBase.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleTypeDataBase.cpp) — 이미터 유형별 설정과 런타임 인스턴스 생성의 공통 계약을 제공합니다.
+- [Private/Particles/Module/UParticleModuleTypeDataBeam.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleTypeDataBeam.cpp) — 빔 개수와 렌더링 방식에 맞는 이미터 인스턴스 및 설정을 제공합니다.
+- [Private/Particles/Module/UParticleModuleTypeDataMesh.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleTypeDataMesh.cpp) — 입자 메시, 재질 오버라이드와 메시 이미터 인스턴스를 구성합니다.
+- [Private/Particles/Module/UParticleModuleTypeDataRibbon.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleTypeDataRibbon.cpp) — 리본의 점 개수·점 간격·텍스처 타일링과 실행 인스턴스를 설정합니다.
+- [Private/Particles/Module/UParticleModuleVelocity.cpp](../Source/Engine/Private/Particles/Module/UParticleModuleVelocity.cpp) — 벡터 및 방사 속도 분포에서 입자의 초기 속도를 정합니다.
+- [Private/Particles/ParticleAssets.cpp](../Source/Engine/Private/Particles/ParticleAssets.cpp) — 파티클 시스템 에셋의 생성·로드를 등록하고 로드 직후 이미터 준비를 연결합니다.
+- [Private/Particles/ParticleCurveMath.h](../Source/Engine/Private/Particles/ParticleCurveMath.h) — 파티클 곡선 분포의 보간에 쓰는 수학 함수를 제공합니다.
+- [Private/Particles/ParticleSerialization.h](../Source/Engine/Private/Particles/ParticleSerialization.h) — 파티클 에셋과 모듈을 읽고 쓰는 내부 직렬화 함수를 제공합니다.
+- [Private/Particles/UParticleEmitter.cpp](../Source/Engine/Private/Particles/UParticleEmitter.cpp) — 이미터의 LOD와 모듈 저장 공간을 준비하고 실행 인스턴스를 생성합니다.
+- [Private/Particles/UParticleLODLevel.cpp](../Source/Engine/Private/Particles/UParticleLODLevel.cpp) — LOD별 모듈 목록과 굽기·복제 흐름을 관리합니다.
+- [Private/Particles/UParticleModule.cpp](../Source/Engine/Private/Particles/UParticleModule.cpp) — 파티클 모듈의 생성·갱신 단계와 런타임 저장 공간의 공통 계약입니다.
+- [Private/Particles/UParticleSystem.cpp](../Source/Engine/Private/Particles/UParticleSystem.cpp) — 파티클 에셋의 이미터 구성과 거리별 LOD를 관리합니다.
+- [Private/PhysicsBodyDrawing.cpp](../Source/Engine/Private/PhysicsBodyDrawing.cpp) — 충돌 형상과 물리 바디 상태를 에디터 디버그 도형으로 그립니다.
+- [Private/PrimitiveBodySetup.cpp](../Source/Engine/Private/PrimitiveBodySetup.cpp) — Plane, Cube와 Sphere 기본 메시가 공유하는 충돌 형상을 제공합니다.
+- [Private/PrimitiveMesh.cpp](../Source/Engine/Private/PrimitiveMesh.cpp) — Plane, Cube와 Sphere 기본 메시의 생성 및 캐시 조회를 제공합니다.
+- [Private/Reflection/RegisterEngine.cpp](../Source/Engine/Private/Reflection/RegisterEngine.cpp) — Engine 모듈의 리플렉션 등록 진입점입니다.
+- [Private/SceneSerializer.cpp](../Source/Engine/Private/SceneSerializer.cpp) — 월드, 액터와 컴포넌트의 장면 파일 직렬화를 제공합니다.
+- [Private/Sequence/FSequencePlayer.cpp](../Source/Engine/Private/Sequence/FSequencePlayer.cpp) — 시퀀스의 시간을 진행하고 월드 객체에 값을 적용하는 플레이어에 대한 선언입니다.
+- [Private/SpriteGeometry.cpp](../Source/Engine/Private/SpriteGeometry.cpp) — 렌더링·선택·경계 계산이 공유하는 스프라이트 정렬 행렬을 제공합니다.
+- [Private/Subsystem/FSubsystemCollection.cpp](../Source/Engine/Private/Subsystem/FSubsystemCollection.cpp) — 소유 범위별 서브시스템을 만들고 초기화·월드 변경·Tick·종료 이벤트를 전달합니다.
+- [Private/Subsystem/UEngineSubsystem.cpp](../Source/Engine/Private/Subsystem/UEngineSubsystem.cpp) — 엔진 수명에 연결된 서브시스템에서 소유 엔진을 조회합니다.
+- [Private/Subsystem/UGameInstanceSubsystem.cpp](../Source/Engine/Private/Subsystem/UGameInstanceSubsystem.cpp) — 게임 인스턴스 수명에 연결되어 월드 변경과 프레임 갱신을 받아들이는 기반입니다.
+- [Private/Subsystem/ULoadingScreenSubsystem.cpp](../Source/Engine/Private/Subsystem/ULoadingScreenSubsystem.cpp) — 씬 로딩 진행 이벤트를 위젯 상태와 화면 그리기 데이터로 연결합니다.
+- [Private/Subsystem/USubsystem.cpp](../Source/Engine/Private/Subsystem/USubsystem.cpp) — 서브시스템이 제공하는 초기화와 종료 확장 지점의 기본 구현입니다.
+- [Private/Subsystem/UWorldSubsystem.cpp](../Source/Engine/Private/Subsystem/UWorldSubsystem.cpp) — 월드 수명에 연결된 서브시스템에서 소유 월드를 조회합니다.
+- [Private/Tick/FTickFunction.cpp](../Source/Engine/Private/Tick/FTickFunction.cpp) — Tick 함수의 레벨 등록, 실행 조건, 선행 관계와 실제 객체 콜백을 연결합니다.
+- [Private/Tick/FTickTaskLevel.cpp](../Source/Engine/Private/Tick/FTickTaskLevel.cpp) — 레벨이 보관하는 Tick 함수 포인터의 추가와 제거를 처리합니다.
+- [Private/Tick/FTickTaskManager.cpp](../Source/Engine/Private/Tick/FTickTaskManager.cpp) — 월드의 프레임 Tick을 그룹별로 배치하고 일시정지 프레임을 실행합니다.
+- [Private/UCameraModifier.cpp](../Source/Engine/Private/UCameraModifier.cpp) — 카메라 관리자가 확정한 시점을 그리기 직전에 고치는 카메라 모디파이어의 기반 클래스입니다.
+- [Private/UCameraShakeModifier.cpp](../Source/Engine/Private/UCameraShakeModifier.cpp) — 사인파 진동으로 카메라를 흔드는 기본 카메라 모디파이어입니다.
+- [Private/UGameInstance.cpp](../Source/Engine/Private/UGameInstance.cpp) — 여러 씬 전환 동안 유지되는 게임 인스턴스와 그 서브시스템을 관리합니다.
+- [Private/UI/UButton.cpp](../Source/Engine/Private/UI/UButton.cpp) — 포인터 상태에 따라 버튼을 그리며 클릭 이벤트와 자식 콘텐츠를 연결합니다.
+- [Private/UI/UCanvasPanel.cpp](../Source/Engine/Private/UI/UCanvasPanel.cpp) — 앵커와 위치에 맞춰 자식 위젯을 배치하고 포인터 이벤트를 전달합니다.
+- [Private/UI/UImage.cpp](../Source/Engine/Private/UI/UImage.cpp) — 텍스처와 UV 영역, 색을 조합해 런타임 UI 이미지를 표시합니다.
+- [Private/UI/ULoadingScreenWidget.cpp](../Source/Engine/Private/UI/ULoadingScreenWidget.cpp) — 로딩 화면과 오버레이 배치를 설정하고 단계·진행률을 표시합니다.
+- [Private/UI/UPanelWidget.cpp](../Source/Engine/Private/UI/UPanelWidget.cpp) — 런타임 위젯의 자식 등록과 제거를 관리하는 패널의 공통 기반입니다.
+- [Private/UI/UProgressBar.cpp](../Source/Engine/Private/UI/UProgressBar.cpp) — 진행률과 목표값을 보간해 배경·채움 형태로 그립니다.
+- [Private/UI/UTextBlock.cpp](../Source/Engine/Private/UI/UTextBlock.cpp) — 문자열과 글꼴 표현을 런타임 UI의 텍스트 그리기 명령으로 변환합니다.
+- [Private/UI/UUserWidget.cpp](../Source/Engine/Private/UI/UUserWidget.cpp) — 런타임 위젯 트리의 루트와 생성·제거 수명 및 HUD 등록을 관리합니다.
+- [Private/UI/UWidget.cpp](../Source/Engine/Private/UI/UWidget.cpp) — 가시성, 히트 테스트, 배치와 포인터 입력을 정의하는 런타임 UI 기반입니다.
+- [Private/UI/UWidgetAsset.cpp](../Source/Engine/Private/UI/UWidgetAsset.cpp) — 저장된 위젯 노드 데이터를 인스턴스 트리로 만들고 바인딩 역할을 연결합니다.
+- [Private/UI/WidgetAssets.cpp](../Source/Engine/Private/UI/WidgetAssets.cpp) — 위젯 에셋의 기본 초기화와 타입별 생성·로드 호출을 에셋 매니저에 연결합니다.
+- [Private/ULevel.cpp](../Source/Engine/Private/ULevel.cpp) — 월드에 속한 액터의 소유권과 컴포넌트 등록 수명을 관리합니다.
+- [Private/UWorld.cpp](../Source/Engine/Private/UWorld.cpp) — 영속 레벨, 렌더 장면과 프레임 말 컴포넌트 갱신을 관리합니다.
+- [Private/UWorldSettings.cpp](../Source/Engine/Private/UWorldSettings.cpp) — 씬에 저장되는 게임 모드, 플레이 설정과 월드 렌더·물리 설정을 보관합니다.
+- [Private/WorldPartition/FCellLoadJob.cpp](../Source/Engine/Private/WorldPartition/FCellLoadJob.cpp) — 셀의 읽기와 객체 생성·등록 작업을 시간 예산에 맞춰 단계별로 진행합니다.
+- [Private/WorldPartition/FCellSerializer.cpp](../Source/Engine/Private/WorldPartition/FCellSerializer.cpp) — 파티션 셀 씬의 객체 저장, 참조 복원과 레벨 등록을 연결합니다.
+- [Private/WorldPartition/FWorldPartitionGrid.cpp](../Source/Engine/Private/WorldPartition/FWorldPartitionGrid.cpp) — 월드 위치·셀 인덱스·셀 경계 사이의 계산과 격자 설정을 제공합니다.
+- [Private/WorldPartition/FWorldPartitionManifest.cpp](../Source/Engine/Private/WorldPartition/FWorldPartitionManifest.cpp) — 영속 씬과 셀 경로, 원본 변경 확인용 서명을 파티션 매니페스트로 관리합니다.
+- [Private/WorldPartition/UWorldPartitionSubsystem.cpp](../Source/Engine/Private/WorldPartition/UWorldPartitionSubsystem.cpp) — 스트리밍 소스를 기준으로 셀 로드와 활성화·언로드를 조정합니다.
+- [Public/Engine/AActor.h](../Source/Engine/Public/Engine/AActor.h) — 컴포넌트를 소유하고 루트 컴포넌트를 통해 공간 변환을 제공하는 월드 객체입니다.
+- [Public/Engine/AAmbientLightActor.h](../Source/Engine/Public/Engine/AAmbientLightActor.h) — 환경광 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Public/Engine/ACameraActor.h](../Source/Engine/Public/Engine/ACameraActor.h) — 카메라 컴포넌트를 갖고 이동·회전 입력을 처리하는 액터에 대한 선언입니다.
+- [Public/Engine/ACharacter.h](../Source/Engine/Public/Engine/ACharacter.h) — 캡슐·스켈레탈 메시·이동 컴포넌트를 묶어 조작 가능한 캐릭터를 구성합니다.
+- [Public/Engine/ADecalActor.h](../Source/Engine/Public/Engine/ADecalActor.h) — 데칼 컴포넌트를 루트로 소유하는 장면 액터입니다.
+- [Public/Engine/ADirectionalLightActor.h](../Source/Engine/Public/Engine/ADirectionalLightActor.h) — 방향광 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Public/Engine/AExponentionFogActor.h](../Source/Engine/Public/Engine/AExponentionFogActor.h) — 높이 기반 지수 안개 컴포넌트를 루트로 생성하여 에디터에서 배치하는 액터입니다.
+- [Public/Engine/AGameMode.h](../Source/Engine/Public/Engine/AGameMode.h) — 플레이 시작 위치와 폰 클래스를 선택하고 플레이어의 생성 및 재시작을 조정합니다.
+- [Public/Engine/AHUD.h](../Source/Engine/Public/Engine/AHUD.h) — 플레이어의 런타임 위젯을 관리하고 화면 표시와 포인터 전달을 연결합니다.
+- [Public/Engine/ALevelSequenceActor.h](../Source/Engine/Public/Engine/ALevelSequenceActor.h) — 씬에 배치되어 시퀀스 에셋을 재생하는 액터에 대한 선언입니다.
+- [Public/Engine/ALevelTransitionVolume.h](../Source/Engine/Public/Engine/ALevelTransitionVolume.h) — 트리거 진입을 다른 레벨로 전환하는 요청으로 바꿉니다.
+- [Public/Engine/Animation/FAnimationRuntime.h](../Source/Engine/Public/Engine/Animation/FAnimationRuntime.h) — 포즈를 섞는 공용 계산입니다.
+- [Public/Engine/Animation/FAnimGraphNodeRegistry.h](../Source/Engine/Public/Engine/Animation/FAnimGraphNodeRegistry.h) — 애니메이션 그래프 에셋에 배치할 수 있는 노드 종류와 그 핀·파라미터, 노드를 만드는 방법을 정의합니다.
+- [Public/Engine/Animation/FAnimNode_AssetPlayerBase.h](../Source/Engine/Public/Engine/Animation/FAnimNode_AssetPlayerBase.h) — 애니메이션 에셋을 시간에 따라 재생하는 노드의 기반입니다.
+- [Public/Engine/Animation/FAnimNode_Base.h](../Source/Engine/Public/Engine/Animation/FAnimNode_Base.h) — 애니메이션 그래프 노드의 기반과 노드 사이에 오가는 갱신·포즈 컨텍스트입니다.
+- [Public/Engine/Animation/FAnimNode_BlendSpacePlayer.h](../Source/Engine/Public/Engine/Animation/FAnimNode_BlendSpacePlayer.h) — 블렌드 스페이스를 입력 좌표로 재생하는 노드입니다.
+- [Public/Engine/Animation/FAnimNode_RigidBody.h](../Source/Engine/Public/Engine/Animation/FAnimNode_RigidBody.h) — 입력 포즈의 일부 뼈를 피직스 에셋으로 독립 시뮬레이션하는 노드입니다.
+- [Public/Engine/Animation/FAnimNode_SequencePlayer.h](../Source/Engine/Public/Engine/Animation/FAnimNode_SequencePlayer.h) — 애니메이션 시퀀스 하나를 재생하는 노드입니다.
+- [Public/Engine/Animation/FAnimNode_StateMachine.h](../Source/Engine/Public/Engine/Animation/FAnimNode_StateMachine.h) — 상태별 포즈를 갱신하고 조건에 따른 전이와 루트 모션 블렌딩을 수행합니다.
+- [Public/Engine/Animation/FAnimNode_TwoWayBlend.h](../Source/Engine/Public/Engine/Animation/FAnimNode_TwoWayBlend.h) — 두 입력 포즈를 Alpha로 섞는 노드입니다.
+- [Public/Engine/Animation/FAnimValueNode.h](../Source/Engine/Public/Engine/Animation/FAnimValueNode.h) — 애니메이션 값 노드와 자료형을 검증하는 입력 연결을 제공합니다.
+- [Public/Engine/Animation/UAnimGraphInstance.h](../Source/Engine/Public/Engine/Animation/UAnimGraphInstance.h) — 애니메이션 그래프 에셋으로 노드를 만들어 실행하는 애니메이션 인스턴스입니다.
+- [Public/Engine/Animation/UAnimInstance.h](../Source/Engine/Public/Engine/Animation/UAnimInstance.h) — 스켈레탈 메시 컴포넌트의 애니메이션 상태를 갱신하고 본 포즈를 계산하는 객체입니다.
+- [Public/Engine/Animation/UAnimSingleNodeInstance.h](../Source/Engine/Public/Engine/Animation/UAnimSingleNodeInstance.h) — 애니메이션 시퀀스 하나를 재생하는 애니메이션 인스턴스입니다.
+- [Public/Engine/AParticleSystemActor.h](../Source/Engine/Public/Engine/AParticleSystemActor.h) — 파티클 시스템 컴포넌트 하나를 가진 배치용 액터입니다.
+- [Public/Engine/APartitionActor.h](../Source/Engine/Public/Engine/APartitionActor.h) — 영역으로 나뉜 장면 데이터를 표현하는 액터의 공통 기반 타입을 선언합니다.
+- [Public/Engine/APawn.h](../Source/Engine/Public/Engine/APawn.h) — 조작 입력을 누적하고 소비하는 액터입니다.
+- [Public/Engine/APlayerCameraManager.h](../Source/Engine/Public/Engine/APlayerCameraManager.h) — 뷰 타깃에서 매 프레임 카메라 시점을 계산하고 캐시하는 카메라 관리자입니다.
+- [Public/Engine/APlayerController.h](../Source/Engine/Public/Engine/APlayerController.h) — 플레이어 입력 모드, 폰 빙의와 카메라·HUD 연결을 관리합니다.
+- [Public/Engine/APlayerStart.h](../Source/Engine/Public/Engine/APlayerStart.h) — 플레이어 생성 위치·방향과 선택에 사용할 태그를 정의합니다.
+- [Public/Engine/APointLightActor.h](../Source/Engine/Public/Engine/APointLightActor.h) — 점광원 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Public/Engine/ASkeletalMeshActor.h](../Source/Engine/Public/Engine/ASkeletalMeshActor.h) — 스켈레탈 메시 컴포넌트를 루트로 갖는 배치 가능한 액터입니다.
+- [Public/Engine/ASkyAtmosphereActor.h](../Source/Engine/Public/Engine/ASkyAtmosphereActor.h) — 대기 산란 설정을 장면에 배치할 수 있는 액터로 제공합니다.
+- [Public/Engine/ASkyDomeActor.h](../Source/Engine/Public/Engine/ASkyDomeActor.h) — 스카이돔을 장면에 배치할 수 있는 액터로 제공합니다.
+- [Public/Engine/ASpotLightActor.h](../Source/Engine/Public/Engine/ASpotLightActor.h) — 스포트라이트 컴포넌트를 기본으로 생성하는 액터입니다.
+- [Public/Engine/AStaticMeshActor.h](../Source/Engine/Public/Engine/AStaticMeshActor.h) — 기본 UStaticMeshComponent를 생성하는 프리미티브 액터입니다.
+- [Public/Engine/ATeleportVolume.h](../Source/Engine/Public/Engine/ATeleportVolume.h) — 트리거 진입 시 플레이어를 지정한 위치로 옮기는 규칙을 관리합니다.
+- [Public/Engine/AWindSourceActor.h](../Source/Engine/Public/Engine/AWindSourceActor.h) — 바람 원천 컴포넌트를 기본으로 가지는 액터입니다.
+- [Public/Engine/Collision/FHitResult.h](../Source/Engine/Public/Engine/Collision/FHitResult.h) — 광선 또는 도형 추적의 적중 위치·법선과 비소유 객체 참조입니다.
+- [Public/Engine/Component/UActorComponent.h](../Source/Engine/Public/Engine/Component/UActorComponent.h) — 소유 액터와 월드 등록 수명을 갖는 컴포넌트의 기반 클래스입니다.
+- [Public/Engine/Component/UAmbientLightComponent.h](../Source/Engine/Public/Engine/Component/UAmbientLightComponent.h) — 위치와 방향에 무관한 환경광을 렌더 장면에 전달합니다.
+- [Public/Engine/Component/UArrowComponent.h](../Source/Engine/Public/Engine/Component/UArrowComponent.h) — 방향과 크기를 에디터에서 볼 수 있는 화살표와 경계로 표현합니다.
+- [Public/Engine/Component/UBillboardComponent.h](../Source/Engine/Public/Engine/Component/UBillboardComponent.h) — 카메라 정렬과 고정 평면 텍스처 스프라이트를 제공합니다.
+- [Public/Engine/Component/UBillboardTextComponent.h](../Source/Engine/Public/Engine/Component/UBillboardTextComponent.h) — 카메라에 정렬한 월드 텍스트를 렌더 장면에 등록합니다.
+- [Public/Engine/Component/UBoxComponent.h](../Source/Engine/Public/Engine/Component/UBoxComponent.h) — 로컬 반길이로 정의한 상자 충돌 컴포넌트입니다.
+- [Public/Engine/Component/UCameraComponent.h](../Source/Engine/Public/Engine/Component/UCameraComponent.h) — 시야각 설정과 월드 변환으로부터 카메라 뷰 생성에 대한 선언입니다.
+- [Public/Engine/Component/UCapsuleComponent.h](../Source/Engine/Public/Engine/Component/UCapsuleComponent.h) — Z축 중심 선분과 반구를 가진 캡슐 충돌 컴포넌트입니다.
+- [Public/Engine/Component/UCharacterMovementComponent.h](../Source/Engine/Public/Engine/Component/UCharacterMovementComponent.h) — 캐릭터 입력과 중력, 스윕 충돌 및 이동 모드에 따라 캡슐 위치를 갱신합니다.
+- [Public/Engine/Component/UDecalComponent.h](../Source/Engine/Public/Engine/Component/UDecalComponent.h) — 박스 영역에 색상·노멀 텍스처를 투영하고 데칼 프록시를 장면과 동기화합니다.
+- [Public/Engine/Component/UDirectionalLightComponent.h](../Source/Engine/Public/Engine/Component/UDirectionalLightComponent.h) — 방향광과 캐스케이드 그림자 설정을 관리합니다.
+- [Public/Engine/Component/UHeightFogComponent.h](../Source/Engine/Public/Engine/Component/UHeightFogComponent.h) — 밀도·높이 감쇠·거리·불투명도·산란 색상을 검증하고 렌더 장면의 안개 프록시를 동기화합니다.
+- [Public/Engine/Component/ULightComponent.h](../Source/Engine/Public/Engine/Component/ULightComponent.h) — 광원의 그림자 생성 여부와 해상도·바이어스 설정을 관리합니다.
+- [Public/Engine/Component/ULightComponentBase.h](../Source/Engine/Public/Engine/Component/ULightComponentBase.h) — 광원의 색상·밝기·표시 상태와 렌더 장면 등록을 관리합니다.
+- [Public/Engine/Component/ULuaScriptComponent.h](../Source/Engine/Public/Engine/Component/ULuaScriptComponent.h) — 액터에 Lua 소스와 실행 상태를 연결하는 컴포넌트를 선언합니다.
+- [Public/Engine/Component/UMeshComponent.h](../Source/Engine/Public/Engine/Component/UMeshComponent.h) — 메시의 공통 머티리얼 참조와 슬롯별 덮어쓰기를 관리합니다.
+- [Public/Engine/Component/UMovementComponent.h](../Source/Engine/Public/Engine/Component/UMovementComponent.h) — 공간 컴포넌트의 이동 대상과 월드 속도를 관리합니다.
+- [Public/Engine/Component/UParticleSystemComponent.h](../Source/Engine/Public/Engine/Component/UParticleSystemComponent.h) — 파티클 시스템 에셋을 월드에서 실행하는 컴포넌트입니다.
+- [Public/Engine/Component/UPathFollowingComponent.h](../Source/Engine/Public/Engine/Component/UPathFollowingComponent.h) — 내비게이션 경로의 다음 지점으로 캐릭터를 이동시키고 완료·실패 상태를 관리합니다.
+- [Public/Engine/Component/UPawnMovementComponent.h](../Source/Engine/Public/Engine/Component/UPawnMovementComponent.h) — 소유 Pawn의 이동 대상과 입력에 접근합니다.
+- [Public/Engine/Component/UPointLightComponent.h](../Source/Engine/Public/Engine/Component/UPointLightComponent.h) — 반경과 감쇠 지수를 갖는 점광원을 관리합니다.
+- [Public/Engine/Component/UPrimitiveComponent.h](../Source/Engine/Public/Engine/Component/UPrimitiveComponent.h) — 렌더링과 충돌에 쓰이는 기하 형태를 가진 컴포넌트의 기반 클래스입니다.
+- [Public/Engine/Component/UProjectileMovementComponent.h](../Source/Engine/Public/Engine/Component/UProjectileMovementComponent.h) — Game과 PIE 월드에서 초기 속도·중력·최대 속도에 따라 소유 액터를 이동하는 발사체 컴포넌트입니다.
+- [Public/Engine/Component/URotationMovementComponent.h](../Source/Engine/Public/Engine/Component/URotationMovementComponent.h) — Game과 PIE 월드에서 지정한 이동 대상을 피벗 중심으로 회전합니다.
+- [Public/Engine/Component/USceneComponent.h](../Source/Engine/Public/Engine/Component/USceneComponent.h) — 검증된 위치, 회전과 스케일을 보관하는 공간 컴포넌트입니다.
+- [Public/Engine/Component/UShapeComponent.h](../Source/Engine/Public/Engine/Component/UShapeComponent.h) — 렌더 프록시 없이 단순 충돌 형상을 제공하고 에디터 보조 선으로 표시하는 프리미티브 컴포넌트입니다.
+- [Public/Engine/Component/USimpleVehicleMovementComponent.h](../Source/Engine/Public/Engine/Component/USimpleVehicleMovementComponent.h) — 바퀴별 구동과 정적 메시 표시를 연결합니다.
+- [Public/Engine/Component/USkeletalMeshComponent.h](../Source/Engine/Public/Engine/Component/USkeletalMeshComponent.h) — 스켈레탈 메시의 에셋·재질과 객체별 본 포즈를 관리합니다.
+- [Public/Engine/Component/USkyAtmosphereComponent.h](../Source/Engine/Public/Engine/Component/USkyAtmosphereComponent.h) — 씬의 대기 산란 파라미터와 렌더 등록을 담당하는 컴포넌트를 선언합니다.
+- [Public/Engine/Component/USkyDomeComponent.h](../Source/Engine/Public/Engine/Component/USkyDomeComponent.h) — 스카이돔 렌더링에 사용할 에셋과 설정을 보관하는 컴포넌트를 선언합니다.
+- [Public/Engine/Component/USphereComponent.h](../Source/Engine/Public/Engine/Component/USphereComponent.h) — 로컬 반지름으로 정의한 구 충돌 컴포넌트입니다.
+- [Public/Engine/Component/USpotLightComponent.h](../Source/Engine/Public/Engine/Component/USpotLightComponent.h) — 내부·외부 원뿔각으로 제한되는 스포트라이트를 관리합니다.
+- [Public/Engine/Component/USpringArmComponent.h](../Source/Engine/Public/Engine/Component/USpringArmComponent.h) — 카메라 암의 목표 위치를 구하고 충돌 시 길이를 줄여 가려짐을 완화합니다.
+- [Public/Engine/Component/USpriteComponent.h](../Source/Engine/Public/Engine/Component/USpriteComponent.h) — 로컬 YZ 평면의 고정 텍스처 스프라이트를 제공합니다.
+- [Public/Engine/Component/UStaticMeshComponent.h](../Source/Engine/Public/Engine/Component/UStaticMeshComponent.h) — 기본 프리미티브 또는 정적 메시 에셋을 머티리얼과 함께 표시하는 컴포넌트입니다.
+- [Public/Engine/Component/USubUVComponent.h](../Source/Engine/Public/Engine/Component/USubUVComponent.h) — 아틀라스 격자 UV의 자동 재생을 제공합니다.
+- [Public/Engine/Component/UVehicleMovementComponent.h](../Source/Engine/Public/Engine/Component/UVehicleMovementComponent.h) — Pawn의 조작 입력과 PhysX 차체를 연결하는 차량 이동 기반 클래스입니다.
+- [Public/Engine/Component/UVehicleMovementComponent2W.h](../Source/Engine/Public/Engine/Component/UVehicleMovementComponent2W.h) — 앞바퀴로 조향하고 뒷바퀴로 구동하는 2륜 차량입니다.
+- [Public/Engine/Component/UVehicleMovementComponent4W.h](../Source/Engine/Public/Engine/Component/UVehicleMovementComponent4W.h) — 엔진, 자동 변속기, 차동장치가 있는 4륜 구동 차량입니다.
+- [Public/Engine/Component/UVehicleMovementComponentTank.h](../Source/Engine/Public/Engine/Component/UVehicleMovementComponentTank.h) — 좌우 궤도 추력 차이로 선회하는 스키드 스티어 탱크입니다.
+- [Public/Engine/Component/UWindSourceComponent.h](../Source/Engine/Public/Engine/Component/UWindSourceComponent.h) — 월드에 바람을 내는 원천 컴포넌트입니다. 방향 바람, 점 바람, 원뿔(선풍기) 바람을 지원합니다.
+- [Public/Engine/Curves/FFloatCurveKey.h](../Source/Engine/Public/Engine/Curves/FFloatCurveKey.h) — 시간에 따른 실수 커브의 키와 평가 함수입니다.
+- [Public/Engine/EditorMesh.h](../Source/Engine/Public/Engine/EditorMesh.h) — 기즈모에 사용하는 편집기 기본 메시 데이터에 대한 선언입니다.
+- [Public/Engine/EEditorMesh.h](../Source/Engine/Public/Engine/EEditorMesh.h) — 편집기 기본 메시 종류와 열거형 리플렉션에 대한 선언입니다.
+- [Public/Engine/ELevelTransitionMode.h](../Source/Engine/Public/Engine/ELevelTransitionMode.h) — 레벨 전환 트리거가 사용할 전환 방식을 나타냅니다.
+- [Public/Engine/ELightType.h](../Source/Engine/Public/Engine/ELightType.h) — 환경광·방향광·점광원·스포트라이트를 구분합니다.
+- [Public/Engine/EMovementMode.h](../Source/Engine/Public/Engine/EMovementMode.h) — 캐릭터 이동 코드에서 사용하는 이동 상태를 나타냅니다.
+- [Public/Engine/Engine.h](../Source/Engine/Public/Engine/Engine.h) — 현재 월드 컨텍스트와 렌더러 연결을 관리합니다.
+- [Public/Engine/EngineStats.h](../Source/Engine/Public/Engine/EngineStats.h) — 엔진·월드 처리의 시간과 개수를 측정하는 통계 항목입니다.
+- [Public/Engine/EPlayerInputMode.h](../Source/Engine/Public/Engine/EPlayerInputMode.h) — 게임과 UI 사이의 플레이어 입력 전달 모드를 나타냅니다.
+- [Public/Engine/EPrimitiveType.h](../Source/Engine/Public/Engine/EPrimitiveType.h) — 기본 생성 및 렌더링에 지원하는 프리미티브 메시 종류입니다.
+- [Public/Engine/EShadowBiasPreset.h](../Source/Engine/Public/Engine/EShadowBiasPreset.h) — 깊이와 경사 바이어스를 단계별로 선택하는 그림자 프리셋입니다.
+- [Public/Engine/EVertexFactoryType.h](../Source/Engine/Public/Engine/EVertexFactoryType.h) — 씬 프록시별 정점 처리 경로를 선택하는 유형을 선언합니다.
+- [Public/Engine/EViewMode.h](../Source/Engine/Public/Engine/EViewMode.h) — 장면 전체의 채우기 방식을 선택합니다.
+- [Public/Engine/EViewTargetBlendFunction.h](../Source/Engine/Public/Engine/EViewTargetBlendFunction.h) — 뷰 타깃을 전환할 때 사용하는 블렌드 곡선입니다.
+- [Public/Engine/EWindSourceType.h](../Source/Engine/Public/Engine/EWindSourceType.h) — 바람 원천의 종류를 구분합니다.
+- [Public/Engine/EWorldPlayState.h](../Source/Engine/Public/Engine/EWorldPlayState.h) — 월드의 게임 실행 생명주기 상태를 구분합니다.
+- [Public/Engine/EWorldType.h](../Source/Engine/Public/Engine/EWorldType.h) — 월드의 편집 또는 실행 용도를 구분합니다.
+- [Public/Engine/FDecalSceneProxy.h](../Source/Engine/Public/Engine/FDecalSceneProxy.h) — 렌더러에 전달하는 데칼 식별자, 투영 행렬과 비소유 텍스처 참조입니다.
+- [Public/Engine/FDepthOfFieldSettings.h](../Source/Engine/Public/Engine/FDepthOfFieldSettings.h) — 카메라별 피사계 심도 설정입니다.
+- [Public/Engine/FDrawLine.h](../Source/Engine/Public/Engine/FDrawLine.h) — 시작점, 끝점, 색상과 깊이 검사 정책을 갖는 보조 선분입니다.
+- [Public/Engine/FDrawMesh.h](../Source/Engine/Public/Engine/FDrawMesh.h) — 편집기 메시의 변환, 색상과 피킹을 포함한 드로 요청에 대한 선언입니다.
+- [Public/Engine/FDrawSprite.h](../Source/Engine/Public/Engine/FDrawSprite.h) — 텍스처 쿼드의 크기·색상·정렬 정보를 전달합니다.
+- [Public/Engine/FDrawText.h](../Source/Engine/Public/Engine/FDrawText.h) — 월드 또는 화면 크기 기준으로 그릴 UTF-8 텍스트 요청입니다.
+- [Public/Engine/FDrawVertex.h](../Source/Engine/Public/Engine/FDrawVertex.h) — 디버그 도형을 렌더러에 전달할 때 사용하는 위치·색상 정점 형식입니다.
+- [Public/Engine/FEditorCameraState.h](../Source/Engine/Public/Engine/FEditorCameraState.h) — 장면에 보관하는 원근 편집 카메라 상태입니다.
+- [Public/Engine/FEngineShowFlags.h](../Source/Engine/Public/Engine/FEngineShowFlags.h) — 뷰포트별 장면·보조 표시 필터를 정의합니다.
+- [Public/Engine/FGameViewportClient.h](../Source/Engine/Public/Engine/FGameViewportClient.h) — 실행 월드의 활성 카메라 선택과 입력·뷰포트 갱신에 대한 선언입니다.
+- [Public/Engine/FHeightFogSceneProxy.h](../Source/Engine/Public/Engine/FHeightFogSceneProxy.h) — 컴포넌트에서 렌더 장면으로 복사하는 안개 설정과 에디터 아이콘의 비소유 참조입니다.
+- [Public/Engine/FHitProxy.h](../Source/Engine/Public/Engine/FHitProxy.h) — CPU 피킹 결과의 객체 핸들과 기즈모 축을 선언합니다.
+- [Public/Engine/FLightSceneProxy.h](../Source/Engine/Public/Engine/FLightSceneProxy.h) — 렌더 장면에 복사하는 광원 상태와 에디터 아이콘의 비소유 참조입니다.
+- [Public/Engine/FMinimalViewInfo.h](../Source/Engine/Public/Engine/FMinimalViewInfo.h) — 카메라 관리자가 계산하고 블렌드하는 카메라 시점 값입니다.
+- [Public/Engine/FPrimitiveDrawInterface.h](../Source/Engine/Public/Engine/FPrimitiveDrawInterface.h) — 에디터 보조 선분과 메시를 프레임 단위로 수집합니다.
+- [Public/Engine/FPrimitiveSceneProxy.h](../Source/Engine/Public/Engine/FPrimitiveSceneProxy.h) — 컴포넌트에서 복사한 식별자, 메시 종류, 월드 행렬과 경계 상자입니다.
+- [Public/Engine/FProject.h](../Source/Engine/Public/Engine/FProject.h) — 프로젝트 설정 파일, 시작 장면과 에셋 관리자에 대한 선언입니다.
+- [Public/Engine/FRenderTarget.h](../Source/Engine/Public/Engine/FRenderTarget.h) — 렌더 타깃의 크기와 UI 표시용 네이티브 리소스를 노출합니다.
+- [Public/Engine/FSceneInterface.h](../Source/Engine/Public/Engine/FSceneInterface.h) — 엔진이 렌더 장면의 프리미티브를 추가, 갱신, 제거하는 추상 인터페이스입니다.
+- [Public/Engine/FSceneLoadJob.h](../Source/Engine/Public/Engine/FSceneLoadJob.h) — 씬 읽기, 객체 생성, 참조 복원과 월드 준비를 여러 프레임으로 나눕니다.
+- [Public/Engine/FSceneView.h](../Source/Engine/Public/Engine/FSceneView.h) — 카메라 위치와 방향, 뷰·투영 행렬 및 뷰포트 크기입니다.
+- [Public/Engine/FSceneViewFamily.h](../Source/Engine/Public/Engine/FSceneViewFamily.h) — 렌더링할 장면, 출력 타깃, 뷰와 에디터 보조 도형을 묶습니다.
+- [Public/Engine/FSceneViewport.h](../Source/Engine/Public/Engine/FSceneViewport.h) — 뷰포트 클라이언트와 렌더 타깃의 입력 및 그리기 호출을 연결합니다.
+- [Public/Engine/FSkeletalMeshPose.h](../Source/Engine/Public/Engine/FSkeletalMeshPose.h) — 객체별 본 포즈와 GPU 스키닝 행렬 및 CPU 피킹 형상을 계산합니다.
+- [Public/Engine/FSkeletalMeshSceneProxy.h](../Source/Engine/Public/Engine/FSkeletalMeshSceneProxy.h) — 스켈레탈 메시와 본 포즈를 렌더링에 전달하는 씬 프록시를 선언합니다.
+- [Public/Engine/FSkyAtmosphereSceneProxy.h](../Source/Engine/Public/Engine/FSkyAtmosphereSceneProxy.h) — 대기 패스가 사용하는 산란 설정 스냅샷을 선언합니다.
+- [Public/Engine/FSkyDomeSceneProxy.h](../Source/Engine/Public/Engine/FSkyDomeSceneProxy.h) — 스카이돔 패스에 전달할 파노라마 텍스처와 표시 설정을 선언합니다.
+- [Public/Engine/FStaticMeshSceneProxy.h](../Source/Engine/Public/Engine/FStaticMeshSceneProxy.h) — 정적 메시 렌더링에 사용할 씬 프록시를 선언합니다.
+- [Public/Engine/FViewportClient.h](../Source/Engine/Public/Engine/FViewportClient.h) — 뷰포트별 입력과 장면 그리기를 구현하는 인터페이스입니다.
+- [Public/Engine/FViewportInput.h](../Source/Engine/Public/Engine/FViewportInput.h) — 한 프레임의 뷰포트 마우스, 키보드 및 포커스 입력 스냅샷입니다.
+- [Public/Engine/FWindField.h](../Source/Engine/Public/Engine/FWindField.h) — 월드의 바람 원천을 모아 위치별 바람 속도를 계산합니다.
+- [Public/Engine/FWorldCloner.h](../Source/Engine/Public/Engine/FWorldCloner.h) — 월드 소유 그래프의 메모리 내 복제를 제공합니다.
+- [Public/Engine/FWorldContext.h](../Source/Engine/Public/Engine/FWorldContext.h) — 하나의 월드와 엔진 식별자를 연결하는 수명 경계입니다.
+- [Public/Engine/FWorldHandle.h](../Source/Engine/Public/Engine/FWorldHandle.h) — 월드 슬롯과 세대를 결합하는 비소유 식별자를 정의합니다.
+- [Public/Engine/FWorldHit.h](../Source/Engine/Public/Engine/FWorldHit.h) — 월드 광선 질의로 찾은 액터, 컴포넌트와 충돌 위치 및 거리입니다.
+- [Public/Engine/FWorldSerializer.h](../Source/Engine/Public/Engine/FWorldSerializer.h) — 월드 액터와 컴포넌트의 직렬화 및 객체 참조 복원에 대한 선언입니다.
+- [Public/Engine/Landscape/ALandscape.h](../Source/Engine/Public/Engine/Landscape/ALandscape.h) — 지형 구성과 스트리밍 프록시 생성을 담당하는 루트 액터를 선언합니다.
+- [Public/Engine/Landscape/ALandscapeProxy.h](../Source/Engine/Public/Engine/Landscape/ALandscapeProxy.h) — 루트 지형과 스트리밍 영역의 공용 액터 기반 및 높이맵 텍스처 캐시를 선언합니다.
+- [Public/Engine/Landscape/ALandscapeStreamingProxy.h](../Source/Engine/Public/Engine/Landscape/ALandscapeStreamingProxy.h) — 사각형 지형 타일 영역을 소유하는 스트리밍 프록시를 선언합니다.
+- [Public/Engine/Landscape/FLandscapeBrush.h](../Source/Engine/Public/Engine/Landscape/FLandscapeBrush.h) — 월드 거리의 브러시 반경과 감쇠를 높이 샘플 영역의 가중치로 변환합니다.
+- [Public/Engine/Landscape/FLandscapeComponentSceneProxy.h](../Source/Engine/Public/Engine/Landscape/FLandscapeComponentSceneProxy.h) — 지형 전용 정점 처리에 필요한 격자와 높이맵을 보관하는 씬 프록시를 선언합니다.
+- [Public/Engine/Landscape/FLandscapeHeightEdit.h](../Source/Engine/Public/Engine/Landscape/FLandscapeHeightEdit.h) — 스컬프트 중 높이 샘플을 읽고 쓰며 수정 영역을 관리합니다.
+- [Public/Engine/Landscape/FLandscapeHeightmapRegion.h](../Source/Engine/Public/Engine/Landscape/FLandscapeHeightmapRegion.h) — 지형 높이의 16비트 인코딩과 텍스처 페이지 안의 타일 샘플 범위를 선언합니다.
+- [Public/Engine/Landscape/FLandscapeInfo.h](../Source/Engine/Public/Engine/Landscape/FLandscapeInfo.h) — 루트 지형별 스트리밍 프록시 목록과 타일 좌표 인덱스를 선언합니다.
+- [Public/Engine/Landscape/FLandscapeSculptTool.h](../Source/Engine/Public/Engine/Landscape/FLandscapeSculptTool.h) — 브러시 스트로크의 생명주기와 높이 변경·스무딩·평탄화 동작을 연결합니다.
+- [Public/Engine/Landscape/FLandscapeSection.h](../Source/Engine/Public/Engine/Landscape/FLandscapeSection.h) — 지형 컴포넌트 내부의 직렬화 가능한 섹션 좌표를 선언합니다.
+- [Public/Engine/Landscape/FLandscapeWeightmapData.h](../Source/Engine/Public/Engine/Landscape/FLandscapeWeightmapData.h) — 타일의 가중치 텍스처와 머티리얼 레이어에 대응하는 채널 정보를 정의합니다.
+- [Public/Engine/Landscape/ULandscapeComponent.h](../Source/Engine/Public/Engine/Landscape/ULandscapeComponent.h) — 높이맵으로 변형되는 지형 타일의 등록, 배치와 적중 검사를 선언합니다.
+- [Public/Engine/Landscape/ULandscapeHeightfieldCollisionComponent.h](../Source/Engine/Public/Engine/Landscape/ULandscapeHeightfieldCollisionComponent.h) — 지형 렌더 컴포넌트의 높이맵 영역을 물리 높이필드 충돌로 연결합니다.
+- [Public/Engine/Landscape/ULandscapeSubsystem.h](../Source/Engine/Public/Engine/Landscape/ULandscapeSubsystem.h) — 월드 단위의 지형 프록시 등록과 타일 좌표 조회를 선언합니다.
+- [Public/Engine/MeshPicking.h](../Source/Engine/Public/Engine/MeshPicking.h) — 월드 공간 광선과 CPU 메시 삼각형의 교차 검사에 대한 선언입니다.
+- [Public/Engine/Navigation/ANavigationData.h](../Source/Engine/Public/Engine/Navigation/ANavigationData.h) — 월드와 연결되는 내비게이션 데이터 액터의 공통 기반입니다.
+- [Public/Engine/Navigation/ANavMeshBoundsVolume.h](../Source/Engine/Public/Engine/Navigation/ANavMeshBoundsVolume.h) — 내비게이션 빌드 영역을 월드에 등록하고 영역 경계를 제공합니다.
+- [Public/Engine/Navigation/ARecastNavMesh.h](../Source/Engine/Public/Engine/Navigation/ARecastNavMesh.h) — Recast/Detour 내비게이션 메시의 빌드 설정과 경로·투영 질의를 노출합니다.
+- [Public/Engine/Navigation/NavigationPath.h](../Source/Engine/Public/Engine/Navigation/NavigationPath.h) — 경유점과 완전·부분 경로 및 실패 상태를 담는 반환 계약입니다.
+- [Public/Engine/Navigation/UNavigationSystem.h](../Source/Engine/Public/Engine/Navigation/UNavigationSystem.h) — 월드의 내비게이션 영역과 데이터를 관리하고 빌드·경로 질의를 중계합니다.
+- [Public/Engine/Particles/FBaseParticle.h](../Source/Engine/Public/Engine/Particles/FBaseParticle.h) — 모든 파티클이 공유하는 상태와 상태 플래그입니다.
+- [Public/Engine/Particles/FParticleBeamEmitterInstance.h](../Source/Engine/Public/Engine/Particles/FParticleBeamEmitterInstance.h) — 파티클 하나를 에미터에서 끝점까지 이어진 빔으로 그리는 인스턴스입니다.
+- [Public/Engine/Particles/FParticleDistribution.h](../Source/Engine/Public/Engine/Particles/FParticleDistribution.h) — 파티클 모듈이 시간에 따라 값을 고르는 실수·벡터 분포입니다.
+- [Public/Engine/Particles/FParticleEmitterInstance.h](../Source/Engine/Public/Engine/Particles/FParticleEmitterInstance.h) — 에미터 하나를 실행하는 런타임 상태와 파티클 메모리입니다.
+- [Public/Engine/Particles/FParticleEventTypes.h](../Source/Engine/Public/Engine/Particles/FParticleEventTypes.h) — 파티클 에미터가 내보내고 받는 이벤트의 종류와 내용입니다.
+- [Public/Engine/Particles/FParticleMeshEmitterInstance.h](../Source/Engine/Public/Engine/Particles/FParticleMeshEmitterInstance.h) — 파티클마다 메시를 회전시켜 그리는 메시 에미터 인스턴스입니다.
+- [Public/Engine/Particles/FParticleRenderData.h](../Source/Engine/Public/Engine/Particles/FParticleRenderData.h) — 파티클 컴포넌트가 매 Tick 렌더러에 넘기는 에미터별 그리기 데이터입니다.
+- [Public/Engine/Particles/FParticleRibbonEmitterInstance.h](../Source/Engine/Public/Engine/Particles/FParticleRibbonEmitterInstance.h) — 에미터가 움직인 길을 따라 점을 놓고 띠로 잇는 리본 에미터 인스턴스입니다.
+- [Public/Engine/Particles/Module/UParticleModuleAcceleration.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleAcceleration.h) — 파티클마다 가속도를 하나 뽑아 매 프레임 속도에 더하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleBeamNoise.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleBeamNoise.h) — 빔을 따라 놓은 노이즈 점을 축에 수직인 방향으로 흔드는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleCollision.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleCollision.h) — 파티클의 이번 프레임 이동 경로를 물리 장면에 쓸어 닿으면 튕기는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleColor.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleColor.h) — 생성할 때 색과 알파를 정하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleColorOverLife.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleColorOverLife.h) — 수명 진행도(0~1)에 따라 색과 알파를 덮어쓰는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleEventGenerator.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleEventGenerator.h) — 어떤 사건을 어떤 이름의 이벤트로 내보낼지 정하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleEventReceiverBase.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleEventReceiverBase.h) — 같은 컴포넌트의 에미터가 낸 이벤트를 받아 행동하는 모듈의 공통 부분입니다.
+- [Public/Engine/Particles/Module/UParticleModuleEventReceiverKillAll.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleEventReceiverKillAll.h) — 이벤트를 받으면 이 에미터의 파티클을 모두 지우는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleEventReceiverSpawn.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleEventReceiverSpawn.h) — 이벤트를 받으면 이 에미터의 파티클을 이벤트 위치에 만드는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleLifetime.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleLifetime.h) — 파티클마다 수명을 정하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleLocation.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleLocation.h) — 생성 위치를 에미터 원점에서 옮기는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleMeshRotationRate.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleMeshRotationRate.h) — 메시 파티클의 회전 속도를 정하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleRequired.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleRequired.h) — 에미터 전체의 루프·공간·머티리얼 규칙을 담는 필수 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleSize.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleSize.h) — 생성할 때 크기를 정하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleSizeMultiplyLife.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleSizeMultiplyLife.h) — 수명 진행도(0~1)에 따른 배율을 크기에 곱하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleSpawn.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleSpawn.h) — 초당 생성 수와 Burst 목록으로 생성 개수를 정하는 필수 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleSubUV.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleSubUV.h) — 텍스처 아틀라스의 어느 칸을 그릴지 파티클마다 정하는 모듈입니다.
+- [Public/Engine/Particles/Module/UParticleModuleTypeDataBase.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleTypeDataBase.h) — 에미터 종류(Mesh·Beam·Ribbon 등)를 바꾸는 TypeData 모듈의 기반 클래스입니다.
+- [Public/Engine/Particles/Module/UParticleModuleTypeDataBeam.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleTypeDataBeam.h) — 에미터에서 목표까지 띠를 그리는 빔 에미터 TypeData입니다.
+- [Public/Engine/Particles/Module/UParticleModuleTypeDataMesh.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleTypeDataMesh.h) — 파티클마다 스태틱 메시를 그리는 메시 에미터 TypeData입니다.
+- [Public/Engine/Particles/Module/UParticleModuleTypeDataRibbon.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleTypeDataRibbon.h) — 에미터가 지나간 자리를 파티클 점으로 이어 띠를 그리는 리본 에미터 TypeData입니다.
+- [Public/Engine/Particles/Module/UParticleModuleVelocity.h](../Source/Engine/Public/Engine/Particles/Module/UParticleModuleVelocity.h) — 생성할 때 초기 속도를 더하는 모듈입니다.
+- [Public/Engine/Particles/ParticleAssets.h](../Source/Engine/Public/Engine/Particles/ParticleAssets.h) — 파티클 시스템 에셋을 에셋 관리자에 등록하고 로드하는 함수입니다.
+- [Public/Engine/Particles/ParticleHelper.h](../Source/Engine/Public/Engine/Particles/ParticleHelper.h) — 모듈이 살아 있는 파티클을 순회하고 Payload에 접근하는 보조 함수입니다.
+- [Public/Engine/Particles/UParticleEmitter.h](../Source/Engine/Public/Engine/Particles/UParticleEmitter.h) — 파티클 시스템 안의 에미터 하나와 LOD 레벨 목록입니다.
+- [Public/Engine/Particles/UParticleLODLevel.h](../Source/Engine/Public/Engine/Particles/UParticleLODLevel.h) — 에미터 LOD 한 단계의 모듈 구성입니다.
+- [Public/Engine/Particles/UParticleModule.h](../Source/Engine/Public/Engine/Particles/UParticleModule.h) — 파티클 생성·갱신 단계에 끼어드는 모듈의 기반 클래스입니다.
+- [Public/Engine/Particles/UParticleSystem.h](../Source/Engine/Public/Engine/Particles/UParticleSystem.h) — 에미터 목록과 LOD 설정을 담는 파티클 시스템 에셋입니다.
+- [Public/Engine/PhysicsBodyDrawing.h](../Source/Engine/Public/Engine/PhysicsBodyDrawing.h) — 프리미티브에 연동된 물리 형상과 디버그 표시용 선을 수집하는 함수를 선언합니다.
+- [Public/Engine/PrimitiveBodySetup.h](../Source/Engine/Public/Engine/PrimitiveBodySetup.h) — Plane, Cube와 Sphere 기본 메시가 공유하는 충돌 형상을 제공합니다.
+- [Public/Engine/PrimitiveMesh.h](../Source/Engine/Public/Engine/PrimitiveMesh.h) — Plane, Cube와 Sphere 기본 메시의 생성 및 캐시 조회를 제공합니다.
+- [Public/Engine/Reflection/RegisterEngine.h](../Source/Engine/Public/Engine/Reflection/RegisterEngine.h) — Engine 모듈의 리플렉션 등록 진입점입니다.
+- [Public/Engine/SceneSerializer.h](../Source/Engine/Public/Engine/SceneSerializer.h) — 월드, 액터와 컴포넌트의 장면 파일 직렬화를 제공합니다.
+- [Public/Engine/Sequence/ESequencePlayState.h](../Source/Engine/Public/Engine/Sequence/ESequencePlayState.h) — 시퀀스 플레이어의 재생 상태를 구분합니다.
+- [Public/Engine/Sequence/FSequenceBindingTarget.h](../Source/Engine/Public/Engine/Sequence/FSequenceBindingTarget.h) — 시퀀스 바인딩과 씬 객체의 연결에 대한 선언입니다.
+- [Public/Engine/Sequence/FSequencePlayer.h](../Source/Engine/Public/Engine/Sequence/FSequencePlayer.h) — 시퀀스의 시간을 진행하고 월드 객체에 값을 적용하는 플레이어에 대한 선언입니다.
+- [Public/Engine/SpriteGeometry.h](../Source/Engine/Public/Engine/SpriteGeometry.h) — 렌더링·선택·경계 계산이 공유하는 스프라이트 정렬 행렬을 제공합니다.
+- [Public/Engine/Subsystem/FSubsystemCollection.h](../Source/Engine/Public/Engine/Subsystem/FSubsystemCollection.h) — 생명 주기 범위에 맞는 서브시스템을 생성하고 소유하는 컬렉션을 선언합니다.
+- [Public/Engine/Subsystem/UEngineSubsystem.h](../Source/Engine/Public/Engine/Subsystem/UEngineSubsystem.h) — 엔진 인스턴스의 생명 주기를 따르는 서브시스템 기반 타입을 선언합니다.
+- [Public/Engine/Subsystem/UGameInstanceSubsystem.h](../Source/Engine/Public/Engine/Subsystem/UGameInstanceSubsystem.h) — 게임 인스턴스 수명에 연결되어 월드 변경과 프레임 갱신을 받아들이는 기반입니다.
+- [Public/Engine/Subsystem/ULoadingScreenSubsystem.h](../Source/Engine/Public/Engine/Subsystem/ULoadingScreenSubsystem.h) — 씬 로딩 진행 이벤트를 위젯 상태와 화면 그리기 데이터로 연결합니다.
+- [Public/Engine/Subsystem/USubsystem.h](../Source/Engine/Public/Engine/Subsystem/USubsystem.h) — 소유 범위에 따라 생성되는 엔진 서비스의 공용 생명 주기 인터페이스를 선언합니다.
+- [Public/Engine/Subsystem/UWorldSubsystem.h](../Source/Engine/Public/Engine/Subsystem/UWorldSubsystem.h) — 월드 인스턴스의 생명 주기를 따르는 서브시스템 기반 타입을 선언합니다.
+- [Public/Engine/Tick/ETickingGroup.h](../Source/Engine/Public/Engine/Tick/ETickingGroup.h) — Tick 실행 그룹의 순서와 월드 내부 경계를 정의합니다.
+- [Public/Engine/Tick/FTickFunction.h](../Source/Engine/Public/Engine/Tick/FTickFunction.h) — 레벨에 등록할 Tick 함수와 액터 및 컴포넌트의 기본 Tick 함수를 선언합니다.
+- [Public/Engine/Tick/FTickTaskLevel.h](../Source/Engine/Public/Engine/Tick/FTickTaskLevel.h) — 레벨 단위의 Tick 함수 등록 상태를 선언합니다.
+- [Public/Engine/Tick/FTickTaskManager.h](../Source/Engine/Public/Engine/Tick/FTickTaskManager.h) — 월드의 Tick 그룹 실행과 프레임 도중 등록 처리를 선언합니다.
+- [Public/Engine/UCameraModifier.h](../Source/Engine/Public/Engine/UCameraModifier.h) — 카메라 관리자가 확정한 시점을 그리기 직전에 고치는 카메라 모디파이어의 기반 클래스입니다.
+- [Public/Engine/UCameraShakeModifier.h](../Source/Engine/Public/Engine/UCameraShakeModifier.h) — 사인파 진동으로 카메라를 흔드는 기본 카메라 모디파이어입니다.
+- [Public/Engine/UGameInstance.h](../Source/Engine/Public/Engine/UGameInstance.h) — 여러 씬 전환 동안 유지되는 게임 인스턴스와 그 서브시스템을 관리합니다.
+- [Public/Engine/UI/EProgressBarFillType.h](../Source/Engine/Public/Engine/UI/EProgressBarFillType.h) — 진행률 표시가 채워지는 방향과 방식을 나타냅니다.
+- [Public/Engine/UI/ESlateVisibility.h](../Source/Engine/Public/Engine/UI/ESlateVisibility.h) — 런타임 UI의 렌더링 여부와 히트 테스트 참여 여부를 표현합니다.
+- [Public/Engine/UI/FWidgetDrawList.h](../Source/Engine/Public/Engine/UI/FWidgetDrawList.h) — 런타임 위젯이 렌더러에 제출하는 사각형·이미지·텍스트 명령을 정의합니다.
+- [Public/Engine/UI/UButton.h](../Source/Engine/Public/Engine/UI/UButton.h) — 포인터 상태에 따라 버튼을 그리며 클릭 이벤트와 자식 콘텐츠를 연결합니다.
+- [Public/Engine/UI/UCanvasPanel.h](../Source/Engine/Public/Engine/UI/UCanvasPanel.h) — 앵커와 위치에 맞춰 자식 위젯을 배치하고 포인터 이벤트를 전달합니다.
+- [Public/Engine/UI/UImage.h](../Source/Engine/Public/Engine/UI/UImage.h) — 텍스처와 UV 영역, 색을 조합해 런타임 UI 이미지를 표시합니다.
+- [Public/Engine/UI/ULoadingScreenWidget.h](../Source/Engine/Public/Engine/UI/ULoadingScreenWidget.h) — 로딩 화면과 오버레이 배치를 설정하고 단계·진행률을 표시합니다.
+- [Public/Engine/UI/UPanelWidget.h](../Source/Engine/Public/Engine/UI/UPanelWidget.h) — 런타임 위젯의 자식 등록과 제거를 관리하는 패널의 공통 기반입니다.
+- [Public/Engine/UI/UProgressBar.h](../Source/Engine/Public/Engine/UI/UProgressBar.h) — 진행률과 목표값을 보간해 배경·채움 형태로 그립니다.
+- [Public/Engine/UI/UTextBlock.h](../Source/Engine/Public/Engine/UI/UTextBlock.h) — 문자열과 글꼴 표현을 런타임 UI의 텍스트 그리기 명령으로 변환합니다.
+- [Public/Engine/UI/UUserWidget.h](../Source/Engine/Public/Engine/UI/UUserWidget.h) — 런타임 위젯 트리의 루트와 생성·제거 수명 및 HUD 등록을 관리합니다.
+- [Public/Engine/UI/UWidget.h](../Source/Engine/Public/Engine/UI/UWidget.h) — 가시성, 히트 테스트, 배치와 포인터 입력을 정의하는 런타임 UI 기반입니다.
+- [Public/Engine/UI/UWidgetAsset.h](../Source/Engine/Public/Engine/UI/UWidgetAsset.h) — 저장된 위젯 노드 데이터를 인스턴스 트리로 만들고 바인딩 역할을 연결합니다.
+- [Public/Engine/UI/WidgetAssets.h](../Source/Engine/Public/Engine/UI/WidgetAssets.h) — 위젯 에셋의 기본 초기화와 타입별 생성·로드 호출을 에셋 매니저에 연결합니다.
+- [Public/Engine/ULevel.h](../Source/Engine/Public/Engine/ULevel.h) — 월드에 속한 액터의 소유권과 컴포넌트 등록 수명을 관리합니다.
+- [Public/Engine/UWorld.h](../Source/Engine/Public/Engine/UWorld.h) — 영속 레벨, 렌더 장면과 프레임 말 컴포넌트 갱신을 관리합니다.
+- [Public/Engine/UWorldSettings.h](../Source/Engine/Public/Engine/UWorldSettings.h) — 씬에 저장되는 게임 모드, 플레이 설정과 월드 렌더·물리 설정을 보관합니다.
+- [Public/Engine/WorldPartition/FCellLoadJob.h](../Source/Engine/Public/Engine/WorldPartition/FCellLoadJob.h) — 셀의 읽기와 객체 생성·등록 작업을 시간 예산에 맞춰 단계별로 진행합니다.
+- [Public/Engine/WorldPartition/FCellSerializer.h](../Source/Engine/Public/Engine/WorldPartition/FCellSerializer.h) — 파티션 셀 씬의 객체 저장, 참조 복원과 레벨 등록을 연결합니다.
+- [Public/Engine/WorldPartition/FWorldPartitionGrid.h](../Source/Engine/Public/Engine/WorldPartition/FWorldPartitionGrid.h) — 월드 위치·셀 인덱스·셀 경계 사이의 계산과 격자 설정을 제공합니다.
+- [Public/Engine/WorldPartition/FWorldPartitionManifest.h](../Source/Engine/Public/Engine/WorldPartition/FWorldPartitionManifest.h) — 영속 씬과 셀 경로, 원본 변경 확인용 서명을 파티션 매니페스트로 관리합니다.
+- [Public/Engine/WorldPartition/FWorldPartitionTypes.h](../Source/Engine/Public/Engine/WorldPartition/FWorldPartitionTypes.h) — 셀 좌표, 빌드·스트리밍 상태와 파티션 설정의 공통 데이터 타입입니다.
+- [Public/Engine/WorldPartition/UWorldPartitionSubsystem.h](../Source/Engine/Public/Engine/WorldPartition/UWorldPartitionSubsystem.h) — 스트리밍 소스를 기준으로 셀 로드와 활성화·언로드를 조정합니다.
+
+### Source/Game
+
+- [FGameApplication.cpp](../Source/Game/FGameApplication.cpp) — 내보낸 프로젝트의 시작 장면을 에디터 없이 실행하는 게임 애플리케이션입니다.
+- [FGameApplication.h](../Source/Game/FGameApplication.h) — 내보낸 프로젝트의 시작 장면을 에디터 없이 실행하는 게임 애플리케이션입니다.
+- [Main.cpp](../Source/Game/Main.cpp) — 게임 런타임의 Windows 실행 진입점입니다.
+
+### Source/NativeIDE
+
+- [Private/FIDEContent.cpp](../Source/NativeIDE/Private/FIDEContent.cpp) — 소스 편집기의 문서 열기·저장·빌드와 진단 표시를 관리합니다.
+- [Private/FLanguageServer.cpp](../Source/NativeIDE/Private/FLanguageServer.cpp) — 언어 서버 프로세스의 수명과 파이프를 통한 JSON-RPC 메시지 교환을 관리합니다.
+- [Private/FLanguageServer.h](../Source/NativeIDE/Private/FLanguageServer.h) — 언어 서버 자식 프로세스와 LSP 메시지를 주고받는 연결을 선언합니다.
+- [Private/FSourceIntellisense.cpp](../Source/NativeIDE/Private/FSourceIntellisense.cpp) — Lua·HLSL 문서 변경을 언어 서버에 전달하고 진단과 자동 완성 응답을 편집기에 적용합니다.
+- [Private/FSourceIntellisense.h](../Source/NativeIDE/Private/FSourceIntellisense.h) — 텍스트 편집기에 자동 완성과 진단을 제공하는 인텔리센스를 선언합니다.
+- [Public/NativeIDE/FIDEContent.h](../Source/NativeIDE/Public/NativeIDE/FIDEContent.h) — 소스 파일 하나를 열어 편집하고 저장하는 소스 편집기 본문을 선언합니다.
+
+### Source/PhysicsRuntime
+
+- [Private/ClothingMeshUtils.cpp](../Source/PhysicsRuntime/Private/ClothingMeshUtils.cpp) — 렌더 메시와 천 메시 사이의 정점 대응을 만드는 함수를 구현합니다.
+- [Private/FBodyInstance.cpp](../Source/PhysicsRuntime/Private/FBodyInstance.cpp) — 컴포넌트 하나에 대응하는 PhysX 강체와 그 시뮬레이션 설정을 관리합니다.
+- [Private/FClothCollisionData.cpp](../Source/PhysicsRuntime/Private/FClothCollisionData.cpp) — 천이 부딪히는 구, 캡슐, 볼록 다면체 목록을 구현합니다.
+- [Private/FClothingSimulationNv.cpp](../Source/PhysicsRuntime/Private/FClothingSimulationNv.cpp) — NvCloth 솔버로 천 입자를 시뮬레이션하는 클래스를 구현합니다.
+- [Private/FClothingSystemRuntimeModuleNv.cpp](../Source/PhysicsRuntime/Private/FClothingSystemRuntimeModuleNv.cpp) — NvCloth 라이브러리 초기화와 CPU 팩토리의 수명을 관리합니다.
+- [Private/FClothPhysicalMeshData.cpp](../Source/PhysicsRuntime/Private/FClothPhysicalMeshData.cpp) — 천 시뮬레이션에 쓰는 입자와 삼각형 데이터를 구현합니다.
+- [Private/FClothSimulData.cpp](../Source/PhysicsRuntime/Private/FClothSimulData.cpp) — 천 하나의 시뮬레이션 결과를 구현합니다.
+- [Private/FConstraintInstance.cpp](../Source/PhysicsRuntime/Private/FConstraintInstance.cpp) — 두 바디를 PhysX 관절로 잇고 움직임 한계를 적용합니다.
+- [Private/FKAggregateGeom.cpp](../Source/PhysicsRuntime/Private/FKAggregateGeom.cpp) — 하나의 바디를 구성하는 단순 충돌 형상 묶음입니다.
+- [Private/FKBoxElem.cpp](../Source/PhysicsRuntime/Private/FKBoxElem.cpp) — 바디 셋업에 포함되는 상자 충돌 형상입니다.
+- [Private/FKConvexElem.cpp](../Source/PhysicsRuntime/Private/FKConvexElem.cpp) — 바디 셋업에 포함되는 볼록 다면체 충돌 형상입니다.
+- [Private/FKSphereElem.cpp](../Source/PhysicsRuntime/Private/FKSphereElem.cpp) — 바디 셋업에 포함되는 구 충돌 형상입니다.
+- [Private/FKSphylElem.cpp](../Source/PhysicsRuntime/Private/FKSphylElem.cpp) — 바디 셋업에 포함되는 캡슐 충돌 형상입니다.
+- [Private/FPhysicsRuntime.cpp](../Source/PhysicsRuntime/Private/FPhysicsRuntime.cpp) — 프로세스 전체에서 공유하는 PhysX SDK 객체의 수명을 관리합니다.
+- [Private/FPhysicsScene.cpp](../Source/PhysicsRuntime/Private/FPhysicsScene.cpp) — 월드 하나의 PhysX 장면과 시뮬레이션 결과를 관리합니다.
+- [Private/FPointWeightMap.cpp](../Source/PhysicsRuntime/Private/FPointWeightMap.cpp) — 천 입자마다 값 하나를 저장하는 가중치 맵을 구현합니다.
+- [Private/FRigidBodySimulation.cpp](../Source/PhysicsRuntime/Private/FRigidBodySimulation.cpp) — 피직스 에셋의 바디와 관절로 월드와 분리된 독립 물리 장면을 만들어 고정 스텝으로 시뮬레이션합니다.
+- [Private/FVehicleManager.cpp](../Source/PhysicsRuntime/Private/FVehicleManager.cpp) — 차량 입력을 적용하고 서스펜션 쿼리와 차량 업데이트를 실행합니다.
+- [Private/PhysicsConversion.cpp](../Source/PhysicsRuntime/Private/PhysicsConversion.cpp) — 엔진 수학 타입과 PhysX 수학 타입 사이의 변환을 제공합니다.
+- [Private/PhysicsStats.cpp](../Source/PhysicsRuntime/Private/PhysicsStats.cpp) — 물리 시뮬레이션 처리 시간과 바디·접촉 개수 통계를 정의합니다.
+- [Private/UBodySetup.cpp](../Source/PhysicsRuntime/Private/UBodySetup.cpp) — 하나의 바디를 이루는 충돌 형상을 보관하고 PhysX 형상으로 만듭니다.
+- [Private/UBodySetupCore.cpp](../Source/PhysicsRuntime/Private/UBodySetupCore.cpp) — 바디 셋업이 연결될 본을 식별하는 기반 클래스입니다.
+- [Private/UClothConfigNv.cpp](../Source/PhysicsRuntime/Private/UClothConfigNv.cpp) — NvCloth 천의 시뮬레이션 설정을 구현합니다.
+- [Private/UClothingAssetCommon.cpp](../Source/PhysicsRuntime/Private/UClothingAssetCommon.cpp) — 스켈레탈 메시의 섹션 하나를 천으로 시뮬레이션할 데이터를 담은 에셋을 구현합니다.
+- [Private/UPhysicalMaterial.cpp](../Source/PhysicsRuntime/Private/UPhysicalMaterial.cpp) — 충돌 형상에 적용할 마찰과 반발 계수를 관리합니다.
+- [Private/UPhysicsAsset.cpp](../Source/PhysicsRuntime/Private/UPhysicsAsset.cpp) — 물리 에셋에서 뼈 이름과 관절 이름으로 설정을 찾습니다.
+- [Private/UPhysicsConstraintTemplate.cpp](../Source/PhysicsRuntime/Private/UPhysicsConstraintTemplate.cpp) — Physics Asset에 저장하는 관절 하나의 기본 설정을 구성합니다.
+- [Public/PhysicsRuntime/ClothingMeshUtils.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/ClothingMeshUtils.h) — 렌더 메시와 천 메시 사이의 정점 대응을 만드는 함수를 선언합니다.
+- [Public/PhysicsRuntime/CollisionTypes.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/CollisionTypes.h) — 바디가 쿼리·시뮬레이션에 참여하는 방식과 다른 바디에 대한 응답, 그리고 이를 묶은 프리셋을 정의합니다.
+- [Public/PhysicsRuntime/FBodyInstance.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FBodyInstance.h) — 컴포넌트 하나에 대응하는 PhysX 강체와 그 시뮬레이션 설정을 관리합니다.
+- [Public/PhysicsRuntime/FClothCollisionData.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothCollisionData.h) — 천이 부딪히는 구, 캡슐, 볼록 다면체 목록을 선언합니다.
+- [Public/PhysicsRuntime/FClothingSimulationContextCommon.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothingSimulationContextCommon.h) — 천 시뮬레이션 한 프레임에 넘기는 입력을 선언합니다.
+- [Public/PhysicsRuntime/FClothingSimulationNv.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothingSimulationNv.h) — NvCloth 솔버로 천 입자를 시뮬레이션하는 클래스를 선언합니다.
+- [Public/PhysicsRuntime/FClothingSystemRuntimeModuleNv.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothingSystemRuntimeModuleNv.h) — NvCloth 라이브러리 초기화와 CPU 팩토리의 수명을 관리합니다.
+- [Public/PhysicsRuntime/FClothLODDataCommon.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothLODDataCommon.h) — 천 에셋의 상세 단계 하나에 쓰는 데이터를 선언합니다.
+- [Public/PhysicsRuntime/FClothPhysicalMeshData.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothPhysicalMeshData.h) — 천 시뮬레이션에 쓰는 입자와 삼각형 데이터를 선언합니다.
+- [Public/PhysicsRuntime/FClothSimulData.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothSimulData.h) — 천 하나의 시뮬레이션 결과를 선언합니다.
+- [Public/PhysicsRuntime/FClothVertBoneData.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FClothVertBoneData.h) — 천 입자 하나를 스키닝할 뼈 영향을 선언합니다.
+- [Public/PhysicsRuntime/FConstraintInstance.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FConstraintInstance.h) — 두 뼈를 잇는 관절의 위치, 축과 움직임 한계를 정의합니다.
+- [Public/PhysicsRuntime/FKAggregateGeom.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FKAggregateGeom.h) — 하나의 바디를 구성하는 단순 충돌 형상 묶음입니다.
+- [Public/PhysicsRuntime/FKBoxElem.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FKBoxElem.h) — 바디 셋업에 포함되는 상자 충돌 형상입니다.
+- [Public/PhysicsRuntime/FKConvexElem.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FKConvexElem.h) — 바디 셋업에 포함되는 볼록 다면체 충돌 형상입니다.
+- [Public/PhysicsRuntime/FKSphereElem.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FKSphereElem.h) — 바디 셋업에 포함되는 구 충돌 형상입니다.
+- [Public/PhysicsRuntime/FKSphylElem.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FKSphylElem.h) — 바디 셋업에 포함되는 캡슐 충돌 형상입니다.
+- [Public/PhysicsRuntime/FMeshToMeshVertData.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FMeshToMeshVertData.h) — 한 메시의 정점을 다른 메시의 삼각형 위에 붙이는 데이터를 선언합니다.
+- [Public/PhysicsRuntime/FPhysicsContact.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FPhysicsContact.h) — 한 시뮬레이션 스텝에서 새로 닿기 시작한 두 강체의 접촉 정보입니다.
+- [Public/PhysicsRuntime/FPhysicsRuntime.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FPhysicsRuntime.h) — 프로세스 전체에서 공유하는 PhysX SDK 객체의 수명을 관리합니다.
+- [Public/PhysicsRuntime/FPhysicsScene.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FPhysicsScene.h) — 월드 하나의 PhysX 장면과 시뮬레이션 결과를 관리합니다.
+- [Public/PhysicsRuntime/FPhysicsSettings.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FPhysicsSettings.h) — PhysX 런타임과 물리 장면이 따르는 조정 가능한 정책을 정의합니다.
+- [Public/PhysicsRuntime/FPhysXRelease.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FPhysXRelease.h) — PhysX 객체를 release()로 해제하는 std::unique_ptr 삭제자입니다.
+- [Public/PhysicsRuntime/FPointWeightMap.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FPointWeightMap.h) — 천 입자마다 값 하나를 저장하는 가중치 맵을 선언합니다.
+- [Public/PhysicsRuntime/FRigidBodySimulation.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FRigidBodySimulation.h) — 피직스 에셋의 바디와 관절로 월드와 분리된 독립 물리 장면을 만들어 고정 스텝으로 시뮬레이션합니다.
+- [Public/PhysicsRuntime/FVehicleManager.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/FVehicleManager.h) — 물리 장면의 차량 인스턴스와 서스펜션 쿼리를 관리합니다.
+- [Public/PhysicsRuntime/IClothingSimulation.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/IClothingSimulation.h) — 컴포넌트가 천 시뮬레이션을 다루는 인터페이스를 선언합니다.
+- [Public/PhysicsRuntime/PhysicsConversion.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/PhysicsConversion.h) — 엔진 수학 타입과 PhysX 수학 타입 사이의 변환을 제공합니다.
+- [Public/PhysicsRuntime/PhysicsStats.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/PhysicsStats.h) — 물리 시뮬레이션 처리 시간과 바디·접촉 개수를 측정하는 통계 항목을 선언합니다.
+- [Public/PhysicsRuntime/UBodySetup.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UBodySetup.h) — 하나의 바디를 이루는 충돌 형상을 보관하고 PhysX 형상으로 만듭니다.
+- [Public/PhysicsRuntime/UBodySetupCore.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UBodySetupCore.h) — 바디 셋업이 연결될 본을 식별하는 기반 클래스입니다.
+- [Public/PhysicsRuntime/UClothConfigNv.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UClothConfigNv.h) — NvCloth 천의 세기, 감쇠, 관성, 충돌 같은 시뮬레이션 설정을 선언합니다.
+- [Public/PhysicsRuntime/UClothingAssetCommon.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UClothingAssetCommon.h) — 스켈레탈 메시의 섹션 하나를 천으로 시뮬레이션할 데이터를 담은 에셋을 선언합니다.
+- [Public/PhysicsRuntime/UPhysicalMaterial.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UPhysicalMaterial.h) — 충돌 형상에 적용할 마찰과 반발 계수를 정의합니다.
+- [Public/PhysicsRuntime/UPhysicsAsset.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UPhysicsAsset.h) — 스켈레탈 메시의 뼈별 충돌 모양과 관절을 묶은 물리 에셋을 정의합니다.
+- [Public/PhysicsRuntime/UPhysicsConstraintTemplate.h](../Source/PhysicsRuntime/Public/PhysicsRuntime/UPhysicsConstraintTemplate.h) — Physics Asset에 저장하는 관절 하나의 기본 설정을 정의합니다.
+
+### Source/Platform
+
+- [Private/FMouseCapture.cpp](../Source/Platform/Private/FMouseCapture.cpp) — Win32 마우스 캡처·커서 제한·숨김과 상대 입력의 등록 및 복원을 관리합니다.
+- [Private/FMouseCapture.h](../Source/Platform/Private/FMouseCapture.h) — Win32 마우스 캡처·커서 제한·숨김과 상대 입력의 등록 및 복원을 관리합니다.
+- [Private/FSplashCanvas.cpp](../Source/Platform/Private/FSplashCanvas.cpp) — 스플래시의 픽셀 배경·브랜드 이미지·텍스트 합성을 구현합니다.
+- [Private/FSplashCanvas.h](../Source/Platform/Private/FSplashCanvas.h) — 스플래시 창의 히어로 배경, 로고, 하단 상태 글자를 DIB 프레임에 그립니다.
+- [Private/SplashWindow.cpp](../Source/Platform/Private/SplashWindow.cpp) — 로딩 진행·애니메이션용 Win32 스플래시 창을 관리합니다.
+- [Private/Window.cpp](../Source/Platform/Private/Window.cpp) — Win32 창과 메시지 루프를 관리합니다.
+- [Public/Platform/SplashWindow.h](../Source/Platform/Public/Platform/SplashWindow.h) — 프로젝트를 여는 동안 별도 스레드에서 갱신되는 스플래시 창을 표시합니다.
+- [Public/Platform/Window.h](../Source/Platform/Public/Platform/Window.h) — Win32 창과 메시지 루프를 관리합니다.
+- [Public/Platform/WindowResources.h](../Source/Platform/Public/Platform/WindowResources.h) — Win32 실행 파일에 포함한 공통 창 아이콘의 리소스 식별자를 정의합니다.
+
+### Source/Programs
+
+- [NogHeaderTool/CodeGenerator.cpp](../Source/Programs/NogHeaderTool/CodeGenerator.cpp) — 리플렉션 생성 헤더와 모듈 등록 코드를 구성합니다.
+- [NogHeaderTool/CodeGenerator.h](../Source/Programs/NogHeaderTool/CodeGenerator.h) — 파싱한 헤더로 generated.h와 모듈 리플렉션 등록 코드을 만듭니다.
+- [NogHeaderTool/HeaderParser.cpp](../Source/Programs/NogHeaderTool/HeaderParser.cpp) — 리플렉션 표시를 파싱하고 선언·포함 순서 규칙을 검사합니다.
+- [NogHeaderTool/HeaderParser.h](../Source/Programs/NogHeaderTool/HeaderParser.h) — UCLASS, USTRUCT, UENUM, UPROPERTY와 GENERATED_BODY를 읽는 헤더 파서입니다.
+- [NogHeaderTool/Main.cpp](../Source/Programs/NogHeaderTool/Main.cpp) — NogHeaderTool의 소스 탐색·모듈 코드 생성·진단 출력을 실행합니다.
+- [NogHeaderTool/SourceText.cpp](../Source/Programs/NogHeaderTool/SourceText.cpp) — 원문 위치를 보존하는 마스크·토큰과 헤더 툴 진단을 구현합니다.
+- [NogHeaderTool/SourceText.h](../Source/Programs/NogHeaderTool/SourceText.h) — 헤더 툴이 읽는 소스 텍스트, 마스크와 토큰입니다.
+
+### Source/RenderCore
+
+- [Private/EShaderStage.cpp](../Source/RenderCore/Private/EShaderStage.cpp) — 셰이더 단계 플래그를 결합하고 검사합니다.
+- [Private/FGpuBuffer.cpp](../Source/RenderCore/Private/FGpuBuffer.cpp) — 모든 Direct3D 11 버퍼가 공유하는 생성, 용량 관리와 업로드 절차를 선언합니다.
+- [Private/IRendererModule.cpp](../Source/RenderCore/Private/IRendererModule.cpp) — 엔진과 에디터가 사용하는 렌더러의 수명 및 프레임 제출 인터페이스입니다.
+- [Private/Shader/FShaderCache.cpp](../Source/RenderCore/Private/Shader/FShaderCache.cpp) — 컴파일된 셰이더의 디스크 캐시와 의존성 유효성 검사에 대한 구현입니다.
+- [Private/Shader/FShaderCompiler.cpp](../Source/RenderCore/Private/Shader/FShaderCompiler.cpp) — HLSL 컴파일과 진단 및 include 의존성 수집에 대한 구현입니다.
+- [Private/Shader/FShaderDescription.cpp](../Source/RenderCore/Private/Shader/FShaderDescription.cpp) — 셰이더 경로·진입점·매크로 정규화와 캐시 키 생성에 대한 구현입니다.
+- [Private/Shader/FShaderFile.cpp](../Source/RenderCore/Private/Shader/FShaderFile.cpp) — 셰이더 경로·파일 의존성·해시와 캐시 데이터 입출력에 대한 구현입니다.
+- [Private/Shader/FShaderFile.h](../Source/RenderCore/Private/Shader/FShaderFile.h) — 셰이더 경로·파일 의존성·해시와 캐시 데이터 입출력에 대한 선언입니다.
+- [Private/Shader/FShaderIncludeHandler.cpp](../Source/RenderCore/Private/Shader/FShaderIncludeHandler.cpp) — 셰이더 include 탐색과 열린 파일 및 의존성 추적에 대한 구현입니다.
+- [Private/Shader/FShaderIncludeHandler.h](../Source/RenderCore/Private/Shader/FShaderIncludeHandler.h) — 셰이더 include 탐색과 열린 파일 및 의존성 추적에 대한 선언입니다.
+- [Private/Shader/FShaderManager.cpp](../Source/RenderCore/Private/Shader/FShaderManager.cpp) — 셰이더 캐시 로드와 변경 감지 및 재컴파일에 대한 구현입니다.
+- [Private/Shader/UShader.cpp](../Source/RenderCore/Private/Shader/UShader.cpp) — 셰이더 설명과 공유 컴파일 결과 및 갱신 세대 관리에 대한 구현입니다.
+- [Public/RenderCore/EBufferUpdate.h](../Source/RenderCore/Public/RenderCore/EBufferUpdate.h) — GPU 버퍼의 CPU 갱신 방식을 선언합니다.
+- [Public/RenderCore/EShaderStage.h](../Source/RenderCore/Public/RenderCore/EShaderStage.h) — 자원을 바인딩할 셰이더 단계 플래그와 비트 연산을 선언합니다.
+- [Public/RenderCore/FGpuBuffer.h](../Source/RenderCore/Public/RenderCore/FGpuBuffer.h) — 모든 Direct3D 11 버퍼가 공유하는 생성, 용량 관리와 업로드 절차를 선언합니다.
+- [Public/RenderCore/FRenderStats.h](../Source/RenderCore/Public/RenderCore/FRenderStats.h) — 프레임 드로 호출, 가시 프리미티브, 변환 업로드와 GPU 메모리 통계입니다.
+- [Public/RenderCore/FShadowAtlasView.h](../Source/RenderCore/Public/RenderCore/FShadowAtlasView.h) — 그림자 아틀라스의 미리보기·깊이 텍스처와 타일 정보를 전달합니다.
+- [Public/RenderCore/FShadowSettings.h](../Source/RenderCore/Public/RenderCore/FShadowSettings.h) — 콘솔에서 조절하는 그림자 렌더링 옵션을 정의합니다.
+- [Public/RenderCore/IRendererModule.h](../Source/RenderCore/Public/RenderCore/IRendererModule.h) — 엔진과 에디터가 사용하는 렌더러의 수명 및 프레임 제출 인터페이스입니다.
+- [Public/RenderCore/Shader/FShaderCache.h](../Source/RenderCore/Public/RenderCore/Shader/FShaderCache.h) — 컴파일된 셰이더의 디스크 캐시와 의존성 유효성 검사에 대한 선언입니다.
+- [Public/RenderCore/Shader/FShaderCompilation.h](../Source/RenderCore/Public/RenderCore/Shader/FShaderCompilation.h) — 컴파일된 셰이더 바이트코드와 소스 파일 의존성에 대한 선언입니다.
+- [Public/RenderCore/Shader/FShaderCompiler.h](../Source/RenderCore/Public/RenderCore/Shader/FShaderCompiler.h) — HLSL 컴파일과 진단 및 include 의존성 수집에 대한 선언입니다.
+- [Public/RenderCore/Shader/FShaderDescription.h](../Source/RenderCore/Public/RenderCore/Shader/FShaderDescription.h) — 셰이더 경로·진입점·매크로 정규화와 캐시 키 생성에 대한 선언입니다.
+- [Public/RenderCore/Shader/FShaderManager.h](../Source/RenderCore/Public/RenderCore/Shader/FShaderManager.h) — 셰이더 캐시 로드와 변경 감지 및 재컴파일에 대한 선언입니다.
+- [Public/RenderCore/Shader/UShader.h](../Source/RenderCore/Public/RenderCore/Shader/UShader.h) — 셰이더 설명과 공유 컴파일 결과 및 갱신 세대 관리에 대한 선언입니다.
+- [Public/RenderCore/TConstantBuffer.h](../Source/RenderCore/Public/RenderCore/TConstantBuffer.h) — T 하나를 담는 셰이더 상수 버퍼를 정의합니다.
+- [Public/RenderCore/TIndexBuffer.h](../Source/RenderCore/Public/RenderCore/TIndexBuffer.h) — 입력 조립 단계가 읽는 인덱스 버퍼를 정의합니다.
+- [Public/RenderCore/TInstanceBuffer.h](../Source/RenderCore/Public/RenderCore/TInstanceBuffer.h) — 인스턴스별 데이터를 담는 정점 버퍼를 정의합니다.
+- [Public/RenderCore/TRWStructuredBuffer.h](../Source/RenderCore/Public/RenderCore/TRWStructuredBuffer.h) — GPU가 쓰고 읽는 구조화 버퍼를 정의합니다.
+- [Public/RenderCore/TStructuredBuffer.h](../Source/RenderCore/Public/RenderCore/TStructuredBuffer.h) — 셰이더가 읽는 구조화 버퍼를 정의합니다.
+- [Public/RenderCore/TVertexBuffer.h](../Source/RenderCore/Public/RenderCore/TVertexBuffer.h) — 입력 조립 단계가 읽는 정점 버퍼를 정의합니다.
+
+### Source/Renderer
+
+- [Private/EMeshPass.h](../Source/Renderer/Private/EMeshPass.h) — 메시 패스의 종류를 정의합니다.
+- [Private/FClothConstants.h](../Source/Renderer/Private/FClothConstants.h) — 천 섹션을 그릴 때 정점 셰이더에 넘기는 상수와 입자 배치를 선언합니다.
+- [Private/FDecalPass.cpp](../Source/Renderer/Private/FDecalPass.cpp) — 깊이로 복원한 표면에 데칼을 투영하고 GBuffer의 색상·노멀을 갱신합니다.
+- [Private/FDecalPass.h](../Source/Renderer/Private/FDecalPass.h) — 깊이로 복원한 표면에 데칼을 투영하고 GBuffer의 색상·노멀을 갱신합니다.
+- [Private/FDeferredLightingPass.cpp](../Source/Renderer/Private/FDeferredLightingPass.cpp) — GBuffer를 읽어 조명 결과 또는 선택한 버퍼 시각화를 출력합니다.
+- [Private/FDeferredLightingPass.h](../Source/Renderer/Private/FDeferredLightingPass.h) — GBuffer를 읽어 조명 결과 또는 선택한 버퍼 시각화를 출력합니다.
+- [Private/FEditorMeshConstants.h](../Source/Renderer/Private/FEditorMeshConstants.h) — 편집기 메시 셰이더에 전달하는 월드 행렬과 색상에 대한 선언입니다.
+- [Private/FFontAtlas.cpp](../Source/Renderer/Private/FFontAtlas.cpp) — MSDF 폰트 메트릭을 읽어 UTF-8 텍스트를 글리프 정점으로 변환합니다.
+- [Private/FFontAtlas.h](../Source/Renderer/Private/FFontAtlas.h) — MSDF 폰트 메트릭을 읽어 UTF-8 텍스트를 글리프 정점으로 변환합니다.
+- [Private/FGameUIRenderer.cpp](../Source/Renderer/Private/FGameUIRenderer.cpp) — 위젯의 사각형·이미지·텍스트 그리기 명령을 D3D11 뷰포트 출력으로 변환합니다.
+- [Private/FGameUIRenderer.h](../Source/Renderer/Private/FGameUIRenderer.h) — 위젯의 사각형·이미지·텍스트 그리기 명령을 D3D11 뷰포트 출력으로 변환합니다.
+- [Private/FGpuLight.h](../Source/Renderer/Private/FGpuLight.h) — 위치·방향·색상·감쇠·그림자를 GPU에 전달하는 float4 묶음입니다.
+- [Private/FGridResources.cpp](../Source/Renderer/Private/FGridResources.cpp) — 에디터 그리드를 픽셀 셰이더로 그리는 패스의 자원입니다.
+- [Private/FGridResources.h](../Source/Renderer/Private/FGridResources.h) — 에디터 그리드를 픽셀 셰이더로 그리는 패스의 자원입니다.
+- [Private/FLandscapeRenderSystem.cpp](../Source/Renderer/Private/FLandscapeRenderSystem.cpp) — 현재 뷰에서 사용할 지형 타일과 경계 LOD를 계산하고 그림자 캐시 개정을 갱신합니다.
+- [Private/FLandscapeRenderSystem.h](../Source/Renderer/Private/FLandscapeRenderSystem.h) — 현재 뷰에서 사용할 지형 타일과 경계 LOD를 계산하고 그림자 캐시 개정을 갱신합니다.
+- [Private/FLandscapeViewLods.h](../Source/Renderer/Private/FLandscapeViewLods.h) — 하나의 뷰에서 표면·그림자 패스가 공유하는 타일별 지형 LOD 결과를 담습니다.
+- [Private/FLightingResources.cpp](../Source/Renderer/Private/FLightingResources.cpp) — 타일별 광원 목록과 조명 상수를 GPU에 업로드하고 바인딩합니다.
+- [Private/FLightingResources.h](../Source/Renderer/Private/FLightingResources.h) — 타일별 광원 목록과 조명 상수를 GPU에 업로드하고 바인딩합니다.
+- [Private/FLineVertex.cpp](../Source/Renderer/Private/FLineVertex.cpp) — 픽셀 두께를 가진 선분의 GPU 인스턴스 형식을 정의합니다.
+- [Private/FMaterialPipeline.cpp](../Source/Renderer/Private/FMaterialPipeline.cpp) — 머티리얼 셰이더와 양면 정책별 GPU 파이프라인을 관리합니다.
+- [Private/FMaterialPipeline.h](../Source/Renderer/Private/FMaterialPipeline.h) — 머티리얼 셰이더와 양면 정책별 GPU 파이프라인을 관리합니다.
+- [Private/FMeshDrawCommand.cpp](../Source/Renderer/Private/FMeshDrawCommand.cpp) — 메시 패스가 정렬·제출하는 파이프라인·머티리얼·메시 드로 묶음을 정의합니다.
+- [Private/FMeshDrawCommand.h](../Source/Renderer/Private/FMeshDrawCommand.h) — 메시 패스가 정렬·제출하는 파이프라인·머티리얼·메시 드로 묶음을 정의합니다.
+- [Private/FMeshPass.cpp](../Source/Renderer/Private/FMeshPass.cpp) — 장면 프리미티브를 선별해 정렬된 메시 드로 목록을 만드는 메시 패스의 기반 클래스입니다.
+- [Private/FMeshPass.h](../Source/Renderer/Private/FMeshPass.h) — 장면 프리미티브를 선별해 정렬된 메시 드로 목록을 만드는 메시 패스의 기반 클래스입니다.
+- [Private/FMeshPassParameters.h](../Source/Renderer/Private/FMeshPassParameters.h) — 메시 패스를 한 번 그릴 때마다 달라지는 출력 타깃과 뷰 투영을 정의합니다.
+- [Private/FObjectConstants.h](../Source/Renderer/Private/FObjectConstants.h) — 객체별 월드 행렬, 역행렬과 UV 변환을 전달하는 GPU 상수 버퍼 레이아웃입니다.
+- [Private/FOpaqueMeshPass.cpp](../Source/Renderer/Private/FOpaqueMeshPass.cpp) — 보이는 메시의 표면과 깊이를 G-buffer에 기록하는 메시 패스입니다.
+- [Private/FOpaqueMeshPass.h](../Source/Renderer/Private/FOpaqueMeshPass.h) — 보이는 메시의 표면과 깊이를 G-buffer에 기록하는 메시 패스입니다.
+- [Private/FParticleRenderer.cpp](../Source/Renderer/Private/FParticleRenderer.cpp) — 스프라이트·메시·트레일 파티클의 렌더 데이터와 정렬 순서를 GPU 드로로 변환합니다.
+- [Private/FParticleRenderer.h](../Source/Renderer/Private/FParticleRenderer.h) — 스프라이트 파티클 묶음을 카메라를 향한 인스턴스 사각형으로 그립니다.
+- [Private/FPassTarget.h](../Source/Renderer/Private/FPassTarget.h) — 패스가 그릴 색상·깊이 뷰와 래스터 영역을 정의합니다.
+- [Private/FPostProcessConstants.h](../Source/Renderer/Private/FPostProcessConstants.h) — 월드 위치 복원·높이 안개·깊이 시각화·FXAA에 사용하는 GPU 상수입니다.
+- [Private/FPostProcessResources.cpp](../Source/Renderer/Private/FPostProcessResources.cpp) — 높이 안개, 피사계 심도, FXAA와 깊이 시각화를 순서대로 처리합니다.
+- [Private/FPostProcessResources.h](../Source/Renderer/Private/FPostProcessResources.h) — 높이 안개, 피사계 심도, FXAA와 깊이 시각화에 필요한 후처리 자원을 관리합니다.
+- [Private/FScene.cpp](../Source/Renderer/Private/FScene.cpp) — 프리미티브 프록시와 객체 상수 버퍼를 소유하는 Direct3D 11 렌더 장면입니다.
+- [Private/FScene.h](../Source/Renderer/Private/FScene.h) — 프리미티브 프록시와 객체 상수 버퍼를 소유하는 Direct3D 11 렌더 장면입니다.
+- [Private/FScenePrimitive.h](../Source/Renderer/Private/FScenePrimitive.h) — 렌더 장면의 프리미티브 프록시와 GPU 객체 상수 버퍼입니다.
+- [Private/FShaderInstance.cpp](../Source/Renderer/Private/FShaderInstance.cpp) — 공유 코드에서 패스·인스턴싱·스키닝 변형의 D3D11 셰이더 자원을 관리합니다.
+- [Private/FShaderInstance.h](../Source/Renderer/Private/FShaderInstance.h) — 공유 코드에서 패스·인스턴싱·스키닝 변형의 D3D11 셰이더 자원을 관리합니다.
+- [Private/FShadowAtlasAllocator.cpp](../Source/Renderer/Private/FShadowAtlasAllocator.cpp) — 정사각형 영역을 사분할하여 그림자 아틀라스의 공간을 할당합니다.
+- [Private/FShadowAtlasAllocator.h](../Source/Renderer/Private/FShadowAtlasAllocator.h) — 정사각형 영역을 사분할하여 그림자 아틀라스의 공간을 할당합니다.
+- [Private/FShadowDepthPass.cpp](../Source/Renderer/Private/FShadowDepthPass.cpp) — 그림자를 드리우는 메시를 깊이 전용 파이프라인으로 아틀라스 타일에 기록하는 메시 패스입니다.
+- [Private/FShadowDepthPass.h](../Source/Renderer/Private/FShadowDepthPass.h) — 그림자를 드리우는 메시를 깊이 전용 파이프라인으로 아틀라스 타일에 기록하는 메시 패스입니다.
+- [Private/FShadowResources.cpp](../Source/Renderer/Private/FShadowResources.cpp) — 광원별 그림자 맵의 아틀라스 할당·행렬과 셰이더·미리보기 자원을 관리합니다.
+- [Private/FShadowResources.h](../Source/Renderer/Private/FShadowResources.h) — 광원별 그림자 맵의 아틀라스 할당·행렬과 셰이더·미리보기 자원을 관리합니다.
+- [Private/FShadowTileCache.cpp](../Source/Renderer/Private/FShadowTileCache.cpp) — 그림자 아틀라스 타일의 깊이를 다시 그릴지 판단하는 캐시의 키와 스탬프를 정의합니다.
+- [Private/FShadowTileCache.h](../Source/Renderer/Private/FShadowTileCache.h) — 그림자 아틀라스 타일의 깊이를 다시 그릴지 판단하는 캐시의 키와 스탬프를 정의합니다.
+- [Private/FSkyResources.cpp](../Source/Renderer/Private/FSkyResources.cpp) — 등장방형 파노라마를 전체 화면 삼각형으로 그리는 기본 하늘 패스의 자원입니다.
+- [Private/FSkyResources.h](../Source/Renderer/Private/FSkyResources.h) — 등장방형 파노라마를 전체 화면 삼각형으로 그리는 기본 하늘 패스의 자원입니다.
+- [Private/FSpriteRenderer.cpp](../Source/Renderer/Private/FSpriteRenderer.cpp) — 텍스처 스프라이트와 기본 애니메이션 아틀라스의 GPU 자원을 관리합니다.
+- [Private/FSpriteRenderer.h](../Source/Renderer/Private/FSpriteRenderer.h) — 텍스처 스프라이트와 기본 애니메이션 아틀라스의 GPU 자원을 관리합니다.
+- [Private/FTextRenderer.cpp](../Source/Renderer/Private/FTextRenderer.cpp) — 텍스트 배치, 정점 업로드와 거리 필드 렌더링을 구현합니다.
+- [Private/FTextRenderer.h](../Source/Renderer/Private/FTextRenderer.h) — 폰트 아틀라스와 동적 정점 버퍼를 사용하는 텍스트 렌더러를 선언합니다.
+- [Private/FTileLightCulling.cpp](../Source/Renderer/Private/FTileLightCulling.cpp) — 화면 타일별 광원 목록을 GPU에서 계산하고 렌더 단계에 연결합니다.
+- [Private/FTileLightCulling.h](../Source/Renderer/Private/FTileLightCulling.h) — 화면 타일별 광원 목록을 GPU에서 계산하고 렌더 단계에 연결합니다.
+- [Private/FTranslucencyMeshPass.cpp](../Source/Renderer/Private/FTranslucencyMeshPass.cpp) — 반투명 메시·스프라이트·텍스트를 정렬하고 반투명 패스로 그립니다.
+- [Private/FTranslucencyMeshPass.h](../Source/Renderer/Private/FTranslucencyMeshPass.h) — 반투명 메시·스프라이트·텍스트를 정렬하고 반투명 패스로 그립니다.
+- [Private/FVertexFactory.cpp](../Source/Renderer/Private/FVertexFactory.cpp) — 메시·스킨·지형별 정점 입력과 셰이더 변형을 렌더 패스에 연결합니다.
+- [Private/FVertexFactory.h](../Source/Renderer/Private/FVertexFactory.h) — 정점 팩토리별 셰이더 선택과 GPU 자원 연결 인터페이스를 선언합니다.
+- [Private/GBuffer.h](../Source/Renderer/Private/GBuffer.h) — 표면 속성 첨부와 스텐실 분류 비트를 정의합니다.
+- [Private/MaterialGraph/MaterialGraphShader.cpp](../Source/Renderer/Private/MaterialGraph/MaterialGraphShader.cpp) — 머티리얼 그래프 표현식을 HLSL로 생성하고 컴파일 오류를 원본 노드로 역추적합니다.
+- [Private/MaterialGraph/MaterialGraphShader.h](../Source/Renderer/Private/MaterialGraph/MaterialGraphShader.h) — 머티리얼 그래프 표현식을 HLSL로 생성하고 컴파일 오류를 원본 노드로 역추적합니다.
+- [Private/Renderer.cpp](../Source/Renderer/Private/Renderer.cpp) — Direct3D 11 렌더러와 프레임 제출을 제공합니다.
+- [Private/RendererStats.cpp](../Source/Renderer/Private/RendererStats.cpp) — 렌더링과 그림자 패스의 드로·바인딩·메모리 통계 항목입니다.
+- [Private/RendererStats.h](../Source/Renderer/Private/RendererStats.h) — 렌더링과 그림자 패스의 드로·바인딩·메모리 통계 항목입니다.
+- [Private/RenderTarget.cpp](../Source/Renderer/Private/RenderTarget.cpp) — Direct3D 11 오프스크린 렌더 타깃을 구현합니다.
+- [Private/RenderTarget.h](../Source/Renderer/Private/RenderTarget.h) — Direct3D 11 오프스크린 렌더 타깃을 구현합니다.
+- [Public/Renderer/FLineVertex.h](../Source/Renderer/Public/Renderer/FLineVertex.h) — 픽셀 두께를 가진 선분의 GPU 인스턴스 형식을 정의합니다.
+- [Public/Renderer/Renderer.h](../Source/Renderer/Public/Renderer/Renderer.h) — Direct3D 11 렌더러와 프레임 제출을 제공합니다.
+
+### Source/Script
+
+- [Private/FLuaCompiler.cpp](../Source/Script/Private/FLuaCompiler.cpp) — 편집 중인 Lua 소스가 실행 없이 파싱되는지 검사하고 오류 위치를 전달합니다.
+- [Private/FLuaVM.cpp](../Source/Script/Private/FLuaVM.cpp) — Lua VM을 구성하고 청크별 실행 환경과 콜백을 준비합니다.
+- [Private/Lua/Bootstrap.lua](../Source/Script/Private/Lua/Bootstrap.lua) — 스크립트 인스턴스가 사용할 코루틴 작업과 생명주기 콜백 수집 함수를 정의합니다.
+- [Public/Script/FLuaCompiler.h](../Source/Script/Public/Script/FLuaCompiler.h) — Lua 소스를 검증하고 컴파일하는 진입점을 선언합니다.
+- [Public/Script/FLuaVM.h](../Source/Script/Public/Script/FLuaVM.h) — Lua 가상 머신, 콜백 타입과 스크립트 실행 객체를 선언합니다.
+
+### Source/Serialization
+
+- [Private/JsonArchive.cpp](../Source/Serialization/Private/JsonArchive.cpp) — RapidJSON을 사용하는 파일 및 값 직렬화를 제공합니다.
+- [Private/MemoryArchive.cpp](../Source/Serialization/Private/MemoryArchive.cpp) — 바이트 배열을 순차적으로 읽고 쓰는 바이너리 아카이브에 대한 구현입니다.
+- [Public/Serialization/JsonArchive.h](../Source/Serialization/Public/Serialization/JsonArchive.h) — RapidJSON을 사용하는 파일 및 값 직렬화를 제공합니다.
+- [Public/Serialization/MemoryArchive.h](../Source/Serialization/Public/Serialization/MemoryArchive.h) — 바이트 배열을 순차적으로 읽고 쓰는 바이너리 아카이브에 대한 선언입니다.
+
+### Source/TGL
+
+- [Private/Canvas.cpp](../Source/TGL/Private/Canvas.cpp) — 논리 노드와 핀, 전이 경로 및 입력 이벤트를 imgui-node-editor에 연결합니다.
+- [Private/Graph.cpp](../Source/TGL/Private/Graph.cpp) — 그래프 조회, 문서 스냅샷, 경로 탐색 및 공용 스키마를 구현합니다.
+- [Private/GraphEditor.cpp](../Source/TGL/Private/GraphEditor.cpp) — 그래프 뷰를 공용 캔버스에 표시하고 편집 제스처를 도메인 요청으로 전달합니다.
+- [Private/NodeBuilder.cpp](../Source/TGL/Private/NodeBuilder.cpp) — 노드 하나를 헤더 → 핀 행 → 본문 순서로 그립니다.
+- [Public/TGL/Canvas.h](../Source/TGL/Public/TGL/Canvas.h) — imgui-node-editor를 감싼 TGL 캔버스, 스타일 및 편집 제스처 API를 정의합니다.
+- [Public/TGL/Graph.h](../Source/TGL/Public/TGL/Graph.h) — 그래프 문서, 연결 규칙, 편집 요청의 공용 계약을 정의합니다.
+- [Public/TGL/GraphEditor.h](../Source/TGL/Public/TGL/GraphEditor.h) — 그래프 문서를 그리고 도메인 편집 요청을 전달하는 공용 편집기를 정의합니다.
+- [Public/TGL/NodeBuilder.h](../Source/TGL/Public/TGL/NodeBuilder.h) — 공통 머리글, 핀, 속성 행으로 그래프 노드를 그립니다.
+
+### Source/Viewer
+
+- [Private/FAnimationViewerContent.cpp](../Source/Viewer/Private/FAnimationViewerContent.cpp) — 미리보기 월드에서 스켈레탈 메시와 단일 시퀀스를 재생하는 뷰어 콘텐츠입니다.
+- [Private/FAssetViewer.cpp](../Source/Viewer/Private/FAssetViewer.cpp) — 에셋별 콘텐츠의 카메라, 렌더 타깃, Fit과 이미지 캡처를 공통으로 관리합니다.
+- [Private/FBonePreview.cpp](../Source/Viewer/Private/FBonePreview.cpp) — 스켈레톤의 본·관절 표시와 선택에 사용할 도형을 생성합니다.
+- [Private/FFlyCameraController.cpp](../Source/Viewer/Private/FFlyCameraController.cpp) — 뷰어 카메라를 우클릭 + WASD/QE로 자유롭게 날아다니게 하는 입력 처리를 구현합니다.
+- [Private/FMeshViewerContent.cpp](../Source/Viewer/Private/FMeshViewerContent.cpp) — 메시·재질·스켈레톤의 미리보기 장면과 텍스처의 직접 표시를 제공합니다.
+- [Private/FPreviewScene.cpp](../Source/Viewer/Private/FPreviewScene.cpp) — 메인 장면과 독립된 EditorPreview 월드와 렌더 장면의 수명을 소유합니다.
+- [Private/FViewerCamera.cpp](../Source/Viewer/Private/FViewerCamera.cpp) — 에셋 경계를 기준으로 Fit, 회전, 이동과 확대를 수행하는 궤도 카메라입니다.
+- [Private/FViewerCapture.cpp](../Source/Viewer/Private/FViewerCapture.cpp) — 뷰어 렌더 타깃과 독립된 최종 컬러 텍스처의 수명을 소유합니다.
+- [Private/FViewerTypes.cpp](../Source/Viewer/Private/FViewerTypes.cpp) — 뷰어 촬영의 준비 결과와 재현 가능한 촬영 상태를 정의합니다.
+- [Private/IViewerContent.cpp](../Source/Viewer/Private/IViewerContent.cpp) — 에셋별 준비, 갱신, 경계, 장면과 촬영 상태를 공통 뷰어에 제공하는 인터페이스입니다.
+- [Public/Viewer/FAnimationViewerContent.h](../Source/Viewer/Public/Viewer/FAnimationViewerContent.h) — 미리보기 월드에서 스켈레탈 메시와 단일 시퀀스를 재생하는 뷰어 콘텐츠입니다.
+- [Public/Viewer/FAssetViewer.h](../Source/Viewer/Public/Viewer/FAssetViewer.h) — 에셋별 콘텐츠의 카메라, 렌더 타깃, Fit과 이미지 캡처를 공통으로 관리합니다.
+- [Public/Viewer/FBonePreview.h](../Source/Viewer/Public/Viewer/FBonePreview.h) — 스켈레톤의 본·관절 표시와 선택에 사용할 도형을 생성합니다.
+- [Public/Viewer/FFlyCameraController.h](../Source/Viewer/Public/Viewer/FFlyCameraController.h) — 뷰어 카메라를 우클릭 + WASD/QE로 자유롭게 날아다니게 하는 입력 처리를 정의합니다.
+- [Public/Viewer/FMeshViewerContent.h](../Source/Viewer/Public/Viewer/FMeshViewerContent.h) — 메시·재질·스켈레톤의 미리보기 장면과 텍스처의 직접 표시를 제공합니다.
+- [Public/Viewer/FPreviewScene.h](../Source/Viewer/Public/Viewer/FPreviewScene.h) — 메인 장면과 독립된 EditorPreview 월드와 렌더 장면의 수명을 소유합니다.
+- [Public/Viewer/FViewerCamera.h](../Source/Viewer/Public/Viewer/FViewerCamera.h) — 에셋 경계를 기준으로 Fit, 회전, 이동과 확대를 수행하는 궤도 카메라입니다.
+- [Public/Viewer/FViewerCapture.h](../Source/Viewer/Public/Viewer/FViewerCapture.h) — 뷰어 렌더 타깃과 독립된 최종 컬러 텍스처의 수명을 소유합니다.
+- [Public/Viewer/FViewerTypes.h](../Source/Viewer/Public/Viewer/FViewerTypes.h) — 뷰어 촬영의 준비 결과와 재현 가능한 촬영 상태를 정의합니다.
+- [Public/Viewer/IViewerContent.h](../Source/Viewer/Public/Viewer/IViewerContent.h) — 에셋별 준비, 갱신, 경계, 장면과 촬영 상태를 공통 뷰어에 제공하는 인터페이스입니다.
+
+## Engine
+
+### Engine/Content
+
+- [Editor/Icon/DecalActor_64x.png](../Engine/Content/Editor/Icon/DecalActor_64x.png)
+- [Editor/Icon/DirectionalLight_64x.png](../Engine/Content/Editor/Icon/DirectionalLight_64x.png)
+- [Editor/Icon/Emitter_16x.png](../Engine/Content/Editor/Icon/Emitter_16x.png)
+- [Editor/Icon/Emitter_64x.png](../Engine/Content/Editor/Icon/Emitter_64x.png)
+- [Editor/Icon/EmptyActor.png](../Engine/Content/Editor/Icon/EmptyActor.png)
+- [Editor/Icon/EmptyActor_64x.png](../Engine/Content/Editor/Icon/EmptyActor_64x.png)
+- [Editor/Icon/ExponentialHeightFog_64x.png](../Engine/Content/Editor/Icon/ExponentialHeightFog_64x.png)
+- [Editor/Icon/LevelSequenceActor_64x.png](../Engine/Content/Editor/Icon/LevelSequenceActor_64x.png)
+- [Editor/Icon/Pawn_16x.png](../Engine/Content/Editor/Icon/Pawn_16x.png)
+- [Editor/Icon/Pawn_64x.png](../Engine/Content/Editor/Icon/Pawn_64x.png)
+- [Editor/Icon/PointLight_64x.png](../Engine/Content/Editor/Icon/PointLight_64x.png)
+- [Editor/Icon/S_DecalActorIcon.png](../Engine/Content/Editor/Icon/S_DecalActorIcon.png)
+- [Editor/Icon/S_Emitter.png](../Engine/Content/Editor/Icon/S_Emitter.png)
+- [Editor/Icon/S_LevelSequence.png](../Engine/Content/Editor/Icon/S_LevelSequence.png)
+- [Editor/Icon/S_Pawn.png](../Engine/Content/Editor/Icon/S_Pawn.png)
+- [Editor/Icon/S_SkyAtmosphere.png](../Engine/Content/Editor/Icon/S_SkyAtmosphere.png)
+- [Editor/Icon/S_Wind.png](../Engine/Content/Editor/Icon/S_Wind.png)
+- [Editor/Icon/SkyAtmosphere_16x.png](../Engine/Content/Editor/Icon/SkyAtmosphere_16x.png)
+- [Editor/Icon/SkyAtmosphere_64x.png](../Engine/Content/Editor/Icon/SkyAtmosphere_64x.png)
+- [Editor/Icon/SkyLight_64x.png](../Engine/Content/Editor/Icon/SkyLight_64x.png)
+- [Editor/Icon/Sources.txt](../Engine/Content/Editor/Icon/Sources.txt)
+- [Editor/Icon/SpotLight_64x.png](../Engine/Content/Editor/Icon/SpotLight_64x.png)
+- [Fonts/Default.json](../Engine/Content/Fonts/Default.json)
+- [Fonts/Default.png](../Engine/Content/Fonts/Default.png)
+- [Materials/Default.nasset](../Engine/Content/Materials/Default.nasset)
+- [Sky/Epic_BlueSunset_EquiRect_flat.dds.nasset](../Engine/Content/Sky/Epic_BlueSunset_EquiRect_flat.dds.nasset)
+- [Sky/PreviewCourtyard.dds.nasset](../Engine/Content/Sky/PreviewCourtyard.dds.nasset)
+
+### Engine/Shaders
+
+- [Cloth.hlsl](../Engine/Shaders/Cloth.hlsl) — 베이스 패스와 그림자 패스가 공유하는 천 섹션 정점 이동입니다.
+- [Decal.hlsl](../Engine/Shaders/Decal.hlsl) — 깊이로 복원한 표면을 데칼 로컬 공간으로 옮기고 색과 노멀을 G-buffer에 합성합니다.
+- [DeferredLighting.hlsl](../Engine/Shaders/DeferredLighting.hlsl) — G-buffer에서 표면 정보를 읽어 조명 결과 또는 선택한 버퍼 시각화를 출력합니다.
+- [Depth.hlsl](../Engine/Shaders/Depth.hlsl) — 그림자 아틀라스에 메시 깊이만 기록하는 깊이 전용 패스 셰이더입니다.
+- [DepthOfField.hlsl](../Engine/Shaders/DepthOfField.hlsl) — 픽셀별 착란원 반경으로 전경과 배경을 절반 해상도에서 흐리게 한 뒤 원본 장면에 합성합니다.
+- [DirectionalShadowDepth.hlsli](../Engine/Shaders/DirectionalShadowDepth.hlsli) — 방향광 그림자의 클립 깊이에 표면 노멀과 광원 방향으로 구한 바이어스를 적용합니다.
+- [GameUI.hlsl](../Engine/Shaders/GameUI.hlsl) — 위젯 사각형과 텍스처를 화면 공간 좌표로 그리는 UI 셰이더입니다.
+- [Gizmo.hlsl](../Engine/Shaders/Gizmo.hlsl) — 에디터 기즈모 메시를 지정한 단색으로 그립니다.
+- [Grid.hlsl](../Engine/Shaders/Grid.hlsl) — 카메라를 따라다니는 Z=0 평면 사각형에 에디터 그리드 선을 픽셀 단위로 계산해 그립니다.
+- [Landscape.vs.hlsl](../Engine/Shaders/Landscape.vs.hlsl) — 높이맵으로 지형 정점을 배치하고 표면 패스 픽셀 입력을 구성합니다.
+- [LandscapeDepth.vs.hlsl](../Engine/Shaders/LandscapeDepth.vs.hlsl) — 표면 패스와 같은 높이 샘플 및 LOD를 사용해 지형 정점의 그림자 깊이를 계산합니다.
+- [LandscapeHeightmapConstants.hlsli](../Engine/Shaders/LandscapeHeightmapConstants.hlsli) — 지형 타일의 높이맵 좌표, 높이 인코딩과 LOD에 사용할 상수 바인딩을 정의합니다.
+- [LandscapeHoleMask.hlsli](../Engine/Shaders/LandscapeHoleMask.hlsli) — 지형 구멍 마스크를 읽어 가려야 할 표면 픽셀을 판별합니다.
+- [LandscapeSplat.hlsli](../Engine/Shaders/LandscapeSplat.hlsli) — 지형 가중치의 채널 배치에 따라 여러 레이어 재질을 합성합니다.
+- [LandscapeVertex.hlsli](../Engine/Shaders/LandscapeVertex.hlsli) — 높이맵을 샘플링해 지형 정점 위치와 인접 타일과 맞물리는 LOD 경계를 계산합니다.
+- [LandscapeWeightmap.hlsli](../Engine/Shaders/LandscapeWeightmap.hlsli) — 지형 레이어 혼합에 사용하는 가중치맵과 채널 매핑의 셰이더 바인딩입니다.
+- [LightData.hlsli](../Engine/Shaders/LightData.hlsli) — CPU에서 업로드한 광원과 타일별 광원 목록의 GPU 자료 구조 및 슬롯을 정의합니다.
+- [LightingCommon.hlsli](../Engine/Shaders/LightingCommon.hlsli) — 광원별 거리·각도 감쇠와 재질 조명 모델이 공유하는 계산을 제공합니다.
+- [Line.hlsl](../Engine/Shaders/Line.hlsl) — 월드 선분을 픽셀 두께의 사각형으로 확장하고 가장자리를 부드럽게 그립니다.
+- [Lit.hlsl](../Engine/Shaders/Lit.hlsl) — 컴파일 매크로에 맞는 조명 모델을 공통 메시 셰이더로 구성합니다.
+- [MaterialCommon.hlsli](../Engine/Shaders/MaterialCommon.hlsli) — 메시 재질의 표면 상수와 텍스처 및 공통 픽셀 입력을 정의합니다.
+- [Mesh.hlsl](../Engine/Shaders/Mesh.hlsl) — 기본 조명 메시 셰이더의 공통 진입점을 포함합니다.
+- [MeshVertex.hlsli](../Engine/Shaders/MeshVertex.hlsli) — 메시 정점의 월드·클립 좌표와 노멀·접선·텍스처 좌표를 픽셀 패스 입력으로 만듭니다.
+- [ParticleMesh.vs.hlsl](../Engine/Shaders/ParticleMesh.vs.hlsl) — 메시 파티클의 인스턴스 변환과 색을 적용해 표면 패스 정점 입력을 구성합니다.
+- [ParticleSprite.hlsl](../Engine/Shaders/ParticleSprite.hlsl) — 스프라이트 파티클을 카메라를 향한 인스턴스 사각형으로 그립니다.
+- [ParticleTrail.hlsl](../Engine/Shaders/ParticleTrail.hlsl) — 빔·리본 파티클 띠를 월드 공간 삼각형 목록으로 그립니다.
+- [PixelInput.hlsli](../Engine/Shaders/PixelInput.hlsli) — 정점과 픽셀 단계가 공유하는 위치·표면·텍스처 보간 데이터 형식입니다.
+- [PixelLighting.hlsli](../Engine/Shaders/PixelLighting.hlsli) — 픽셀 위치와 표면 노멀을 사용해 광원 목록·그림자를 평가하는 조명 보조 함수입니다.
+- [PostProcess.hlsl](../Engine/Shaders/PostProcess.hlsl) — 장면 컬러와 깊이로 높이 안개·깊이 및 DOF 가중치 시각화·FXAA를 처리하는 셰이더입니다.
+- [PreviewFloor.hlsl](../Engine/Shaders/PreviewFloor.hlsl) — 에셋 미리보기 뷰포트의 기준 바닥을 렌더링합니다.
+- [ShadowSampling.hlsli](../Engine/Shaders/ShadowSampling.hlsli) — 하드·PCF·PCSS 필터와 캐스케이드·큐브 면 선택으로 그림자 가시성을 계산합니다.
+- [SkinnedMesh.vs.hlsl](../Engine/Shaders/SkinnedMesh.vs.hlsl) — 본 팔레트로 스키닝한 위치·노멀·접선을 표면 패스 정점 입력으로 변환합니다.
+- [Skinning.hlsl](../Engine/Shaders/Skinning.hlsl) — 베이스 패스와 그림자 패스가 공유하는 네 본 선형 스키닝입니다.
+- [Sky.hlsl](../Engine/Shaders/Sky.hlsl) — 등장방형 파노라마를 메시 없이 전체 화면 삼각형으로 그리는 기본 하늘 셰이더입니다.
+- [SkyAtmosphere.hlsl](../Engine/Shaders/SkyAtmosphere.hlsl) — 카메라 광선을 따라 대기 산란을 계산해 하늘의 색과 태양 주변 밝기를 표현합니다.
+- [Sprite.hlsl](../Engine/Shaders/Sprite.hlsl) — 정점 ID로 빌보드 사각형을 생성하고 스프라이트 텍스처를 그립니다.
+- [StaticMesh.vs.hlsl](../Engine/Shaders/StaticMesh.vs.hlsl) — 정적 메시의 인스턴스 데이터를 읽어 공통 메시 정점 변환을 실행합니다.
+- [Text.hlsl](../Engine/Shaders/Text.hlsl) — MSDF 폰트 아틀라스로 글리프의 화면상 피복률을 계산하여 텍스트를 그립니다.
+- [TileLightCulling.hlsl](../Engine/Shaders/TileLightCulling.hlsl) — 화면 타일마다 영향을 주는 광원을 선별해 후속 조명 단계에 전달합니다.
+- [UberLit.hlsli](../Engine/Shaders/UberLit.hlsli) — 재질을 평가해 G-buffer 또는 단일 컬러 출력으로 기록합니다.
+- [Unlit.hlsl](../Engine/Shaders/Unlit.hlsl) — 조명 계산 없이 재질 색상과 텍스처를 표시하는 메시 셰이더입니다.
+- [ViewConstants.hlsli](../Engine/Shaders/ViewConstants.hlsli) — 월드 좌표를 클립 공간으로 변환하는 공통 뷰 상수입니다.
+
+## PhysicsProj
+
+- [.gitignore](../PhysicsProj/.gitignore)
+- [ApertureRelay.md](../PhysicsProj/ApertureRelay.md)
+
+### PhysicsProj/Content
+
+- [Animation/AG_Sisyphus.nasset](../PhysicsProj/Content/Animation/AG_Sisyphus.nasset)
+- [Animation/AG_ThirdPerson.nasset](../PhysicsProj/Content/Animation/AG_ThirdPerson.nasset)
+- [Animation/AS_SisyphusIceStumble.nasset](../PhysicsProj/Content/Animation/AS_SisyphusIceStumble.nasset)
+- [Animation/BS_AimPitch.nasset](../PhysicsProj/Content/Animation/BS_AimPitch.nasset)
+- [Animation/BS_AllClips.nasset](../PhysicsProj/Content/Animation/BS_AllClips.nasset)
+- [Animation/BS_Crouch.nasset](../PhysicsProj/Content/Animation/BS_Crouch.nasset)
+- [Animation/BS_Locomotion.nasset](../PhysicsProj/Content/Animation/BS_Locomotion.nasset)
+- [Animation/BS_Swim.nasset](../PhysicsProj/Content/Animation/BS_Swim.nasset)
+- [Animation/Echo/AG_Echo_ThirdPerson.nasset](../PhysicsProj/Content/Animation/Echo/AG_Echo_ThirdPerson.nasset)
+- [Animation/Echo/BS_Echo_AimPitch.nasset](../PhysicsProj/Content/Animation/Echo/BS_Echo_AimPitch.nasset)
+- [Animation/Echo/BS_Echo_AllClips.nasset](../PhysicsProj/Content/Animation/Echo/BS_Echo_AllClips.nasset)
+- [Animation/Echo/BS_Echo_Crouch.nasset](../PhysicsProj/Content/Animation/Echo/BS_Echo_Crouch.nasset)
+- [Animation/Echo/BS_Echo_Locomotion.nasset](../PhysicsProj/Content/Animation/Echo/BS_Echo_Locomotion.nasset)
+- [Animation/Echo/BS_Echo_Swim.nasset](../PhysicsProj/Content/Animation/Echo/BS_Echo_Swim.nasset)
+- [ApertureRelay/Echo/EchoAperture_PhysicsAsset.nasset](../PhysicsProj/Content/ApertureRelay/Echo/EchoAperture_PhysicsAsset.nasset)
+- [ApertureRelay/Echo/EchoScarfCollision.nasset](../PhysicsProj/Content/ApertureRelay/Echo/EchoScarfCollision.nasset)
+- [ApertureRelay/Materials/Amber.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Amber.nasset)
+- [ApertureRelay/Materials/Asphalt.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Asphalt.nasset)
+- [ApertureRelay/Materials/Basalt.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Basalt.nasset)
+- [ApertureRelay/Materials/Ice.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Ice.nasset)
+- [ApertureRelay/Materials/Ivory.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Ivory.nasset)
+- [ApertureRelay/Materials/Lens.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Lens.nasset)
+- [ApertureRelay/Materials/Rail.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Rail.nasset)
+- [ApertureRelay/Materials/Rubber.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Rubber.nasset)
+- [ApertureRelay/Materials/Signal.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Signal.nasset)
+- [ApertureRelay/Materials/Slate.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Slate.nasset)
+- [ApertureRelay/Materials/Stone.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Stone.nasset)
+- [ApertureRelay/Materials/Vapor.nasset](../PhysicsProj/Content/ApertureRelay/Materials/Vapor.nasset)
+- [ApertureRelay/Meshes/Aperture/Basalt.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Aperture/Basalt.nasset)
+- [ApertureRelay/Meshes/Aperture/Ice.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Aperture/Ice.nasset)
+- [ApertureRelay/Meshes/Aperture/Ivory.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Aperture/Ivory.nasset)
+- [ApertureRelay/Meshes/Aperture/Rail.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Aperture/Rail.nasset)
+- [ApertureRelay/Meshes/Aperture/Signal.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Aperture/Signal.nasset)
+- [ApertureRelay/Meshes/Aperture/Slate.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Aperture/Slate.nasset)
+- [ApertureRelay/Meshes/Deck/Amber.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Amber.nasset)
+- [ApertureRelay/Meshes/Deck/Asphalt.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Asphalt.nasset)
+- [ApertureRelay/Meshes/Deck/Basalt.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Basalt.nasset)
+- [ApertureRelay/Meshes/Deck/Ice.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Ice.nasset)
+- [ApertureRelay/Meshes/Deck/Ivory.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Ivory.nasset)
+- [ApertureRelay/Meshes/Deck/Rail.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Rail.nasset)
+- [ApertureRelay/Meshes/Deck/Signal.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Signal.nasset)
+- [ApertureRelay/Meshes/Deck/Slate.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Slate.nasset)
+- [ApertureRelay/Meshes/Deck/Stone.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Stone.nasset)
+- [ApertureRelay/Meshes/Deck/Vapor.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Deck/Vapor.nasset)
+- [ApertureRelay/Meshes/Escarpment/Basalt.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Escarpment/Basalt.nasset)
+- [ApertureRelay/Meshes/Escarpment/Stone.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Escarpment/Stone.nasset)
+- [ApertureRelay/Meshes/OpticalBench/Basalt.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/OpticalBench/Basalt.nasset)
+- [ApertureRelay/Meshes/OpticalBench/Ice.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/OpticalBench/Ice.nasset)
+- [ApertureRelay/Meshes/OpticalBench/Ivory.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/OpticalBench/Ivory.nasset)
+- [ApertureRelay/Meshes/OpticalBench/Signal.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/OpticalBench/Signal.nasset)
+- [ApertureRelay/Meshes/OpticalBench/Slate.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/OpticalBench/Slate.nasset)
+- [ApertureRelay/Meshes/Relay/Ice.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Relay/Ice.nasset)
+- [ApertureRelay/Meshes/Relay/TransmissionPulse.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Relay/TransmissionPulse.nasset)
+- [ApertureRelay/Meshes/Relay/Vapor.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Relay/Vapor.nasset)
+- [ApertureRelay/Meshes/Rover/Amber.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Amber.nasset)
+- [ApertureRelay/Meshes/Rover/Basalt.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Basalt.nasset)
+- [ApertureRelay/Meshes/Rover/Ice.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Ice.nasset)
+- [ApertureRelay/Meshes/Rover/Ivory.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Ivory.nasset)
+- [ApertureRelay/Meshes/Rover/Lens.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Lens.nasset)
+- [ApertureRelay/Meshes/Rover/Rail.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Rail.nasset)
+- [ApertureRelay/Meshes/Rover/Signal.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Signal.nasset)
+- [ApertureRelay/Meshes/Rover/Slate.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Slate.nasset)
+- [ApertureRelay/Meshes/Rover/Wheel.nasset](../PhysicsProj/Content/ApertureRelay/Meshes/Rover/Wheel.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_A_TPose.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_A_TPose.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Crouch_Fwd_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Crouch_Fwd_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Crouch_Idle_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Crouch_Idle_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Dance_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Dance_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Death01.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Death01.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Driving_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Driving_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Fixing_Kneeling.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Fixing_Kneeling.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Hit_Chest.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Hit_Chest.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Hit_Head.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Hit_Head.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Idle_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Idle_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Idle_Talking_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Idle_Talking_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Idle_Torch_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Idle_Torch_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Interact.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Interact.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jog_Fwd_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jog_Fwd_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jump_Land.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jump_Land.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jump_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jump_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jump_Start.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Jump_Start.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_PickUp_Table.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_PickUp_Table.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Aim_Down.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Aim_Down.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Aim_Neutral.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Aim_Neutral.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Aim_Up.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Aim_Up.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Idle_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Idle_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Reload.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Reload.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Shoot.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Pistol_Shoot.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Punch_Cross.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Punch_Cross.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Punch_Jab.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Punch_Jab.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Push_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Push_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Roll.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Roll.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Enter.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Enter.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Exit.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Exit.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Idle_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Idle_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Talking_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sitting_Talking_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Enter.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Enter.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Exit.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Exit.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Idle_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Idle_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Shoot.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Spell_Simple_Shoot.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sprint_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sprint_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Swim_Fwd_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Swim_Fwd_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Swim_Idle_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Swim_Idle_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sword_Attack.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sword_Attack.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sword_Idle.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Sword_Idle.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Walk_Formal_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Walk_Formal_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Walk_Loop.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Animations/Echo_UAL1_Standard_Anims_Armature_Walk_Loop.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/AnimGraph.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/AnimGraph.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Echo_Combined_Embedded_PhysicsAsset.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Echo_Combined_Embedded_PhysicsAsset.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Echo_Combined_Embedded_PhysicsAsset_1.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Echo_Combined_Embedded_PhysicsAsset_1.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Echo_Combined_Embedded_Skeleton.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Echo_Combined_Embedded_Skeleton.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Accessories.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Accessories.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Body.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Body.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Canister.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Canister.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeBlend.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeBlend.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeBrows.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeBrows.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeL.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeL.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeLashes.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeLashes.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeOverlay.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeOverlay.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeR.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeR.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeWet.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_EyeWet.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Hair_Cards.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Hair_Cards.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Hardware.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Hardware.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Head.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Head.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Leather.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Leather.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Pants.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Pants.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Scarf.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Scarf.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_ScarfEnd.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_ScarfEnd.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_ShadowOnly.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_ShadowOnly.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Shirt.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Shirt.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Skirt.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Skirt.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Materials/M_Teeth.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Materials/M_Teeth.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/NewFolder/.redirector.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/NewFolder/.redirector.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume1_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume1_d.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume1_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume1_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume2_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume2_d.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume2_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume2_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume3_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume3_d.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume3_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume3_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume4_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume4_d.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume4_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume4_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume5_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume5_d.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume5_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_costume5_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_head_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_head_d.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_head_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_echo_head_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_eye_n.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_eye_n.nasset)
+- [Characters/Echo/Echo_Combined_Embedded/Textures/t_eyes_sclera_d.nasset](../PhysicsProj/Content/Characters/Echo/Echo_Combined_Embedded/Textures/t_eyes_sclera_d.nasset)
+- [Characters/Flag_Pole_Flat/Flag_Pole_Flat.nasset](../PhysicsProj/Content/Characters/Flag_Pole_Flat/Flag_Pole_Flat.nasset)
+- [Characters/Flag_Pole_Flat/Flag_Pole_Flat_Skeleton.nasset](../PhysicsProj/Content/Characters/Flag_Pole_Flat/Flag_Pole_Flat_Skeleton.nasset)
+- [Characters/Flag_Pole_Flat/Materials/Flag_Mat.nasset](../PhysicsProj/Content/Characters/Flag_Pole_Flat/Materials/Flag_Mat.nasset)
+- [Characters/Flag_Pole_Flat/Materials/Flag_Pole_Mat.nasset](../PhysicsProj/Content/Characters/Flag_Pole_Flat/Materials/Flag_Pole_Mat.nasset)
+- [Characters/Flag_Pole_Flat/Textures/flag_of_south_korea.nasset](../PhysicsProj/Content/Characters/Flag_Pole_Flat/Textures/flag_of_south_korea.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_A_TPose.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_A_TPose.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Fwd_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Fwd_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Idle_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Idle_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Dance_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Dance_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Death01.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Death01.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Driving_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Driving_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Fixing_Kneeling.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Fixing_Kneeling.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Chest.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Chest.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Head.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Head.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Talking_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Talking_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Torch_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Torch_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Interact.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Interact.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jog_Fwd_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jog_Fwd_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Land.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Land.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Start.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Start.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_PickUp_Table.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_PickUp_Table.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Down.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Down.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Neutral.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Neutral.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Up.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Up.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Idle_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Idle_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Reload.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Reload.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Shoot.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Shoot.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Cross.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Cross.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Jab.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Jab.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Push_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Push_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Roll.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Roll.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Enter.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Enter.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Exit.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Exit.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Idle_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Idle_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Talking_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Talking_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Enter.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Enter.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Exit.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Exit.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Idle_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Idle_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Shoot.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Shoot.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sprint_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sprint_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Fwd_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Fwd_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Idle_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Idle_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Attack.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Attack.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Idle.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Idle.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Formal_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Formal_Loop.nasset)
+- [Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Loop.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Loop.nasset)
+- [Characters/UAL1_Standard/Materials/M_Joints.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Materials/M_Joints.nasset)
+- [Characters/UAL1_Standard/Materials/M_Main.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/Materials/M_Main.nasset)
+- [Characters/UAL1_Standard/SisyphusRagdoll.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/SisyphusRagdoll.nasset)
+- [Characters/UAL1_Standard/UAL1_Standard.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/UAL1_Standard.nasset)
+- [Characters/UAL1_Standard/UAL1_Standard_PhysicsAsset.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/UAL1_Standard_PhysicsAsset.nasset)
+- [Characters/UAL1_Standard/UAL1_Standard_PhysicsAsset_1.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/UAL1_Standard_PhysicsAsset_1.nasset)
+- [Characters/UAL1_Standard/UAL1_Standard_Skeleton.nasset](../PhysicsProj/Content/Characters/UAL1_Standard/UAL1_Standard_Skeleton.nasset)
+- [Editor/Icon/DecalActor_64x.png](../PhysicsProj/Content/Editor/Icon/DecalActor_64x.png)
+- [Editor/Icon/DirectionalLight_64x.png](../PhysicsProj/Content/Editor/Icon/DirectionalLight_64x.png)
+- [Editor/Icon/EmptyActor.png](../PhysicsProj/Content/Editor/Icon/EmptyActor.png)
+- [Editor/Icon/EmptyActor_64x.png](../PhysicsProj/Content/Editor/Icon/EmptyActor_64x.png)
+- [Editor/Icon/ExponentialHeightFog_64x.png](../PhysicsProj/Content/Editor/Icon/ExponentialHeightFog_64x.png)
+- [Editor/Icon/LevelSequenceActor_64x.png](../PhysicsProj/Content/Editor/Icon/LevelSequenceActor_64x.png)
+- [Editor/Icon/Pawn_64x.png](../PhysicsProj/Content/Editor/Icon/Pawn_64x.png)
+- [Editor/Icon/PointLight_64x.png](../PhysicsProj/Content/Editor/Icon/PointLight_64x.png)
+- [Editor/Icon/S_DecalActorIcon.png](../PhysicsProj/Content/Editor/Icon/S_DecalActorIcon.png)
+- [Editor/Icon/S_LevelSequence.png](../PhysicsProj/Content/Editor/Icon/S_LevelSequence.png)
+- [Editor/Icon/SkyLight_64x.png](../PhysicsProj/Content/Editor/Icon/SkyLight_64x.png)
+- [Editor/Icon/Sources.txt](../PhysicsProj/Content/Editor/Icon/Sources.txt)
+- [Editor/Icon/SpotLight_64x.png](../PhysicsProj/Content/Editor/Icon/SpotLight_64x.png)
+- [Fonts/Default.json](../PhysicsProj/Content/Fonts/Default.json)
+- [Fonts/Default.png](../PhysicsProj/Content/Fonts/Default.png)
+- [Maps/ApertureRelay.nasset](../PhysicsProj/Content/Maps/ApertureRelay.nasset)
+- [Maps/DOF.nasset](../PhysicsProj/Content/Maps/DOF.nasset)
+- [Maps/LuaNavPatrol.nasset](../PhysicsProj/Content/Maps/LuaNavPatrol.nasset)
+- [Maps/Main.nasset](../PhysicsProj/Content/Maps/Main.nasset)
+- [Maps/PhysicsTest.nasset](../PhysicsProj/Content/Maps/PhysicsTest.nasset)
+- [Maps/SisyphusAscent.nasset](../PhysicsProj/Content/Maps/SisyphusAscent.nasset)
+- [Maps/VehicleCircuitDemo.nasset](../PhysicsProj/Content/Maps/VehicleCircuitDemo.nasset)
+- [Materials/Blue.nasset](../PhysicsProj/Content/Materials/Blue.nasset)
+- [Materials/Default.nasset](../PhysicsProj/Content/Materials/Default.nasset)
+- [Materials/DOF_Rooftop/Bloom.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Bloom.nasset)
+- [Materials/DOF_Rooftop/Building.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Building.nasset)
+- [Materials/DOF_Rooftop/BuildingNear.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/BuildingNear.nasset)
+- [Materials/DOF_Rooftop/BulbAmber.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/BulbAmber.nasset)
+- [Materials/DOF_Rooftop/BulbCream.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/BulbCream.nasset)
+- [Materials/DOF_Rooftop/BulbWarm.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/BulbWarm.nasset)
+- [Materials/DOF_Rooftop/Ceramic.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Ceramic.nasset)
+- [Materials/DOF_Rooftop/Deck.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Deck.nasset)
+- [Materials/DOF_Rooftop/DeckSeam.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/DeckSeam.nasset)
+- [Materials/DOF_Rooftop/Fabric.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Fabric.nasset)
+- [Materials/DOF_Rooftop/Flame.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Flame.nasset)
+- [Materials/DOF_Rooftop/Leaf.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Leaf.nasset)
+- [Materials/DOF_Rooftop/LeafLight.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/LeafLight.nasset)
+- [Materials/DOF_Rooftop/Metal.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Metal.nasset)
+- [Materials/DOF_Rooftop/Moon.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Moon.nasset)
+- [Materials/DOF_Rooftop/Parapet.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Parapet.nasset)
+- [Materials/DOF_Rooftop/SkyGlow.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/SkyGlow.nasset)
+- [Materials/DOF_Rooftop/SkyHigh.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/SkyHigh.nasset)
+- [Materials/DOF_Rooftop/SkyHorizon.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/SkyHorizon.nasset)
+- [Materials/DOF_Rooftop/SkyMid.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/SkyMid.nasset)
+- [Materials/DOF_Rooftop/Stem.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Stem.nasset)
+- [Materials/DOF_Rooftop/StreetSodium.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/StreetSodium.nasset)
+- [Materials/DOF_Rooftop/Tabletop.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Tabletop.nasset)
+- [Materials/DOF_Rooftop/Terracotta.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Terracotta.nasset)
+- [Materials/DOF_Rooftop/Wax.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/Wax.nasset)
+- [Materials/DOF_Rooftop/WindowCool.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/WindowCool.nasset)
+- [Materials/DOF_Rooftop/WindowDim.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/WindowDim.nasset)
+- [Materials/DOF_Rooftop/WindowWarm.nasset](../PhysicsProj/Content/Materials/DOF_Rooftop/WindowWarm.nasset)
+- [Materials/Floor.nasset](../PhysicsProj/Content/Materials/Floor.nasset)
+- [Materials/PhysicsSandboxPanel.nasset](../PhysicsProj/Content/Materials/PhysicsSandboxPanel.nasset)
+- [Materials/Sisyphus/Bronze.nasset](../PhysicsProj/Content/Materials/Sisyphus/Bronze.nasset)
+- [Materials/Sisyphus/DarkBronze.nasset](../PhysicsProj/Content/Materials/Sisyphus/DarkBronze.nasset)
+- [Materials/Sisyphus/DustSprite.nasset](../PhysicsProj/Content/Materials/Sisyphus/DustSprite.nasset)
+- [Materials/Sisyphus/EmberSprite.nasset](../PhysicsProj/Content/Materials/Sisyphus/EmberSprite.nasset)
+- [Materials/Sisyphus/GlacialIce.nasset](../PhysicsProj/Content/Materials/Sisyphus/GlacialIce.nasset)
+- [Materials/Sisyphus/WeatheredStone.nasset](../PhysicsProj/Content/Materials/Sisyphus/WeatheredStone.nasset)
+- [Materials/Sisyphus/WovenTeal.nasset](../PhysicsProj/Content/Materials/Sisyphus/WovenTeal.nasset)
+- [Materials/VehicleCircuit/Asphalt.nasset](../PhysicsProj/Content/Materials/VehicleCircuit/Asphalt.nasset)
+- [Materials/VehicleCircuit/Barrier.nasset](../PhysicsProj/Content/Materials/VehicleCircuit/Barrier.nasset)
+- [Materials/VehicleCircuit/KerbRed.nasset](../PhysicsProj/Content/Materials/VehicleCircuit/KerbRed.nasset)
+- [Materials/VehicleCircuit/SafetyYellow.nasset](../PhysicsProj/Content/Materials/VehicleCircuit/SafetyYellow.nasset)
+- [Materials/VehicleCircuit/SignNavy.nasset](../PhysicsProj/Content/Materials/VehicleCircuit/SignNavy.nasset)
+- [Materials/VehicleCircuit/Verge.nasset](../PhysicsProj/Content/Materials/VehicleCircuit/Verge.nasset)
+- [Materials/Wall.nasset](../PhysicsProj/Content/Materials/Wall.nasset)
+- [Materials/White.nasset](../PhysicsProj/Content/Materials/White.nasset)
+- [Meshes/Cube/Cube.nasset](../PhysicsProj/Content/Meshes/Cube/Cube.nasset)
+- [Meshes/Cube/Materials/Material.nasset](../PhysicsProj/Content/Meshes/Cube/Materials/Material.nasset)
+- [Meshes/ElectricFanSkeletal/Eletric Fan Animation/Animations/Eletric Fan Animation_Anim.nasset](../PhysicsProj/Content/Meshes/ElectricFanSkeletal/Eletric%20Fan%20Animation/Animations/Eletric%20Fan%20Animation_Anim.nasset)
+- [Meshes/ElectricFanSkeletal/Eletric Fan Animation/Eletric Fan Animation.nasset](../PhysicsProj/Content/Meshes/ElectricFanSkeletal/Eletric%20Fan%20Animation/Eletric%20Fan%20Animation.nasset)
+- [Meshes/ElectricFanSkeletal/Eletric Fan Animation/Eletric Fan Animation_Skeleton.nasset](../PhysicsProj/Content/Meshes/ElectricFanSkeletal/Eletric%20Fan%20Animation/Eletric%20Fan%20Animation_Skeleton.nasset)
+- [Meshes/ElectricFanSkeletal/Eletric Fan Animation/Materials/fan material.nasset](../PhysicsProj/Content/Meshes/ElectricFanSkeletal/Eletric%20Fan%20Animation/Materials/fan%20material.nasset)
+- [Meshes/Eletric Fan Animation/Eletric Fan Animation.nasset](../PhysicsProj/Content/Meshes/Eletric%20Fan%20Animation/Eletric%20Fan%20Animation.nasset)
+- [Meshes/Eletric Fan Animation/Materials/fan material.nasset](../PhysicsProj/Content/Meshes/Eletric%20Fan%20Animation/Materials/fan%20material.nasset)
+- [Meshes/NewFolder/.redirector.nasset](../PhysicsProj/Content/Meshes/NewFolder/.redirector.nasset)
+- [Meshes/Shiba/Materials/Default.nasset](../PhysicsProj/Content/Meshes/Shiba/Materials/Default.nasset)
+- [Meshes/Shiba/Shiba.nasset](../PhysicsProj/Content/Meshes/Shiba/Shiba.nasset)
+- [Meshes/Shiba/Textures/Shiba_1.nasset](../PhysicsProj/Content/Meshes/Shiba/Textures/Shiba_1.nasset)
+- [Meshes/Sisyphus/Boulder.nasset](../PhysicsProj/Content/Meshes/Sisyphus/Boulder.nasset)
+- [Meshes/Sisyphus/Crags.nasset](../PhysicsProj/Content/Meshes/Sisyphus/Crags.nasset)
+- [Meshes/Sisyphus/FarPeaks.nasset](../PhysicsProj/Content/Meshes/Sisyphus/FarPeaks.nasset)
+- [Meshes/Sisyphus/IceSheet.nasset](../PhysicsProj/Content/Meshes/Sisyphus/IceSheet.nasset)
+- [Meshes/Sisyphus/LaunchPlate.nasset](../PhysicsProj/Content/Meshes/Sisyphus/LaunchPlate.nasset)
+- [Meshes/Sisyphus/LaunchPlateBase.nasset](../PhysicsProj/Content/Meshes/Sisyphus/LaunchPlateBase.nasset)
+- [Meshes/Sisyphus/NarrowsRail.nasset](../PhysicsProj/Content/Meshes/Sisyphus/NarrowsRail.nasset)
+- [Meshes/Sisyphus/PathCurb.nasset](../PhysicsProj/Content/Meshes/Sisyphus/PathCurb.nasset)
+- [Meshes/Sisyphus/PendulumFrame.nasset](../PhysicsProj/Content/Meshes/Sisyphus/PendulumFrame.nasset)
+- [Meshes/Sisyphus/RamHousing.nasset](../PhysicsProj/Content/Meshes/Sisyphus/RamHousing.nasset)
+- [Meshes/Sisyphus/Ruins.nasset](../PhysicsProj/Content/Meshes/Sisyphus/Ruins.nasset)
+- [Meshes/Sisyphus/Standard.nasset](../PhysicsProj/Content/Meshes/Sisyphus/Standard.nasset)
+- [Meshes/Sisyphus/StandardSkeleton.nasset](../PhysicsProj/Content/Meshes/Sisyphus/StandardSkeleton.nasset)
+- [Meshes/Sisyphus/StoneRam.nasset](../PhysicsProj/Content/Meshes/Sisyphus/StoneRam.nasset)
+- [Meshes/Sisyphus/SwingingLog.nasset](../PhysicsProj/Content/Meshes/Sisyphus/SwingingLog.nasset)
+- [Meshes/Sisyphus/Trail.nasset](../PhysicsProj/Content/Meshes/Sisyphus/Trail.nasset)
+- [Meshes/Sisyphus/TraverseInlays.nasset](../PhysicsProj/Content/Meshes/Sisyphus/TraverseInlays.nasset)
+- [Meshes/VehicleCircuit/CircuitSurfaces.nasset](../PhysicsProj/Content/Meshes/VehicleCircuit/CircuitSurfaces.nasset)
+- [Particles/Sisyphus/CenserEmbers.nasset](../PhysicsProj/Content/Particles/Sisyphus/CenserEmbers.nasset)
+- [Particles/Sisyphus/SummitVotives.nasset](../PhysicsProj/Content/Particles/Sisyphus/SummitVotives.nasset)
+- [Particles/Sisyphus/SunlitDust.nasset](../PhysicsProj/Content/Particles/Sisyphus/SunlitDust.nasset)
+- [Sequences/ALevelSequenceActor_2.nasset](../PhysicsProj/Content/Sequences/ALevelSequenceActor_2.nasset)
+- [Sequences/ALevelSequenceActor_3.nasset](../PhysicsProj/Content/Sequences/ALevelSequenceActor_3.nasset)
+- [Shaders/Decal.hlsl](../PhysicsProj/Content/Shaders/Decal.hlsl) — 깊이로 복원한 표면을 데칼 로컬 공간으로 옮기고 색과 노멀을 G-buffer에 합성합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/DeferredLighting.hlsl](../PhysicsProj/Content/Shaders/DeferredLighting.hlsl) — G-buffer에서 표면 정보를 읽어 조명 결과 또는 선택한 버퍼 시각화를 출력합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/Depth.hlsl](../PhysicsProj/Content/Shaders/Depth.hlsl) — 그림자 아틀라스에 메시 깊이만 기록하는 깊이 전용 패스 셰이더입니다.
+- [Shaders/DepthOfField.hlsl](../PhysicsProj/Content/Shaders/DepthOfField.hlsl) — 전경과 배경을 절반 해상도에서 분리하고 흐리게 한 뒤 원본 장면에 합성합니다.
+- [Shaders/Gizmo.hlsl](../PhysicsProj/Content/Shaders/Gizmo.hlsl) — 에디터 기즈모 메시를 지정한 단색으로 그립니다.
+- [Shaders/Grid.hlsl](../PhysicsProj/Content/Shaders/Grid.hlsl) — 카메라를 따라다니는 Z=0 평면 사각형에 에디터 그리드 선을 픽셀 단위로 계산해 그립니다.
+- [Shaders/LightData.hlsli](../PhysicsProj/Content/Shaders/LightData.hlsli) — CPU에서 업로드한 광원과 타일별 광원 목록의 GPU 자료 구조 및 슬롯을 정의합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/LightingCommon.hlsli](../PhysicsProj/Content/Shaders/LightingCommon.hlsli) — 광원별 거리·각도 감쇠와 재질 조명 모델이 공유하는 계산을 제공합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/Line.hlsl](../PhysicsProj/Content/Shaders/Line.hlsl) — 월드 선분을 픽셀 두께의 사각형으로 확장하고 가장자리를 부드럽게 그립니다.
+- [Shaders/Lit.hlsl](../PhysicsProj/Content/Shaders/Lit.hlsl) — 컴파일 매크로에 맞는 조명 모델을 공통 메시 셰이더로 구성합니다.
+- [Shaders/MaterialCommon.hlsli](../PhysicsProj/Content/Shaders/MaterialCommon.hlsli) — 메시 재질의 표면 상수와 텍스처 및 공통 픽셀 입력을 정의합니다.
+- [Shaders/Mesh.hlsl](../PhysicsProj/Content/Shaders/Mesh.hlsl) — 기본 조명 메시 셰이더의 공통 진입점을 포함합니다.
+- [Shaders/MeshVertex.hlsli](../PhysicsProj/Content/Shaders/MeshVertex.hlsli) — 메시 정점의 월드·클립 좌표와 노멀·접선·텍스처 좌표를 픽셀 패스 입력으로 만듭니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/PixelInput.hlsli](../PhysicsProj/Content/Shaders/PixelInput.hlsli) — 정점과 픽셀 단계가 공유하는 위치·표면·텍스처 보간 데이터 형식입니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/PixelLighting.hlsli](../PhysicsProj/Content/Shaders/PixelLighting.hlsli) — 픽셀 위치와 표면 노멀을 사용해 광원 목록·그림자를 평가하는 조명 보조 함수입니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/PostProcess.hlsl](../PhysicsProj/Content/Shaders/PostProcess.hlsl) — 장면 컬러와 깊이로 높이 안개·깊이 및 DOF 가중치 시각화·FXAA를 처리하는 셰이더입니다.
+- [Shaders/PreviewFloor.hlsl](../PhysicsProj/Content/Shaders/PreviewFloor.hlsl) — 에셋 미리보기 뷰포트의 기준 바닥을 렌더링합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/ShadowSampling.hlsli](../PhysicsProj/Content/Shaders/ShadowSampling.hlsli) — 하드·PCF·PCSS 필터와 캐스케이드·큐브 면 선택으로 그림자 가시성을 계산합니다.
+- [Shaders/SkinnedMesh.vs.hlsl](../PhysicsProj/Content/Shaders/SkinnedMesh.vs.hlsl) — 본 팔레트로 스키닝한 위치·노멀·접선을 표면 패스 정점 입력으로 변환합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/Skinning.hlsl](../PhysicsProj/Content/Shaders/Skinning.hlsl) — 베이스 패스와 그림자 패스가 공유하는 네 본 선형 스키닝입니다.
+- [Shaders/Sky.hlsl](../PhysicsProj/Content/Shaders/Sky.hlsl) — 등장방형 파노라마를 메시 없이 전체 화면 삼각형으로 그리는 기본 하늘 셰이더입니다.
+- [Shaders/Sprite.hlsl](../PhysicsProj/Content/Shaders/Sprite.hlsl) — 정점 ID로 빌보드 사각형을 생성하고 스프라이트 텍스처를 그립니다.
+- [Shaders/StaticMesh.vs.hlsl](../PhysicsProj/Content/Shaders/StaticMesh.vs.hlsl) — 정적 메시의 인스턴스 데이터를 읽어 공통 메시 정점 변환을 실행합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/Text.hlsl](../PhysicsProj/Content/Shaders/Text.hlsl) — MSDF 폰트 아틀라스로 글리프의 화면상 피복률을 계산하여 텍스트를 그립니다.
+- [Shaders/TileLightCulling.hlsl](../PhysicsProj/Content/Shaders/TileLightCulling.hlsl) — 화면 타일마다 영향을 주는 광원을 선별해 후속 조명 단계에 전달합니다. PhysicsProj의 프로젝트 셰이더 경로에서 사용합니다.
+- [Shaders/UberLit.hlsli](../PhysicsProj/Content/Shaders/UberLit.hlsli) — 재질을 평가해 G-buffer 또는 단일 컬러 출력으로 기록합니다.
+- [Shaders/Unlit.hlsl](../PhysicsProj/Content/Shaders/Unlit.hlsl) — 조명 계산 없이 재질 색상과 텍스처를 표시하는 메시 셰이더입니다.
+- [Shaders/ViewConstants.hlsli](../PhysicsProj/Content/Shaders/ViewConstants.hlsli) — 월드 좌표를 클립 공간으로 변환하는 공통 뷰 상수입니다.
+- [Sky/Epic_BlueSunset_EquiRect_flat.dds](../PhysicsProj/Content/Sky/Epic_BlueSunset_EquiRect_flat.dds)
+- [Sky/Epic_BlueSunset_EquiRect_flat.dds.nasset](../PhysicsProj/Content/Sky/Epic_BlueSunset_EquiRect_flat.dds.nasset)
+- [Sky/PreviewCourtyard.dds](../PhysicsProj/Content/Sky/PreviewCourtyard.dds)
+- [Sky/PreviewCourtyard.dds.nasset](../PhysicsProj/Content/Sky/PreviewCourtyard.dds.nasset)
+- [Textures/Sisyphus/LanternGlow.nasset](../PhysicsProj/Content/Textures/Sisyphus/LanternGlow.nasset)
+
+### PhysicsProj 최상위 파일
+
+- [PhysicsProj.nproject](../PhysicsProj/PhysicsProj.nproject)
+- [README.md](../PhysicsProj/README.md)
+- [SisyphusAscent.nproject](../PhysicsProj/SisyphusAscent.nproject)
+
+## Templates
+
+### Templates/Project
+
+- [Content/Maps/Main.nasset](../Templates/Project/Content/Maps/Main.nasset)
+- [Content/Scripts/template.lua](../Templates/Project/Content/Scripts/template.lua) — 새 프로젝트에서 Lua 생명주기 콜백과 액터 참조를 확인할 수 있는 템플릿입니다.
+- [Editor/ImThemes/LICENSE.txt](../Templates/Project/Editor/ImThemes/LICENSE.txt)
+- [Editor/ImThemes/Sources.txt](../Templates/Project/Editor/ImThemes/Sources.txt)
+- [Editor/ImThemes/themes.toml](../Templates/Project/Editor/ImThemes/themes.toml)
+- [Template.json](../Templates/Project/Template.json)
+- [Template.nproject](../Templates/Project/Template.nproject)
+
+### Templates/ThirdPerson
+
+- [.gitignore](../Templates/ThirdPerson/.gitignore)
+- [Content/Animation/AG_ThirdPerson.nasset](../Templates/ThirdPerson/Content/Animation/AG_ThirdPerson.nasset)
+- [Content/Animation/BS_AimPitch.nasset](../Templates/ThirdPerson/Content/Animation/BS_AimPitch.nasset)
+- [Content/Animation/BS_AllClips.nasset](../Templates/ThirdPerson/Content/Animation/BS_AllClips.nasset)
+- [Content/Animation/BS_Crouch.nasset](../Templates/ThirdPerson/Content/Animation/BS_Crouch.nasset)
+- [Content/Animation/BS_Locomotion.nasset](../Templates/ThirdPerson/Content/Animation/BS_Locomotion.nasset)
+- [Content/Animation/BS_Swim.nasset](../Templates/ThirdPerson/Content/Animation/BS_Swim.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_A_TPose.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_A_TPose.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Fwd_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Fwd_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Idle_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Crouch_Idle_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Dance_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Dance_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Death01.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Death01.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Driving_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Driving_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Fixing_Kneeling.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Fixing_Kneeling.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Chest.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Chest.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Head.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Hit_Head.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Talking_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Talking_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Torch_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Idle_Torch_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Interact.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Interact.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jog_Fwd_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jog_Fwd_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Land.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Land.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Start.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Jump_Start.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_PickUp_Table.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_PickUp_Table.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Down.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Down.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Neutral.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Neutral.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Up.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Aim_Up.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Idle_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Idle_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Reload.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Reload.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Shoot.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Pistol_Shoot.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Cross.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Cross.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Jab.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Punch_Jab.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Push_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Push_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Roll.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Roll.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Enter.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Enter.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Exit.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Exit.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Idle_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Idle_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Talking_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sitting_Talking_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Enter.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Enter.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Exit.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Exit.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Idle_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Idle_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Shoot.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Spell_Simple_Shoot.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sprint_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sprint_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Fwd_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Fwd_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Idle_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Swim_Idle_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Attack.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Attack.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Idle.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Sword_Idle.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Formal_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Formal_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Loop.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Animations/UAL1_Standard_Anim_Armature_Walk_Loop.nasset)
+- [Content/Characters/UAL1_Standard/Materials/M_Joints.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Materials/M_Joints.nasset)
+- [Content/Characters/UAL1_Standard/Materials/M_Main.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/Materials/M_Main.nasset)
+- [Content/Characters/UAL1_Standard/UAL1_Standard.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/UAL1_Standard.nasset)
+- [Content/Characters/UAL1_Standard/UAL1_Standard_Skeleton.nasset](../Templates/ThirdPerson/Content/Characters/UAL1_Standard/UAL1_Standard_Skeleton.nasset)
+- [Content/Maps/Main.nasset](../Templates/ThirdPerson/Content/Maps/Main.nasset)
+- [Content/Materials/Blue.nasset](../Templates/ThirdPerson/Content/Materials/Blue.nasset)
+- [Content/Materials/Default.nasset](../Templates/ThirdPerson/Content/Materials/Default.nasset)
+- [Content/Materials/Floor.nasset](../Templates/ThirdPerson/Content/Materials/Floor.nasset)
+- [Content/Materials/Wall.nasset](../Templates/ThirdPerson/Content/Materials/Wall.nasset)
+- [Content/Materials/White.nasset](../Templates/ThirdPerson/Content/Materials/White.nasset)
+- [Preview.png](../Templates/ThirdPerson/Preview.png)
+- [README.md](../Templates/ThirdPerson/README.md)
+- [Template.json](../Templates/ThirdPerson/Template.json)
+- [Template.nproject](../Templates/ThirdPerson/Template.nproject)
+
+## Samples
+
+- [Week12Particles/Materials/BeamGlow.nasset](../Samples/Week12Particles/Materials/BeamGlow.nasset)
+- [Week12Particles/Materials/StarSprite.nasset](../Samples/Week12Particles/Materials/StarSprite.nasset)
+- [Week12Particles/Materials/ThrusterGlow.nasset](../Samples/Week12Particles/Materials/ThrusterGlow.nasset)
+- [Week12Particles/Materials/ThrusterStreak.nasset](../Samples/Week12Particles/Materials/ThrusterStreak.nasset)
+- [Week12Particles/Materials/WarmSprite.nasset](../Samples/Week12Particles/Materials/WarmSprite.nasset)
+- [Week12Particles/Meshes/ThrusterStreak/ThrusterStreak.nasset](../Samples/Week12Particles/Meshes/ThrusterStreak/ThrusterStreak.nasset)
+- [Week12Particles/Particles/BackThruster.nasset](../Samples/Week12Particles/Particles/BackThruster.nasset)
+- [Week12Particles/Particles/BeamTest.nasset](../Samples/Week12Particles/Particles/BeamTest.nasset)
+- [Week12Particles/Particles/DefaultTest_SplashLOD.nasset](../Samples/Week12Particles/Particles/DefaultTest_SplashLOD.nasset)
+- [Week12Particles/Particles/EditorDemo.nasset](../Samples/Week12Particles/Particles/EditorDemo.nasset)
+- [Week12Particles/Particles/RibbonTest.nasset](../Samples/Week12Particles/Particles/RibbonTest.nasset)
+- [Week12Particles/Textures/BeamGlow.nasset](../Samples/Week12Particles/Textures/BeamGlow.nasset)
+- [Week12Particles/Textures/SpotLightWarm.nasset](../Samples/Week12Particles/Textures/SpotLightWarm.nasset)
+- [Week12Particles/Textures/StarParticle.nasset](../Samples/Week12Particles/Textures/StarParticle.nasset)
+- [Week12Particles/Textures/ThrusterConeFade.nasset](../Samples/Week12Particles/Textures/ThrusterConeFade.nasset)
+- [Week12Particles/Textures/ThrusterGlow.nasset](../Samples/Week12Particles/Textures/ThrusterGlow.nasset)
+
+## Resources
+
+### Resources/Branding
+
+- [Nog.png](../Resources/Branding/Nog.png)
+
+### Resources 최상위 파일
+
+- [Editor.rc](../Resources/Editor.rc) — 스플래시의 글꼴·로고와 콘텐츠 브라우저 아이콘을 Win32 리소스로 등록합니다.
+
+### Resources/Fonts
+
+- [Pretendard-Bold.otf](../Resources/Fonts/Pretendard-Bold.otf)
+- [Pretendard-OFL.txt](../Resources/Fonts/Pretendard-OFL.txt)
+- [Pretendard-Regular.otf](../Resources/Fonts/Pretendard-Regular.otf)
+- [Pretendard-SemiBold.otf](../Resources/Fonts/Pretendard-SemiBold.otf)
+
+### Resources/Lua
+
+- [Nog.d.lua](../Resources/Lua/Nog.d.lua) — 에디터 자동 완성에서 사용할 NogEngine Lua 바인딩의 타입·함수 선언입니다.
+
+### Resources/UE5ContentIcons
+
+- [AssetIcons/AnimSequence_64x.png](../Resources/UE5ContentIcons/AssetIcons/AnimSequence_64x.png)
+- [AssetIcons/Class_64x.png](../Resources/UE5ContentIcons/AssetIcons/Class_64x.png)
+- [AssetIcons/Default_64x.png](../Resources/UE5ContentIcons/AssetIcons/Default_64x.png)
+- [AssetIcons/LevelSequence_64x.png](../Resources/UE5ContentIcons/AssetIcons/LevelSequence_64x.png)
+- [AssetIcons/Material_64x.png](../Resources/UE5ContentIcons/AssetIcons/Material_64x.png)
+- [AssetIcons/ParticleSystem_64x.png](../Resources/UE5ContentIcons/AssetIcons/ParticleSystem_64x.png)
+- [AssetIcons/SkeletalMesh_64x.png](../Resources/UE5ContentIcons/AssetIcons/SkeletalMesh_64x.png)
+- [AssetIcons/Skeleton_64x.png](../Resources/UE5ContentIcons/AssetIcons/Skeleton_64x.png)
+- [AssetIcons/SourceCodeEditor_64x.png](../Resources/UE5ContentIcons/AssetIcons/SourceCodeEditor_64x.png)
+- [AssetIcons/StaticMesh_64x.png](../Resources/UE5ContentIcons/AssetIcons/StaticMesh_64x.png)
+- [AssetIcons/Texture2D_64x.png](../Resources/UE5ContentIcons/AssetIcons/Texture2D_64x.png)
+- [AssetIcons/World_64x.png](../Resources/UE5ContentIcons/AssetIcons/World_64x.png)
+- [Folders/Folder_Base_256x.png](../Resources/UE5ContentIcons/Folders/Folder_Base_256x.png)
+- [Sources.txt](../Resources/UE5ContentIcons/Sources.txt)
+
+## OBJFiles
+
+- [Cube_Quad.obj](../OBJFiles/Cube_Quad.obj)
+- [Monkey.obj](../OBJFiles/Monkey.obj)
+- [Monkey_Quad.obj](../OBJFiles/Monkey_Quad.obj)
+- [Plane_Quad_Concave.obj](../OBJFiles/Plane_Quad_Concave.obj)
+- [Plane_Quad_Convex.obj](../OBJFiles/Plane_Quad_Convex.obj)
+- [Prisoner_Capoeira.obj](../OBJFiles/Prisoner_Capoeira.obj)
+- [shiny_Rayquaza.obj](../OBJFiles/shiny_Rayquaza.obj)
+
+## scenes
+
+- [Default.json](../scenes/Default.json)
+- [Week1.json](../scenes/Week1.json)
+
+## Docs
+
+- [ApiReference.dox](../Docs/ApiReference.dox) — 엔진 API의 개요·사용 흐름과 모듈별 Doxygen 그룹을 정의합니다.
+- [Documentation.css](../Docs/Documentation.css) — 엔진 구조 페이지의 기본 스타일입니다.
+- [Doxyfile](../Docs/Doxyfile) — API 참조와 클래스 계층도 생성을 위한 Doxygen 설정입니다.
+- [DoxygenLayout.xml](../Docs/DoxygenLayout.xml) — 생성된 API 문서의 메뉴와 분류를 정의합니다.
+- [File-Index.md](../Docs/File-Index.md) — 저장소 전체 파일의 경로와 설명을 찾는 목차입니다.
+- [Graphs/Core.dot](../Docs/Graphs/Core.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/CoreUObject.dot](../Docs/Graphs/CoreUObject.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Editor.dot](../Docs/Graphs/Editor.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Engine.dot](../Docs/Graphs/Engine.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Frame.dot](../Docs/Graphs/Frame.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/ImGui.dot](../Docs/Graphs/ImGui.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Lifetime.dot](../Docs/Graphs/Lifetime.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Nog.dot](../Docs/Graphs/Nog.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Persistence.dot](../Docs/Graphs/Persistence.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Platform.dot](../Docs/Graphs/Platform.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/RenderCore.dot](../Docs/Graphs/RenderCore.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Renderer.dot](../Docs/Graphs/Renderer.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Graphs/Serialization.dot](../Docs/Graphs/Serialization.dot) — 문서 생성에서 렌더링하는 Graphviz 구조도 원본입니다.
+- [Index.html](../Docs/Index.html) — 문서 빌드가 모듈 정보와 구조도를 주입하는 엔진 구조 페이지입니다.
+- [Modules.json](../Docs/Modules.json) — 문서 화면에서 사용하는 모듈 설명을 제공합니다.
+- [nog-engine-atlas.html](../Docs/nog-engine-atlas.html) — 엔진 시스템을 시각적으로 탐색하는 엔진 지도입니다.
+- [Portfolio.md](../Docs/Portfolio.md) — 엔진 계층, 데이터 흐름과 기준 버전의 포트폴리오 문서입니다.
+- [ReferencePolicy.md](../Docs/ReferencePolicy.md) — 포인터, 객체 핸들과 GUID의 소유권·저장 정책입니다.
+- [Tools.json](../Docs/Tools.json) — 문서 생성 도구의 버전, 다운로드 주소와 검증 해시입니다.
+- [Weekly-Notes.md](../Docs/Weekly-Notes.md) — 주차별 핵심 개념, 동작 예제와 현재 엔진의 코드 경로입니다.
+
+## Scripts
+
+- [BuildDocumentation.ps1](../Scripts/BuildDocumentation.ps1) — 소스 주석과 모듈 의존성을 API 문서 및 구조도로 빌드합니다.
+- [EmbedLuaBootstrap.ps1](../Scripts/EmbedLuaBootstrap.ps1) — Lua VM의 부트스트랩 스크립트를 빌드에서 포함할 C++ 헤더로 변환합니다.
+- [FilterDocumentation.ps1](../Scripts/FilterDocumentation.ps1) — Doxygen이 엔진 매크로와 C++ 선언을 읽을 수 있게 문서 입력을 가공합니다.
+- [premake5.exe](../Scripts/premake5.exe)
+- [StageGameRuntime.ps1](../Scripts/StageGameRuntime.ps1) — 독립 실행에 필요한 실행 파일과 빌드 구성별 DLL을 런타임 폴더에 모읍니다.
+- [StageLanguageServers.ps1](../Scripts/StageLanguageServers.ps1) — Lua·HLSL 편집기의 언어 서버와 엔진 API 선언을 실행 폴더에 배치합니다.
+- [StageRuntimeContent.ps1](../Scripts/StageRuntimeContent.ps1) — 에디터와 게임 실행에 사용할 엔진 콘텐츠·셰이더 및 템플릿을 구성에 맞게 배치합니다.
+
+## VcpkgPorts
+
+### VcpkgPorts/directxtex
+
+- [portfile.cmake](../VcpkgPorts/directxtex/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/directxtex/vcpkg.json)
+
+### VcpkgPorts/fbxsdk
+
+- [portfile.cmake](../VcpkgPorts/fbxsdk/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/fbxsdk/vcpkg.json)
+
+### VcpkgPorts/hlsl-language-server
+
+- [portfile.cmake](../VcpkgPorts/hlsl-language-server/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/hlsl-language-server/vcpkg.json)
+
+### VcpkgPorts/imanim
+
+- [CMakeLists.txt](../VcpkgPorts/imanim/CMakeLists.txt)
+- [portfile.cmake](../VcpkgPorts/imanim/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/imanim/vcpkg.json)
+
+### VcpkgPorts/imgui-color-text-edit
+
+- [CMakeLists.txt](../VcpkgPorts/imgui-color-text-edit/CMakeLists.txt)
+- [complete-async-suggestions.patch](../VcpkgPorts/imgui-color-text-edit/complete-async-suggestions.patch)
+- [portfile.cmake](../VcpkgPorts/imgui-color-text-edit/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/imgui-color-text-edit/vcpkg.json)
+
+### VcpkgPorts/imgui-neo-sequencer
+
+- [CMakeLists.txt](../VcpkgPorts/imgui-neo-sequencer/CMakeLists.txt)
+- [portfile.cmake](../VcpkgPorts/imgui-neo-sequencer/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/imgui-neo-sequencer/vcpkg.json)
+
+### VcpkgPorts/imgui-node-editor
+
+- [CMakeLists.txt](../VcpkgPorts/imgui-node-editor/CMakeLists.txt)
+- [portfile.cmake](../VcpkgPorts/imgui-node-editor/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/imgui-node-editor/vcpkg.json)
+
+### VcpkgPorts/imterm
+
+- [embedded-output.patch](../VcpkgPorts/imterm/embedded-output.patch)
+- [portfile.cmake](../VcpkgPorts/imterm/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/imterm/vcpkg.json)
+
+### VcpkgPorts/kubazip
+
+- [disable-werror.patch](../VcpkgPorts/kubazip/disable-werror.patch)
+- [fix-name-conflict.patch](../VcpkgPorts/kubazip/fix-name-conflict.patch)
+- [fix-project-version.patch](../VcpkgPorts/kubazip/fix-project-version.patch)
+- [kubazipConfig.cmake](../VcpkgPorts/kubazip/kubazipConfig.cmake)
+- [LICENSE](../VcpkgPorts/kubazip/LICENSE)
+- [portfile.cmake](../VcpkgPorts/kubazip/portfile.cmake)
+- [usage](../VcpkgPorts/kubazip/usage)
+- [vcpkg.json](../VcpkgPorts/kubazip/vcpkg.json)
+
+### VcpkgPorts/lua-language-server
+
+- [portfile.cmake](../VcpkgPorts/lua-language-server/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/lua-language-server/vcpkg.json)
+
+### VcpkgPorts/nvapi
+
+- [portfile.cmake](../VcpkgPorts/nvapi/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/nvapi/vcpkg.json)
+
+### VcpkgPorts/nvcloth
+
+- [CMakeLists.txt](../VcpkgPorts/nvcloth/CMakeLists.txt)
+- [portfile.cmake](../VcpkgPorts/nvcloth/portfile.cmake)
+- [vcpkg.json](../VcpkgPorts/nvcloth/vcpkg.json)
+
+## 저장소 루트
+
+- [.gitattributes](../.gitattributes) — 소스와 패치의 줄 끝 처리 규칙입니다.
+- [.gitignore](../.gitignore) — 생성된 솔루션·빌드 출력·로컬 설정의 추적 제외 규칙입니다.
+- [Build.bat](../Build.bat) — 빌드 도구를 확인하고 의존성과 솔루션을 준비합니다.
+- [Directory.Build.props](../Directory.Build.props) — Visual Studio 프로젝트가 공유하는 vcpkg 설정입니다.
+- [Directory.Build.targets](../Directory.Build.targets) — 빌드 결과에 런타임 파일을 배치하는 규칙입니다.
+- [ModuleDependencies.json](../ModuleDependencies.json) — 모듈별 공개·비공개 의존성의 기준 데이터입니다.
+- [Nog.ico](../Nog.ico)
+- [Premake.bat](../Premake.bat) — 선택한 Visual Studio 버전의 솔루션을 생성합니다.
+- [premake5.lua](../premake5.lua) — 프로젝트, 빌드 구성과 생성 코드를 조합합니다.
+- [README.md](../README.md) — 프로젝트 소개, 주차별 목차와 빌드 안내입니다.
+- [small.ico](../small.ico)
+- [vcpkg-configuration.json](../vcpkg-configuration.json) — vcpkg 레지스트리의 기준 버전과 포트 경로를 지정합니다.
+- [vcpkg.json](../vcpkg.json) — 필요한 외부 패키지와 의존성 집합입니다.

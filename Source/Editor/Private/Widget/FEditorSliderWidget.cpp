@@ -1,3 +1,9 @@
+/**
+ * @file FEditorSliderWidget.cpp
+ * @brief 정수·실수 값을 제한된 범위에서 드래그하거나 슬라이더로 편집합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Widget/FEditorSliderWidget.h"
 
 #include <imgui.h>

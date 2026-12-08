@@ -1,3 +1,9 @@
+/**
+ * @file ALandscapeStreamingProxy.cpp
+ * @brief 분할 지형의 개별 영역을 루트 지형에 연결하고 영역 위치를 보존합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Landscape/ALandscapeStreamingProxy.h"
 #include "Engine/Landscape/ALandscape.h"
 #include "Engine/Landscape/ULandscapeComponent.h"

@@ -1,3 +1,9 @@
+/**
+ * @file UUserWidget.h
+ * @brief 런타임 위젯 트리의 루트와 생성·제거 수명 및 HUD 등록을 관리합니다.
+ * @ingroup Engine
+ */
+
 #pragma once
 
 #include "Core/ReflectionMacros.h"

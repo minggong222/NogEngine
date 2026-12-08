@@ -1,3 +1,9 @@
+/**
+ * @file FLandscapeWidget.cpp
+ * @brief 지형 에셋 설정과 브러시 도구를 편집 모드의 UI에 연결합니다.
+ * @ingroup Editor
+ */
+
 #include "Editor/Landscape/FLandscapeWidget.h"
 #include "EditorStyle.h"
 #include "Editor/FEditorContext.h"

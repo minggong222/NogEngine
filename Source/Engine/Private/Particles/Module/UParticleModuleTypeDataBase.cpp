@@ -1,3 +1,9 @@
+/**
+ * @file UParticleModuleTypeDataBase.cpp
+ * @brief 이미터 유형별 설정과 런타임 인스턴스 생성의 공통 계약을 제공합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/Module/UParticleModuleTypeDataBase.h"
 #include "Engine/Particles/FParticleEmitterInstance.h"
 

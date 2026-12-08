@@ -1,3 +1,5 @@
+# 소스 주석과 모듈 의존성을 API 문서 및 구조도로 빌드합니다.
+
 param([switch]$InstallTools, [switch]$AllowIncompleteDocumentation)
 
 Set-StrictMode -Version Latest

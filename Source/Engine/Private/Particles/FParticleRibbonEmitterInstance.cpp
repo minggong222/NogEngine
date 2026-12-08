@@ -1,3 +1,9 @@
+/**
+ * @file FParticleRibbonEmitterInstance.cpp
+ * @brief 리본 입자의 점 순서와 폭을 연결된 트레일 렌더 데이터로 구성합니다.
+ * @ingroup Engine
+ */
+
 #include "Engine/Particles/FParticleRibbonEmitterInstance.h"
 #include "Engine/Particles/FBaseParticle.h"
 #include "Engine/Particles/FParticleRenderData.h"

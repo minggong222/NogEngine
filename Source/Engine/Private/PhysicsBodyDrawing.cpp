@@ -1,3 +1,9 @@
+/**
+ * @file PhysicsBodyDrawing.cpp
+ * @brief 충돌 형상과 물리 바디 상태를 에디터 디버그 도형으로 그립니다.
+ * @ingroup Engine
+ */
+
 #include "Core/Types.h"
 #include "Engine/PhysicsBodyDrawing.h"
 #include "Asset/UTexture2D.h"
