@@ -18,7 +18,7 @@
 namespace Asset {
 
     /**
-     * @brief Macaw 에셋 파일의 페이로드 종류를 구분합니다.
+     * @brief Nog 에셋 파일의 페이로드 종류를 구분합니다.
      */
     UENUM()
     enum class EAssetType : Uint32 {

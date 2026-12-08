@@ -27,7 +27,7 @@ FLandscapeDepthVertex VertexMain(float3 Position : POSITION) {
 }
 
 void PixelMain(FLandscapeDepthVertex Input) {
-    ApplyMacawPixelCoverage(Input.mQuadPosition);
+    ApplyNogPixelCoverage(Input.mQuadPosition);
 }
 
 static const float3 LandscapeLodColors[10] = {
@@ -44,8 +44,8 @@ static const float3 LandscapeLodColors[10] = {
 };
 
 float4 LodColorPixelMain(FLandscapeDepthVertex Input) : SV_TARGET {
-#if defined(MacawLandscapeHoles)
-    ApplyMacawPixelCoverage(Input.mQuadPosition);
+#if defined(NogLandscapeHoles)
+    ApplyNogPixelCoverage(Input.mQuadPosition);
 #endif
 
     const uint ColorIndex = min(LandscapeDrawLod, 9u);
@@ -53,8 +53,8 @@ float4 LodColorPixelMain(FLandscapeDepthVertex Input) : SV_TARGET {
 }
 
 float4 WireframePixelMain(FLandscapeDepthVertex Input) : SV_TARGET {
-#if defined(MacawLandscapeHoles)
-    ApplyMacawPixelCoverage(Input.mQuadPosition);
+#if defined(NogLandscapeHoles)
+    ApplyNogPixelCoverage(Input.mQuadPosition);
 #endif
 
     return float4(0.025f, 0.025f, 0.025f, 0.85f);
@@ -76,8 +76,8 @@ float4 BrushPixelMain(FLandscapeDepthVertex Input) : SV_TARGET {
     const float Weight = {Alpha * Alpha * (3.0f - 2.0f * Alpha)};
 
     clip(Remaining);
-#if defined(MacawLandscapeHoles)
-    ApplyMacawPixelCoverage(Input.mQuadPosition);
+#if defined(NogLandscapeHoles)
+    ApplyNogPixelCoverage(Input.mQuadPosition);
 #endif
 
     const float OuterInset = {min(1.75f, 0.45f * LandscapeBrushCenterRadii.z / PixelWidth)};

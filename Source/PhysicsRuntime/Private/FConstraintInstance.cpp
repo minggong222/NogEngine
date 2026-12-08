@@ -165,7 +165,7 @@ namespace PhysicsRuntime {
         mConstraintHandle = physx::PxD6JointCreate(PxGetPhysics(), Actor2, PhysicsRuntime::ToPxTransform(Local2), Actor1, PhysicsRuntime::ToPxTransform(Local1));
 
         if (mConstraintHandle == nullptr) {
-            MACAW_LOG(LogConstraint, Warning, "Cannot create a PhysX D6 joint.");
+            NOG_LOG(LogConstraint, Warning, "Cannot create a PhysX D6 joint.");
 
             return false;
         }
@@ -250,7 +250,7 @@ namespace PhysicsRuntime {
         FTransform Result{};
 
         if (!Matrix.TryGetTransform(Result) || std::abs(Matrix.Determinant() - 1.0f) > 0.01f) {
-            MACAW_LOG(LogConstraint, Warning, "The constraint frame axes are not orthonormal.");
+            NOG_LOG(LogConstraint, Warning, "The constraint frame axes are not orthonormal.");
         }
 
         Result.mScale = FVector{1.0f, 1.0f, 1.0f};

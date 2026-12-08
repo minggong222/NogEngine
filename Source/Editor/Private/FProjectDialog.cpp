@@ -23,10 +23,11 @@ namespace Editor {
         Dialog.lStructSize = sizeof(Dialog);
         Dialog.hwndOwner = static_cast<HWND>(Owner);
         Dialog.lpstrTitle = Create ? L"Create Project - choose a name and parent folder" : L"Open Project";
-        Dialog.lpstrFilter = L"Macaw Project (*.mproject)\0*.mproject\0";
+        Dialog.lpstrFilter = Create ? L"Nog Project (*.nproject)\0*.nproject\0"
+            : L"Nog Projects\0*.nproject;*.mproject\0";
         Dialog.lpstrFile = Buffer.data();
         Dialog.nMaxFile = static_cast<DWORD>(Buffer.size());
-        Dialog.lpstrDefExt = L"mproject";
+        Dialog.lpstrDefExt = L"nproject";
         Dialog.Flags = OFN_EXPLORER | OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | (Create ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
 
         if (!(Create ? GetSaveFileNameW(&Dialog) : GetOpenFileNameW(&Dialog))) {

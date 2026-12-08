@@ -465,7 +465,7 @@ namespace Editor {
 
 			if (Extension == ".fbx") {
 				mVehicleMeshCandidates.push_back({RelativeUtf8 + " [FBX]", FullPath});
-			} else if (Extension == ".masset") {
+			} else if (Core::FilePath::IsAssetPath(FullPath)) {
 				Asset::EAssetType Type{};
 				Core::FString TypeError{};
 				if (Asset::FAssetFile::GetType(FullPath, Type, TypeError) && Type == Asset::EAssetType::Mesh) {

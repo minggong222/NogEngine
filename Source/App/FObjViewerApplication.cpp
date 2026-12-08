@@ -45,7 +45,7 @@ namespace App {
      * @brief 독립 뷰어의 창과 이벤트 루프를 실행합니다.
      */
     int App::FObjViewerApplication::Run() {
-        if (!mPlatform.Create(L"Macaw OBJ Viewer", 1280, 900)) {
+        if (!mPlatform.Create(L"Nog OBJ Viewer", 1280, 900)) {
             return 1;
         }
 

@@ -5,7 +5,7 @@
 
 #include "LightingCommon.hlsli"
 
-#if !defined(MACAW_GBUFFER)
+#if !defined(NOG_GBUFFER)
 #include "PixelLighting.hlsli"
 #endif
 
@@ -22,7 +22,7 @@ FSurfaceMaterial ReadSurfaceMaterial(FPixelInput Input) {
     Surface.mColor = BaseColor * Input.mColor * BaseColorTexture.Sample(MaterialSampler, Input.mUV);
     Surface.mNormal = SafeNormal(Input.mNormal);
 
-#if defined(MACAW_PREVIEW_FLOOR)
+#if defined(NOG_PREVIEW_FLOOR)
     Surface.mColor.rgb *= PreviewFloorGrid(Input.mUV, Surface.mNormal.z);
 #endif
 
@@ -30,7 +30,7 @@ FSurfaceMaterial ReadSurfaceMaterial(FPixelInput Input) {
     Surface.mNormal = MappedNormal(Surface.mNormal, Input.mTangent, NormalMapTexture.Sample(MaterialSampler, Input.mUV).xyz);
 #endif
 
-#if !defined(MACAW_UNLIT) && !defined(WORLD_NORMAL)
+#if !defined(NOG_UNLIT) && !defined(WORLD_NORMAL)
     Surface.mSpecularTint = SpecularColor.rgb;
     Surface.mEmissive = EmissiveColor.rgb;
 
@@ -63,7 +63,7 @@ FSurfaceMaterial ReadSurfaceMaterial(FPixelInput Input) {
     return Surface;
 }
 
-#if defined(MACAW_GBUFFER)
+#if defined(NOG_GBUFFER)
 struct FGBufferOutput {
     float4 mColor : SV_TARGET0;
     float4 mNormal : SV_TARGET1;
@@ -79,7 +79,7 @@ FGBufferOutput PixelMain(FPixelInput Input) {
     Output.mColor = Surface.mColor;
     Output.mNormal = float4(Surface.mNormal, SurfaceParameters.y);
 
-#if defined(MACAW_UNLIT)
+#if defined(NOG_UNLIT)
     Output.mNormal.w = -1.0f;
 #elif defined(LIGHTING_MODEL_GOURAUD)
     Output.mAmbient.rgb = Input.mDiffuse;
@@ -90,7 +90,7 @@ FGBufferOutput PixelMain(FPixelInput Input) {
     Output.mAmbient.rgb = AmbientColor.rgb;
     Output.mReflection.rgb = Surface.mReflectionTint;
 
-#if defined(MACAW_RECEIVE_SHADOWS)
+#if defined(NOG_RECEIVE_SHADOWS)
     Output.mSpecular.w = 1.0f;
 #endif
 #endif
@@ -103,7 +103,7 @@ float4 PixelMain(FPixelInput Input) : SV_TARGET {
 
 #if defined(WORLD_NORMAL)
     return float4(Surface.mNormal * 0.5f + 0.5f, 1.0f);
-#elif defined(MACAW_UNLIT)
+#elif defined(NOG_UNLIT)
     return Surface.mColor;
 #else
 #if defined(LIGHTING_MODEL_GOURAUD)

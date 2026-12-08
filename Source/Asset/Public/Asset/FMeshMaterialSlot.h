@@ -49,7 +49,7 @@ namespace Asset {
         Core::FString mName{};
 
         /**
-         * @brief Content 기준 .masset 재질 에셋 경로이며 빈 경로는 기본 재질입니다.
+         * @brief Content 기준 .nasset 재질 에셋 경로이며 빈 경로는 기본 재질입니다.
          */
         Core::FString mMaterialPath{};
     };

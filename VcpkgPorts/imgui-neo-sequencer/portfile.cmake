@@ -7,7 +7,7 @@ vcpkg_from_github(
     SHA512 1abd7ad175439ed19c99bc30ab54e5791f2dae18bc93e6a6d9510911137b49a4c99782e2540b8565abce4b63d9fb29f6bc3a4d21c4f09d02da8cf4fadc0b22ef
 )
 
-# Macaw의 키 드래그가 픽셀을 프레임으로 환산할 수 있도록 내부 프레임 폭 조회 함수를 공개합니다.
+# Nog의 키 드래그가 픽셀을 프레임으로 환산할 수 있도록 내부 프레임 폭 조회 함수를 공개합니다.
 vcpkg_replace_string("${SourcePath}/imgui_neo_sequencer.h"
     "IMGUI_API NeoFrameRange NeoGetViewRange();"
     "IMGUI_API NeoFrameRange NeoGetViewRange();\n    IMGUI_API float NeoGetFrameWidth();"

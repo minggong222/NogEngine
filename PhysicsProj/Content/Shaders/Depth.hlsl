@@ -20,7 +20,7 @@ cbuffer ObjectConstants : register(b0) {
  * @brief 깊이 패스 정점 셰이더가 읽는 위치와 인스턴스 월드 행렬 입력입니다.
  */
 struct FDepthInput {
-#ifdef MacawSkinned
+#ifdef NogSkinned
     /**
      * @brief 베이스 패스와 동일한 본 인덱스입니다.
      */
@@ -35,7 +35,7 @@ struct FDepthInput {
      */
     float3 mPosition : POSITION;
 
-#ifdef MacawInstanced
+#ifdef NogInstanced
     /**
      * @brief 인스턴스 월드 행렬의 첫 번째 행입니다.
      */
@@ -64,11 +64,11 @@ struct FDepthInput {
  * @return 깊이 패스 클립 공간 위치입니다.
  */
 float4 VertexMain(FDepthInput Input) : SV_POSITION {
-#ifdef MacawSkinned
+#ifdef NogSkinned
     // 그림자도 현재 포즈의 위치를 사용하여 본체와 실루엣을 일치시킵니다.
     Input.mPosition = SkinPosition(Input.mPosition, Input.mBoneIndices, Input.mBoneWeights);
 #endif
-#ifdef MacawInstanced
+#ifdef NogInstanced
     row_major float4x4 ObjectWorld = {float4x4(Input.mWorld0, Input.mWorld1, Input.mWorld2, Input.mWorld3)};
 #else
     row_major float4x4 ObjectWorld = {World};

@@ -275,7 +275,7 @@ namespace Editor {
         }
 
         if (ImGui::BeginDragDropTargetCustom(ImRect{Origin, {Origin.x + Size.x, Origin.y + Size.y}}, ImGui::GetID("RuleVariableDrop"))) {
-            if (const ImGuiPayload* Payload{ImGui::AcceptDragDropPayload("MACAW_ANIM_GRAPH_VARIABLE")}; Payload != nullptr && Payload->Data != nullptr && Payload->DataSize > 1 && static_cast<const char*>(Payload->Data)[Payload->DataSize - 1] == '\0') {
+            if (const ImGuiPayload* Payload{ImGui::AcceptDragDropPayload("NOG_ANIM_GRAPH_VARIABLE")}; Payload != nullptr && Payload->Data != nullptr && Payload->DataSize > 1 && static_cast<const char*>(Payload->Data)[Payload->DataSize - 1] == '\0') {
                 const Core::FString Name{static_cast<const char*>(Payload->Data)};
                 TrackGraphEdit(RuleEditor->AddVariable(Name, Events.mPointerPosition));
             }

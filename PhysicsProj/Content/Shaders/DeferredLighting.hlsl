@@ -1,5 +1,5 @@
 #define LIGHTING_MODEL_PHONG 1
-#define MACAW_RECEIVE_SHADOWS 1
+#define NOG_RECEIVE_SHADOWS 1
 #include "PixelLighting.hlsli"
 
 cbuffer DeferredConstants : register(b0) {

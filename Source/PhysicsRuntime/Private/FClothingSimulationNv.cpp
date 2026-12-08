@@ -224,7 +224,7 @@ namespace PhysicsRuntime {
 
         // NvCloth는 앞의 32개만 쓰므로 넘으면 뒤쪽 충돌체가 빠진다는 것을 알립니다.
         if (mAggregatedCollisions.mSpheres.size() > MaxClothCollisionShapes || mAggregatedCollisions.mSphereConnections.size() > MaxClothCollisionShapes || NumPlanes > MaxClothCollisionShapes) {
-            MACAW_LOG(LogCloth, Warning, "Cloth collision has {} spheres, {} capsules and {} planes. Only the first {} of each are used. Assign a smaller physics asset to the clothing asset.", mAggregatedCollisions.mSpheres.size(), mAggregatedCollisions.mSphereConnections.size(), NumPlanes, MaxClothCollisionShapes);
+            NOG_LOG(LogCloth, Warning, "Cloth collision has {} spheres, {} capsules and {} planes. Only the first {} of each are used. Assign a smaller physics asset to the clothing asset.", mAggregatedCollisions.mSpheres.size(), mAggregatedCollisions.mSphereConnections.size(), NumPlanes, MaxClothCollisionShapes);
         }
 
         mCollisionsDirty = false;
@@ -389,7 +389,7 @@ namespace PhysicsRuntime {
         }
 
         if (Module.GetSoftwareFactory() == nullptr || Module.GetMeshQuadifier() == nullptr) {
-            MACAW_LOG(LogCloth, Error, "Cannot initialize cloth simulation without a factory.");
+            NOG_LOG(LogCloth, Error, "Cannot initialize cloth simulation without a factory.");
 
             return false;
         }
@@ -399,7 +399,7 @@ namespace PhysicsRuntime {
         mSolver = mFactory->createSolver();
 
         if (mSolver == nullptr) {
-            MACAW_LOG(LogCloth, Error, "Cannot create the NvCloth solver.");
+            NOG_LOG(LogCloth, Error, "Cannot create the NvCloth solver.");
             mFactory = nullptr;
             mMeshQuadifier = nullptr;
 
@@ -471,7 +471,7 @@ namespace PhysicsRuntime {
         nv::cloth::Fabric* Fabric{NvClothCookFabricFromMesh(mFactory, MeshDesc, ToPxVec3(mGravity.Normalized()), &PhaseTypes, true)};
 
         if (Fabric == nullptr) {
-            MACAW_LOG(LogCloth, Error, "Cannot cook a cloth fabric for the {}x{} grid.", Width, Height);
+            NOG_LOG(LogCloth, Error, "Cannot cook a cloth fabric for the {}x{} grid.", Width, Height);
 
             return false;
         }
@@ -487,7 +487,7 @@ namespace PhysicsRuntime {
         LodData.mCloth = mFactory->createCloth(MakeRange(LodData.mRestPositions), *Fabric);
 
         if (LodData.mCloth == nullptr) {
-            MACAW_LOG(LogCloth, Error, "Cannot create cloth for the {}x{} grid.", Width, Height);
+            NOG_LOG(LogCloth, Error, "Cannot create cloth for the {}x{} grid.", Width, Height);
             ReleaseLodData(LodData);
 
             return false;
@@ -512,7 +512,7 @@ namespace PhysicsRuntime {
         mGridWidth = Width;
         mGridHeight = Height;
 
-        MACAW_LOG(LogCloth, Log, "Created a {}x{} grid cloth with {} phases.", Width, Height, NewActor.mLodData[0].mPhaseConfigs.size());
+        NOG_LOG(LogCloth, Log, "Created a {}x{} grid cloth with {} phases.", Width, Height, NewActor.mLodData[0].mPhaseConfigs.size());
 
         return true;
     }
@@ -538,7 +538,7 @@ namespace PhysicsRuntime {
             const Index_t NumTriangles{PhysMesh.mIndices.size() / 3};
 
             if (NumVerts == 0 || NumTriangles == 0 || PhysMesh.mInverseMasses.size() != NumVerts) {
-                MACAW_LOG(LogCloth, Error, "Cannot create cloth LOD{}. The sim mesh is empty.", LodIndex);
+                NOG_LOG(LogCloth, Error, "Cannot create cloth LOD{}. The sim mesh is empty.", LodIndex);
 
                 for (FClothingActorNv::FActorLodData& CreatedLod : NewActor.mLodData) {
                     ReleaseLodData(CreatedLod);
@@ -584,7 +584,7 @@ namespace PhysicsRuntime {
             nv::cloth::Fabric* Fabric{NvClothCookFabricFromMesh(mFactory, mMeshQuadifier->getDescriptor(), ToPxVec3(mGravity.Normalized()), &PhaseTypes, true)};
 
             if (Fabric == nullptr) {
-                MACAW_LOG(LogCloth, Error, "Cannot cook a cloth fabric for LOD{}.", LodIndex);
+                NOG_LOG(LogCloth, Error, "Cannot cook a cloth fabric for LOD{}.", LodIndex);
 
                 for (FClothingActorNv::FActorLodData& CreatedLod : NewActor.mLodData) {
                     ReleaseLodData(CreatedLod);
@@ -604,7 +604,7 @@ namespace PhysicsRuntime {
             ActorLodData.mCloth = mFactory->createCloth(MakeRange(ActorLodData.mRestPositions), *Fabric);
 
             if (ActorLodData.mCloth == nullptr) {
-                MACAW_LOG(LogCloth, Error, "Cannot create cloth for LOD{}.", LodIndex);
+                NOG_LOG(LogCloth, Error, "Cannot create cloth for LOD{}.", LodIndex);
                 ReleaseLodData(ActorLodData);
 
                 for (FClothingActorNv::FActorLodData& CreatedLod : NewActor.mLodData) {
@@ -672,7 +672,7 @@ namespace PhysicsRuntime {
         // 새 천이 현재 상세 단계로 솔버에 들어가도록 모든 천을 다시 검사합니다.
         UpdateLod(mCurrentMeshLodIndex == InvalidIndex ? 0 : mCurrentMeshLodIndex, ComponentToWorld, ComponentSpaceTransforms, RefToLocals, true, true);
 
-        MACAW_LOG(LogCloth, Log, "Created a cloth actor with {} LODs and {} particles.", mActors.back().mLodData.size(), Asset.mLodData[0].mPhysicalMeshData.mVertices.size());
+        NOG_LOG(LogCloth, Log, "Created a cloth actor with {} LODs and {} particles.", mActors.back().mLodData.size(), Asset.mLodData[0].mPhysicalMeshData.mVertices.size());
 
         return true;
     }
@@ -1265,7 +1265,7 @@ namespace PhysicsRuntime {
             FClothSimulData& ClothData{OutData[Actor.mSimDataIndex]};
 
             if (ReferenceBoneIndex >= Context.mBoneTransforms.size()) {
-                MACAW_LOG(LogCloth, Warning, "Failed to write back cloth simulation data because the bone transforms are invalid.");
+                NOG_LOG(LogCloth, Warning, "Failed to write back cloth simulation data because the bone transforms are invalid.");
                 ClothData.Reset();
 
                 return;

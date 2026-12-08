@@ -2575,7 +2575,7 @@ namespace Editor {
 				std::filesystem::path AssetPath{SourcePath};
 
 				if (Extension == ".fbx") {
-					const std::filesystem::path SiblingAsset{SourcePath.parent_path() / (SourcePath.stem().wstring() + L".masset")};
+					const std::filesystem::path SiblingAsset{SourcePath.parent_path() / (SourcePath.stem().wstring() + L".nasset")};
 					Asset::EAssetType SiblingType{};
 					Core::FString TypeError{};
 
@@ -2597,7 +2597,7 @@ namespace Editor {
 
 						AssetPath = ImportedPath;
 					}
-				} else if (Extension != ".masset") {
+				} else if (!Core::FilePath::IsAssetPath(SourcePath)) {
 					Error = "Unsupported mesh file extension: " + Extension;
 					return false;
 				}

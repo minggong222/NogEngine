@@ -33,7 +33,7 @@ DECLARE_LOG_CATEGORY_EXTERN(LogTemp, Log, All); ///< 다른 로그 범주를 지
  * @param Format std::format에서 사용하는 서식 문자열입니다.
  * @param ... 서식에 사용할 인수입니다.
  */
-#define MACAW_LOG(CategoryName, Verbosity, Format, ...) \
+#define NOG_LOG(CategoryName, Verbosity, Format, ...) \
     do { \
         static_assert(::Core::ELogVerbosity::Verbosity >= ::Core::ELogVerbosity::Fatal && ::Core::ELogVerbosity::Verbosity <= ::Core::ELogVerbosity::VeryVerbose); \
         if constexpr (::Core::ELogVerbosity::Verbosity == ::Core::ELogVerbosity::Fatal || ::Core::ELogVerbosity::Verbosity <= ::std::remove_cvref_t<decltype(CategoryName)>::CompileTimeVerbosity) { \
@@ -44,10 +44,10 @@ DECLARE_LOG_CATEGORY_EXTERN(LogTemp, Log, All); ///< 다른 로그 범주를 지
     } while (false)
 
 /**
- * @brief MACAW_LOG와 같은 인수를 받는 로그 호출 별칭입니다.
+ * @brief NOG_LOG와 같은 인수를 받는 로그 호출 별칭입니다.
  * @param CategoryName 로그 범주 변수입니다.
  * @param Verbosity 메시지 상세도 열거값의 이름입니다.
  * @param Format 로그 서식 문자열입니다.
  * @param ... 서식에 사용할 인수입니다.
  */
-#define UE_LOG(CategoryName, Verbosity, Format, ...) MACAW_LOG(CategoryName, Verbosity, Format __VA_OPT__(,) __VA_ARGS__)
+#define UE_LOG(CategoryName, Verbosity, Format, ...) NOG_LOG(CategoryName, Verbosity, Format __VA_OPT__(,) __VA_ARGS__)

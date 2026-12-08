@@ -13,7 +13,7 @@
 
 /**
  * @brief 명령행을 해석하고 게임 애플리케이션을 실행합니다.
- * @details 기본 프로젝트는 실행 파일 옆의 Game.mproject이며, `--project <경로>`로 다른 프로젝트를 지정할 수 있습니다.
+ * @details 기본 프로젝트는 실행 파일 옆의 Game.nproject이며, `--project <경로>`로 다른 프로젝트를 지정할 수 있습니다.
  * @return 정상 종료하면 0, COM 초기화·명령행 해석·게임 실행에 실패하면 1입니다.
  */
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
@@ -34,7 +34,14 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
         return 1;
     }
 
-    std::filesystem::path ProjectFile{std::filesystem::path{Executable.data()}.parent_path() / "Game.mproject"};
+    std::filesystem::path ProjectFile{std::filesystem::path{Executable.data()}.parent_path() / "Game.nproject"};
+    std::error_code Error{};
+    if (!std::filesystem::is_regular_file(ProjectFile, Error)) {
+        const auto LegacyProject{ProjectFile.parent_path() / "Game.mproject"};
+        if (std::filesystem::is_regular_file(LegacyProject, Error)) {
+            ProjectFile = LegacyProject;
+        }
+    }
     bool ValidArguments{true};
     int ArgumentCount{};
     wchar_t** Arguments{CommandLineToArgvW(GetCommandLineW(), &ArgumentCount)};
@@ -64,7 +71,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 
         Result = Application.Run(ProjectFile);
     } else {
-        Core::ErrorHandler::Report("Game", "Usage: MacawGame.exe [--project Project.mproject]", Core::ErrorHandler::EErrorLevel::Error);
+        Core::ErrorHandler::Report("Game", "Usage: NogGame.exe [--project Project.nproject]", Core::ErrorHandler::EErrorLevel::Error);
     }
 
     CoUninitialize();

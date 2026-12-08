@@ -39,13 +39,13 @@ namespace Engine {
     public:
         /**
          * @brief 현재 엔진이 지원하는 프로젝트 설정 파일의 버전을 반환합니다.
-         * @return 읽고 쓸 수 있는 .mproject 저장 형식 버전입니다.
+         * @return 읽고 쓸 수 있는 .nproject 저장 형식 버전입니다.
          */
         static Uint32 GetCurrentVersion();
 
         /**
          * @brief 빈 프로젝트 폴더에 템플릿 콘텐츠와 초기 장면 및 설정 파일을 생성합니다.
-         * @param[in] ProjectFile 생성하거나 열 프로젝트의 .mproject 파일 경로입니다.
+         * @param[in] ProjectFile 생성하거나 열 프로젝트의 .nproject 파일 경로입니다.
          * @param[in] TemplateDirectory 새 프로젝트에 복사할 템플릿 폴더입니다.
          * @param[out] Error 실패 원인을 받을 오류 문자열입니다.
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
@@ -54,7 +54,7 @@ namespace Engine {
 
         /**
          * @brief 프로젝트 설정의 버전과 콘텐츠 경로를 검증하여 현재 프로젝트로 엽니다.
-         * @param[in] ProjectFile 생성하거나 열 프로젝트의 .mproject 파일 경로입니다.
+         * @param[in] ProjectFile 생성하거나 열 프로젝트의 .nproject 파일 경로입니다.
          * @param[out] Error 실패 원인을 받을 오류 문자열입니다.
          * @return 요청한 처리를 완료하면 true, 실패하면 false입니다.
          */
@@ -138,7 +138,7 @@ namespace Engine {
         /**
          * @brief 콘텐츠 폴더 기준으로 저장하는 시작 장면의 상대 경로입니다.
          */
-        Core::FString mStartupScene{"Maps/Main.masset"};
+        Core::FString mStartupScene{"Maps/Main.nasset"};
 		Core::FString mDefaultGameMode{};
         bool mForwardShading{};
 

@@ -107,13 +107,13 @@ FLevelEditorToolkit::FEditorShell::~FEditorShell() = default;
 
 void FLevelEditorToolkit::FEditorShell::LoadBranding(RenderCore::IRendererModule* Renderer) {
     const HMODULE Module{GetModuleHandleW(nullptr)};
-    const HRSRC Resource{FindResourceW(Module, MAKEINTRESOURCEW(MacawBrandResource), RT_RCDATA)};
+    const HRSRC Resource{FindResourceW(Module, MAKEINTRESOURCEW(NogBrandResource), RT_RCDATA)};
     const HGLOBAL Data{Resource != nullptr ? LoadResource(Module, Resource) : nullptr};
     const auto* Bytes{Data != nullptr ? static_cast<const Uint8*>(LockResource(Data)) : nullptr};
     auto* Device{static_cast<ID3D11Device*>(Renderer->GetNativeDevice())};
     Asset::UTexture2D Texture{};
 
-    if (Bytes != nullptr && Device != nullptr && Texture.LoadFromMemory({Bytes, SizeofResource(Module, Resource)}, "Macaw.png", false) && Texture.CreateResources(Device)) {
+    if (Bytes != nullptr && Device != nullptr && Texture.LoadFromMemory({Bytes, SizeofResource(Module, Resource)}, "Nog.png", false) && Texture.CreateResources(Device)) {
         mBrandLogo = Texture.GetShaderResourceView();
     }
 }

@@ -1,5 +1,5 @@
-#ifndef MacawLandscapeHeightmapConstantsIncluded
-#define MacawLandscapeHeightmapConstantsIncluded
+#ifndef NogLandscapeHeightmapConstantsIncluded
+#define NogLandscapeHeightmapConstantsIncluded
 
 cbuffer LandscapeHeightmapConstants : register(b6) {
     float4 LandscapeHeightmapOriginAndQuadsPerMeter;

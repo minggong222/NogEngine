@@ -592,7 +592,7 @@ namespace Editor {
 		OutReport.mBuildId = Manifest.mBuildId;
 		OutReport.mOutputDirectory = Core::FilePath::ToGenericUtf8(FinalDir);
 
-		MACAW_LOG(LogWorldPartitionBuilder, Log,
+		NOG_LOG(LogWorldPartitionBuilder, Log,
 			"[WorldPartitionBuilder] Source={} Persistent={} Spatial={} Cells={} Bytes={} Time={:.3f}s Warnings={}",
 			OutReport.mSourceActorCount, OutReport.mPersistentActorCount, OutReport.mSpatialActorCount,
 			OutReport.mGeneratedCellCount, OutReport.mGeneratedFileBytes, OutReport.mBuildTimeSeconds, OutReport.mWarnings.size());

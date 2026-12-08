@@ -59,7 +59,7 @@ if (-not $ExecutableLinks.Success) {
     throw 'Could not read executable links from premake5.lua.'
 }
 $LinkedProjects = @([regex]::Matches($ExecutableLinks.Groups['Libraries'].Value, '"(?<Name>[A-Za-z][A-Za-z0-9]*)"') | ForEach-Object { $_.Groups['Name'].Value } | Where-Object { $Modules.Contains($_) })
-$Modules['Macaw'] = @{ Public = @(); Private = @(); Links = $LinkedProjects; Executable = $true }
+$Modules['Nog'] = @{ Public = @(); Private = @(); Links = $LinkedProjects; Executable = $true }
 $ProjectCount = $Modules.Count
 $ModuleDescriptions = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'Docs/Modules.json') -Raw | ConvertFrom-Json -AsHashtable
 New-Item -ItemType Directory -Path $ToolsDirectory -Force | Out-Null
@@ -106,7 +106,7 @@ $IncludePaths = [Collections.Generic.List[string]]::new()
 $GraphLines = [Collections.Generic.List[string]]::new()
 $ModuleRows = [Collections.Generic.List[string]]::new()
 $ModuleCount = 0
-$GraphLines.Add('digraph Macaw {')
+$GraphLines.Add('digraph Nog {')
 $GraphLines.Add('    graph [rankdir=LR, bgcolor="transparent", pad="0.3", nodesep="0.45", ranksep="0.8", outputorder=edgesfirst];')
 $GraphLines.Add('    node [shape=box, style="rounded,filled", fillcolor="#eef7f8", color="#9ebec5", fontname="' + $GraphFont + '", fontsize=15, margin="0.18,0.12"];')
 $GraphLines.Add('    edge [color="#247b88", fontname="' + $GraphFont + '", arrowsize=0.7];')
@@ -136,7 +136,7 @@ foreach ($ModuleName in $Modules.Keys) {
     $PrivateDependencies = if ($Executable) { '링크: ' + ($Module.Links -join ', ') } elseif ($Module.Private.Count -gt 0) { $Module.Private -join ', ' } else { '—' }
     $ModuleSource = if ($Executable) { 'Source/App' } else { "Source/$ModuleName/Public" }
     $ProjectBadge = if ($Executable) { '<span class="Tag">실행</span>' } else { '' }
-    $ModuleRows.Add('<tr><th scope="row"><a href="#Project-' + $ModuleName + '">' + $ModuleName + '</a>' + $ProjectBadge + '</th><td>' + [Net.WebUtility]::HtmlEncode($Description) + ' <a href="https://github.com/wewe231223/Macaw/tree/@@Revision@@/' + $ModuleSource + '">소스</a></td><td>' + [Net.WebUtility]::HtmlEncode($PublicDependencies) + '</td><td>' + [Net.WebUtility]::HtmlEncode($PrivateDependencies) + '</td></tr>')
+    $ModuleRows.Add('<tr><th scope="row"><a href="#Project-' + $ModuleName + '">' + $ModuleName + '</a>' + $ProjectBadge + '</th><td>' + [Net.WebUtility]::HtmlEncode($Description) + ' <a href="https://github.com/minggong222/NogEngine/tree/@@Revision@@/' + $ModuleSource + '">소스</a></td><td>' + [Net.WebUtility]::HtmlEncode($PublicDependencies) + '</td><td>' + [Net.WebUtility]::HtmlEncode($PrivateDependencies) + '</td></tr>')
     $Visibilities = if ($Executable) { @('Links') } else { @('Public', 'Private') }
     foreach ($Visibility in $Visibilities) {
         foreach ($Dependency in $Module[$Visibility]) {
@@ -226,13 +226,13 @@ try {
         & $FilterPath -SourcePath $SourceFile.FullName -OutputPath $FilteredPath
     }
     if ($IsWindows) {
-        $FilterCommand = 'MacawDocumentationFilter.cmd'
+        $FilterCommand = 'NogDocumentationFilter.cmd'
         $FilterReader = @'
 @echo off
 setlocal
-set "MacawDocumentationSource=%~f1"
-set "MacawDocumentationSource=%MacawDocumentationSource:@@Root@@\=%"
-type "@@Input@@\%MacawDocumentationSource%"
+set "NogDocumentationSource=%~f1"
+set "NogDocumentationSource=%NogDocumentationSource:@@Root@@\=%"
+type "@@Input@@\%NogDocumentationSource%"
 '@
         $FilterReader = $FilterReader.Replace('@@Root@@', $RepositoryRoot.Replace('/', '\')).Replace('@@Input@@', $FilterInputDirectory.Replace('/', '\'))
         [IO.File]::WriteAllText((Join-Path $FilterDirectory $FilterCommand), ($FilterReader -replace '\r?\n', "`r`n"), [Text.ASCIIEncoding]::new())
@@ -258,7 +258,7 @@ exec cat "$Input/$File"
     $Configuration += 'PREDEFINED += "__stdcall= "' + "`n"
     $ConfigurationPath = Join-Path $OutputDirectory 'Doxyfile'
     Set-Content -LiteralPath $ConfigurationPath -Value $Configuration -Encoding utf8
-    Write-Host "Building Macaw documentation ($BuildLabel) with Doxygen $DoxygenVersion."
+    Write-Host "Building Nog documentation ($BuildLabel) with Doxygen $DoxygenVersion."
     & $Doxygen $ConfigurationPath
     if ($LASTEXITCODE -ne 0) {
         throw 'Doxygen generation failed.'
@@ -336,7 +336,7 @@ exec cat "$Input/$File"
     $LandingPage = $LandingPage.Replace('@@ModuleRows@@', ($ModuleRows -join "`n")).Replace('@@ModuleCount@@', [string]$ModuleCount).Replace('@@ProjectCount@@', [string]$ProjectCount).Replace('@@Revision@@', $Revision)
     Set-Content -LiteralPath (Join-Path $SiteDirectory 'documentation.html') -Value $LandingPage -Encoding utf8
     Copy-Item -LiteralPath (Join-Path $RepositoryRoot 'Docs/Documentation.css') -Destination $SiteDirectory
-    $AtlasPath = Join-Path $RepositoryRoot 'Docs/macaw-engine-atlas.html'
+    $AtlasPath = Join-Path $RepositoryRoot 'Docs/nog-engine-atlas.html'
     Copy-Item -LiteralPath $AtlasPath -Destination (Join-Path $SiteDirectory 'index.html')
     Copy-Item -LiteralPath $AtlasPath -Destination $SiteDirectory
     Copy-Item -LiteralPath $ThemeLicensePath -Destination $SiteDirectory

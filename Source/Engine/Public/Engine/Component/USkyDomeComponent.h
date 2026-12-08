@@ -69,7 +69,7 @@ namespace Engine {
 
     private:
         UPROPERTY(Edit, Serialize, Category = "Settings", Name = "Panorama", Getter = GetPanoramaPath, Setter = SetPanoramaPath, Meta = (AssetType = "Texture"))
-        Core::FString mPanoramaPath{"/Engine/Sky/Epic_BlueSunset_EquiRect_flat.dds.masset"}; ///< 씬에 저장할 파노라마 텍스처 에셋 경로입니다.
+        Core::FString mPanoramaPath{"/Engine/Sky/Epic_BlueSunset_EquiRect_flat.dds.nasset"}; ///< 씬에 저장할 파노라마 텍스처 에셋 경로입니다.
 
         CoreUObject::TObjectRef<Asset::UTexture2D> mPanorama{}; ///< 월드의 에셋 관리자가 소유한 파노라마 텍스처의 비소유 참조입니다.
     };

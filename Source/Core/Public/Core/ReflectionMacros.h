@@ -84,7 +84,7 @@ namespace CoreUObject {
  * @param[in] C 식별자 결합에 사용할 C 토큰입니다.
  * @param[in] D 식별자 결합에 사용할 D 토큰입니다.
  */
-#define MACAW_GENERATED_BODY_COMBINE_INNER(A, B, C, D) A##B##C##D
+#define NOG_GENERATED_BODY_COMBINE_INNER(A, B, C, D) A##B##C##D
 
 /**
  * @brief 인자를 먼저 확장한 뒤 생성 본문 식별자로 결합합니다.
@@ -93,11 +93,11 @@ namespace CoreUObject {
  * @param[in] C 식별자 결합에 사용할 C 토큰입니다.
  * @param[in] D 식별자 결합에 사용할 D 토큰입니다.
  */
-#define MACAW_GENERATED_BODY_COMBINE(A, B, C, D) MACAW_GENERATED_BODY_COMBINE_INNER(A, B, C, D)
+#define NOG_GENERATED_BODY_COMBINE(A, B, C, D) NOG_GENERATED_BODY_COMBINE_INNER(A, B, C, D)
 
 /**
  * @brief 헤더 툴이 generated.h에 만든 리플렉션 선언으로 바뀝니다. UCLASS 또는 USTRUCT 본문의 맨 앞에 둡니다.
  * 펼친 뒤의 접근 수준은 class면 private, struct면 public입니다.
  * 헤더의 마지막 include 지시문은 자기 이름에 .generated.h를 붙인 헤더여야 합니다.
  */
-#define GENERATED_BODY(...) MACAW_GENERATED_BODY_COMBINE(CURRENT_FILE_ID, _, __LINE__, _GENERATED_BODY)
+#define GENERATED_BODY(...) NOG_GENERATED_BODY_COMBINE(CURRENT_FILE_ID, _, __LINE__, _GENERATED_BODY)

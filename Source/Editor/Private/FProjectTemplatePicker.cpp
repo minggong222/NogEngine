@@ -40,7 +40,7 @@ namespace Editor {
         while (Entry != End && !Code) {
             const auto Path{Entry->path()};
 
-            if (Entry->is_directory(Code) && std::filesystem::exists(Path / "Template.mproject", Code) && !LoadTemplate(Path, Error)) {
+            if (Entry->is_directory(Code) && std::filesystem::exists(Path / "Template.nproject", Code) && !LoadTemplate(Path, Error)) {
                 return false;
             }
 

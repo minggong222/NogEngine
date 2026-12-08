@@ -39,7 +39,7 @@ namespace Editor {
         /**
          * @brief 그래프 변수의 ImGui 드래그 페이로드 식별자입니다.
          */
-        constexpr char VariablePayload[]{"MACAW_ANIM_GRAPH_VARIABLE"};
+        constexpr char VariablePayload[]{"NOG_ANIM_GRAPH_VARIABLE"};
 
         /**
          * @brief 정규화한 경로가 지정 루트 내부에 속하는지 검사합니다.

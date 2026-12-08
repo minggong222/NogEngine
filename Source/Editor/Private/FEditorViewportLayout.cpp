@@ -74,7 +74,7 @@ bool FEditorViewportLayout::Initialize(RenderCore::IRendererModule* Renderer) {
 
     if (ImGui::GetCurrentContext() != nullptr) {
         ImGuiSettingsHandler Handler{};
-        Handler.TypeName = "MacawViewport";
+        Handler.TypeName = "NogViewport";
         Handler.TypeHash = ImHashStr(Handler.TypeName);
         Handler.UserData = this;
         Handler.ReadOpenFn = ReadSettingsOpen;
@@ -88,9 +88,9 @@ bool FEditorViewportLayout::Initialize(RenderCore::IRendererModule* Renderer) {
 
 void FEditorViewportLayout::Shutdown() {
     if (ImGui::GetCurrentContext() != nullptr) {
-        ImGuiSettingsHandler* Handler{ImGui::FindSettingsHandler("MacawViewport")};
+        ImGuiSettingsHandler* Handler{ImGui::FindSettingsHandler("NogViewport")};
         if (Handler != nullptr && Handler->UserData == this) {
-            ImGui::RemoveSettingsHandler("MacawViewport");
+            ImGui::RemoveSettingsHandler("NogViewport");
         }
     }
 
@@ -479,7 +479,7 @@ void FEditorViewportLayout::ReadSettingsLine(ImGuiContext*, ImGuiSettingsHandler
 
 void FEditorViewportLayout::WriteSettings(ImGuiContext*, ImGuiSettingsHandler* Handler, ImGuiTextBuffer* Buffer) {
     const auto* Layout{static_cast<const FEditorViewportLayout*>(Handler->UserData)};
-    Buffer->appendf("[MacawViewport][Layout]\nPreset=%d\nMaximized=%d\nHorizontalRatio=%.9g\nVerticalRatio=%.9g\nThirdRatio=%.9g\nSingleViewport=%zu\n", static_cast<int>(Layout->mPreset), Layout->mMaximized ? 1 : 0, Layout->mRatios[0], Layout->mRatios[1], Layout->mRatios[2], Layout->mSingleViewport);
+    Buffer->appendf("[NogViewport][Layout]\nPreset=%d\nMaximized=%d\nHorizontalRatio=%.9g\nVerticalRatio=%.9g\nThirdRatio=%.9g\nSingleViewport=%zu\n", static_cast<int>(Layout->mPreset), Layout->mMaximized ? 1 : 0, Layout->mRatios[0], Layout->mRatios[1], Layout->mRatios[2], Layout->mSingleViewport);
 
     for (Index_t Index{}; Index < 4; ++Index) {
         if (FEditorViewport* Viewport{Layout->GetViewport(Index)}; Viewport != nullptr) {

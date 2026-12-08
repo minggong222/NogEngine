@@ -35,7 +35,7 @@ namespace Game {
     public:
         /**
          * @brief 프로젝트를 초기화하고 창이 닫히거나 월드가 정지할 때까지 프레임 루프를 실행합니다.
-         * @param[in] ProjectFile 실행할 프로젝트(.mproject) 파일 경로입니다.
+         * @param[in] ProjectFile 실행할 프로젝트(.nproject) 파일 경로입니다.
          * @return 정상 종료하면 0, 초기화나 프레임 처리에 실패하면 1입니다.
          */
         int Run(const std::filesystem::path& ProjectFile);
@@ -43,7 +43,7 @@ namespace Game {
     private:
         /**
          * @brief 프로젝트를 열고 창, 렌더러, 엔진을 초기화한 뒤 시작 장면으로 게임 월드를 시작합니다.
-         * @param[in] ProjectFile 열 프로젝트(.mproject) 파일 경로입니다.
+         * @param[in] ProjectFile 열 프로젝트(.nproject) 파일 경로입니다.
          * @param[out] Error 실패 원인을 받을 문자열입니다.
          * @return 시작 장면의 BeginPlay까지 성공하면 true, 실패하면 false입니다.
          * @note 시작 장면에 활성 카메라가 없으면 실패합니다.

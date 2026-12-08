@@ -23,7 +23,7 @@ cbuffer ObjectConstants : register(b0) {
  * @brief 깊이 패스 정점 셰이더가 읽는 위치와 인스턴스 월드 행렬 입력입니다.
  */
 struct FDepthInput {
-#ifdef MacawSkinned
+#ifdef NogSkinned
     /**
      * @brief 베이스 패스와 동일한 본 인덱스입니다.
      */
@@ -33,7 +33,7 @@ struct FDepthInput {
      */
     float4 mBoneWeights : BLENDWEIGHT;
 #endif
-#ifdef MacawCloth
+#ifdef NogCloth
     /**
      * @brief 베이스 패스와 같은 천 정점 정보를 찾을 메시 정점 번호입니다.
      */
@@ -45,7 +45,7 @@ struct FDepthInput {
     float3 mPosition : POSITION;
     float3 mNormal : NORMAL;
 
-#ifdef MacawInstanced
+#ifdef NogInstanced
     /**
      * @brief 인스턴스 월드 행렬의 첫 번째 행입니다.
      */
@@ -78,19 +78,19 @@ struct FDepthInput {
  */
 float4 VertexMain(FDepthInput Input) : SV_POSITION {
     float3 Normal = {Input.mNormal};
-#if defined(MacawSkinned) || defined(MacawCloth)
+#if defined(NogSkinned) || defined(NogCloth)
     float4 Tangent = {(float4)0};
 #endif
 
-#ifdef MacawSkinned
+#ifdef NogSkinned
     // 그림자도 현재 포즈의 위치를 사용하여 본체와 실루엣을 일치시킵니다.
     SkinVertex(Input.mPosition, Normal, Tangent, Input.mBoneIndices, Input.mBoneWeights);
 #endif
-#ifdef MacawCloth
+#ifdef NogCloth
     // 천 섹션의 그림자도 본체와 같은 천 모양을 따릅니다.
     BlendClothVertex(Input.mVertexId, Input.mPosition, Normal, Tangent);
 #endif
-#ifdef MacawInstanced
+#ifdef NogInstanced
     row_major float4x4 ObjectWorld = {float4x4(Input.mWorld0, Input.mWorld1, Input.mWorld2, Input.mWorld3)};
     const float3x3 ObjectInverse = {float3x3(Input.mInverse0.xyz, Input.mInverse1.xyz, Input.mInverse2.xyz)};
 #else

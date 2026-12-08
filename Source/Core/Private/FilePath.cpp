@@ -114,4 +114,14 @@ namespace Core {
         return ToLower(Path.extension()).wstring();
     }
 
+    bool Core::FilePath::IsAssetPath(const std::filesystem::path& Path) {
+        const auto Extension{ToLowerExtension(Path)};
+        return Extension == L".nasset" || Extension == L".masset";
+    }
+
+    bool Core::FilePath::IsProjectPath(const std::filesystem::path& Path) {
+        const auto Extension{ToLowerExtension(Path)};
+        return Extension == L".nproject" || Extension == L".mproject";
+    }
+
 }

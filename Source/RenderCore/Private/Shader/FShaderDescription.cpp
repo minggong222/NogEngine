@@ -111,7 +111,7 @@ namespace RenderCore {
     Core::FString RenderCore::FShaderDescription::GetIdentity() const {
         Core::TArray<Uint8> Data{};
 
-        RenderCore::ShaderFile::AppendString(Data, "Macaw-D3DCompile-Shader-1");
+        RenderCore::ShaderFile::AppendString(Data, "Nog-D3DCompile-Shader-1");
         RenderCore::ShaderFile::AppendString(Data, RenderCore::ShaderFile::GetCompilerIdentity());
         RenderCore::ShaderFile::AppendString(Data, Core::FilePath::ToGenericUtf8(mSourcePath));
         RenderCore::ShaderFile::AppendString(Data, mEntryPoint);
@@ -131,7 +131,7 @@ namespace RenderCore {
         }
 
         if (!mPixelCoverageInclude.empty()) {
-            RenderCore::ShaderFile::AppendString(Data, "Macaw-PixelCoverage-1");
+            RenderCore::ShaderFile::AppendString(Data, "Nog-PixelCoverage-1");
             RenderCore::ShaderFile::AppendString(Data, Core::FilePath::ToGenericUtf8(mPixelCoverageInclude));
         }
 

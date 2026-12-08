@@ -80,7 +80,7 @@ namespace Editor {
 
     private:
         /**
-         * @brief 테마 인덱스로 조회할 이름 목록이며 0번은 Macaw Dark입니다.
+         * @brief 테마 인덱스로 조회할 이름 목록이며 0번은 Nog Dark입니다.
          */
         Core::TArray<Core::FString> mNames{};
 

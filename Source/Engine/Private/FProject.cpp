@@ -37,7 +37,7 @@ namespace Engine {
             std::error_code Code{};
             const auto Canonical{std::filesystem::canonical(Directory, Code)};
 
-            if (Code || !std::filesystem::is_regular_file(Canonical / "Template.mproject", Code)) {
+            if (Code || !std::filesystem::is_regular_file(Canonical / "Template.nproject", Code)) {
                 Error = "Cannot find a project template: " + Core::FilePath::ToUtf8(Directory);
 
                 return false;
@@ -109,15 +109,15 @@ namespace Engine {
         std::error_code Code{};
         const auto File{std::filesystem::absolute(ProjectFile, Code).lexically_normal()};
 
-        if (Code || File.extension() != L".mproject" || File.stem().empty() || (std::filesystem::exists(File.parent_path(), Code) && !std::filesystem::is_empty(File.parent_path(), Code)) || Code) {
-            Error = "Create a .mproject file in a new or empty project folder";
+        if (Code || File.extension() != L".nproject" || File.stem().empty() || (std::filesystem::exists(File.parent_path(), Code) && !std::filesystem::is_empty(File.parent_path(), Code)) || Code) {
+            Error = "Create a .nproject file in a new or empty project folder";
 
             return false;
         }
 
         Engine::FProject Candidate{};
 
-        if (!Candidate.Open(TemplateDirectory / "Template.mproject", Error)) {
+        if (!Candidate.Open(TemplateDirectory / "Template.nproject", Error)) {
             return false;
         }
 
@@ -175,7 +175,7 @@ namespace Engine {
         std::error_code Code{};
         const auto File{std::filesystem::canonical(ProjectFile, Code)};
 
-        if (Code || File.extension() != L".mproject") {
+        if (Code || !Core::FilePath::IsProjectPath(File)) {
             Error = "Cannot open the project file";
 
             return false;

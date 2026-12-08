@@ -119,12 +119,12 @@ namespace Platform {
         void DrawLine(const std::wstring& Text, RECT Bounds, Uint32 Color, UINT Flags);
 
         /**
-         * @brief 실행 파일의 Macaw 아이콘을 지정 크기로 읽습니다.
+         * @brief 실행 파일의 Nog 아이콘을 지정 크기로 읽습니다.
          * @param[in] Size 읽을 아이콘 크기입니다.
          * @param[out] Image 읽은 아이콘을 받을 이미지입니다.
          * @return 읽기에 성공하면 true입니다.
          */
-        static bool LoadMacawIcon(Int32 Size, FIconImage& Image);
+        static bool LoadNogIcon(Int32 Size, FIconImage& Image);
 
         /**
          * @brief 아이콘을 쌍선형으로 표본화합니다.
@@ -154,7 +154,7 @@ namespace Platform {
 
         /**
          * @brief 배경 그림, 하단 띠와 고정 글자를 배경 버퍼에 합성합니다.
-         * @details 프로젝트 이미지가 없으면 황혼 하늘, 능선, 가운데 Macaw 아이콘을 직접 그립니다.
+         * @details 프로젝트 이미지가 없으면 황혼 하늘, 능선, 가운데 Nog 아이콘을 직접 그립니다.
          * @param[in] ProjectName 제목 줄에 표시할 프로젝트 이름입니다.
          * @param[in] BackgroundImage 기본 배경 대신 쓸 프로젝트 스플래시 이미지입니다.
          */
@@ -202,7 +202,7 @@ namespace Platform {
         std::vector<Uint32> mBackground{};
 
         /**
-         * @brief "Macaw Editor - 프로젝트" 제목 글꼴입니다.
+         * @brief "Nog Editor - 프로젝트" 제목 글꼴입니다.
          */
         HFONT mTitleFont{};
 

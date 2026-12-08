@@ -384,14 +384,14 @@ namespace Engine {
 
 					if (StartTag == TargetTag) {
 						OutTransform = Start->GetActorTransform();
-						MACAW_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' matched PlayerStart '{}' (Tag='{}') at ({:.2f}, {:.2f}, {:.2f}). Ignoring TargetLocation.",
+						NOG_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' matched PlayerStart '{}' (Tag='{}') at ({:.2f}, {:.2f}, {:.2f}). Ignoring TargetLocation.",
 							GetName(), Start->GetName(), TargetTag, OutTransform.mLocation.x, OutTransform.mLocation.y, OutTransform.mLocation.z);
 						return true;
 					}
 				}
 			}
 
-			MACAW_LOG(LogTeleportVolume, Warning, "[TeleportVolume] '{}' could NOT find PlayerStart with Tag='{}'. Available PlayerStarts: [{}]. Teleport aborted.",
+			NOG_LOG(LogTeleportVolume, Warning, "[TeleportVolume] '{}' could NOT find PlayerStart with Tag='{}'. Available PlayerStarts: [{}]. Teleport aborted.",
 				GetName(), TargetTag, AvailableStarts.empty() ? "None" : AvailableStarts);
 			return false;
 		}
@@ -407,18 +407,18 @@ namespace Engine {
 					if (Candidate != nullptr && Candidate.get() != this && !Candidate->IsPendingDestroy() && Candidate->GetName() == TargetName) {
 						OutTransform = Candidate->GetActorTransform();
 						OutTargetVolume = CoreUObject::Cast<Engine::ATeleportVolume>(Candidate.get());
-						MACAW_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' matched target actor '{}' at ({:.2f}, {:.2f}, {:.2f}).",
+						NOG_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' matched target actor '{}' at ({:.2f}, {:.2f}, {:.2f}).",
 							GetName(), TargetName, OutTransform.mLocation.x, OutTransform.mLocation.y, OutTransform.mLocation.z);
 						return true;
 					}
 				}
 			}
 
-			MACAW_LOG(LogTeleportVolume, Warning, "[TeleportVolume] '{}' could NOT find target actor '{}'. Teleport aborted.", GetName(), TargetName);
+			NOG_LOG(LogTeleportVolume, Warning, "[TeleportVolume] '{}' could NOT find target actor '{}'. Teleport aborted.", GetName(), TargetName);
 			return false;
 		}
 
-		MACAW_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' using direct TargetLocation ({:.2f}, {:.2f}, {:.2f}).",
+		NOG_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' using direct TargetLocation ({:.2f}, {:.2f}, {:.2f}).",
 			GetName(), OutTransform.mLocation.x, OutTransform.mLocation.y, OutTransform.mLocation.z);
 		return true;
 	}
@@ -455,11 +455,11 @@ namespace Engine {
 		}
 
 		if (mPawnOnly && CoreUObject::Cast<Engine::APawn>(OtherActor) == nullptr && OtherActor != World->GetInputTarget()) {
-			MACAW_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' ignored non-pawn overlap from '{}'.", GetName(), OtherActor->GetName());
+			NOG_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' ignored non-pawn overlap from '{}'.", GetName(), OtherActor->GetName());
 			return;
 		}
 
-		MACAW_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' overlap triggered by '{}' (Tag='{}', TargetActor='{}').",
+		NOG_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' overlap triggered by '{}' (Tag='{}', TargetActor='{}').",
 			GetName(), OtherActor->GetName(), mTargetPlayerStartTag, mTargetActorName);
 
 		FTransform TargetTransform{};
@@ -551,7 +551,7 @@ namespace Engine {
 			}
 
 			const FVector AfterLocation{TargetActor->GetActorLocation()};
-			MACAW_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' teleported '{}' (SetActorTransform={}): ({:.2f}, {:.2f}, {:.2f}) -> target ({:.2f}, {:.2f}, {:.2f}), actual ({:.2f}, {:.2f}, {:.2f}).",
+			NOG_LOG(LogTeleportVolume, Log, "[TeleportVolume] '{}' teleported '{}' (SetActorTransform={}): ({:.2f}, {:.2f}, {:.2f}) -> target ({:.2f}, {:.2f}, {:.2f}), actual ({:.2f}, {:.2f}, {:.2f}).",
 				GetName(), TargetActor->GetName(), Moved ? "true" : "false",
 				BeforeLocation.x, BeforeLocation.y, BeforeLocation.z,
 				FinalTransform.mLocation.x, FinalTransform.mLocation.y, FinalTransform.mLocation.z,

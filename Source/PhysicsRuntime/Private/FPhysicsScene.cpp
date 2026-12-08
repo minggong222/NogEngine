@@ -101,7 +101,7 @@ namespace PhysicsRuntime {
         }
 
         if (!Runtime.IsInitialized()) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create a physics scene before the PhysX runtime is initialized.");
+            NOG_LOG(LogPhysics, Error, "Cannot create a physics scene before the PhysX runtime is initialized.");
 
             return false;
         }
@@ -125,7 +125,7 @@ namespace PhysicsRuntime {
         }
 
         if (!Desc.isValid()) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create a physics scene from an invalid scene description.");
+            NOG_LOG(LogPhysics, Error, "Cannot create a physics scene from an invalid scene description.");
 
             return false;
         }
@@ -133,7 +133,7 @@ namespace PhysicsRuntime {
         mScene.reset(Runtime.GetPhysics()->createScene(Desc));
 
         if (mScene == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create the PhysX scene.");
+            NOG_LOG(LogPhysics, Error, "Cannot create the PhysX scene.");
 
             return false;
         }

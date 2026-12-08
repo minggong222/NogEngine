@@ -1,5 +1,5 @@
-#ifndef MacawDirectionalShadowDepthIncluded
-#define MacawDirectionalShadowDepthIncluded
+#ifndef NogDirectionalShadowDepthIncluded
+#define NogDirectionalShadowDepthIncluded
 
 cbuffer DirectionalShadowDepthConstants : register(b4) {
     float4 DirectionalShadowDirection;

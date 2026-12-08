@@ -110,7 +110,7 @@ namespace Engine {
 
         /**
          * @brief 에셋 경로를 설정하고 포즈를 초기화합니다.
-         * @param Path Content 기준 .masset 경로입니다.
+         * @param Path Content 기준 .nasset 경로입니다.
          * @return 경로가 유효하고 가능한 경우 로드했으면 true입니다.
          */
         bool SetMeshPath(const Core::FString& Path);

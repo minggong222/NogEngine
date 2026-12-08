@@ -98,7 +98,7 @@ std::filesystem::path FEditorCommands::ChooseFile(bool Save) {
     Core::TStaticArray<wchar_t, 4096> Buffer{};
 
     if (Save) {
-        const std::wstring Filename{mContext->GetScenePath().empty() ? L"Scene.masset" : mContext->GetScenePath().filename().wstring()};
+        const std::wstring Filename{mContext->GetScenePath().empty() ? L"Scene.nasset" : mContext->GetScenePath().filename().wstring()};
 
         std::copy_n(Filename.begin(), std::min(Filename.size(), Buffer.size() - 1), Buffer.begin());
     }
@@ -112,11 +112,12 @@ std::filesystem::path FEditorCommands::ChooseFile(bool Save) {
     OPENFILENAMEW Dialog{};
     Dialog.lStructSize = sizeof(Dialog);
     Dialog.hwndOwner = mPlatform->GetWindowHandle();
-    Dialog.lpstrFilter = L"Macaw Scene (*.masset)\0*.masset\0";
+    Dialog.lpstrFilter = Save ? L"Nog Scene (*.nasset)\0*.nasset\0"
+        : L"Nog Scenes\0*.nasset;*.masset\0";
     Dialog.lpstrFile = Buffer.data();
     Dialog.nMaxFile = static_cast<DWORD>(Buffer.size());
     Dialog.lpstrInitialDir = Directory.c_str();
-    Dialog.lpstrDefExt = L"masset";
+    Dialog.lpstrDefExt = L"nasset";
     Dialog.Flags = OFN_EXPLORER | OFN_NOCHANGEDIR | (Save ? OFN_OVERWRITEPROMPT : OFN_FILEMUSTEXIST);
 
     if (Save ? GetSaveFileNameW(&Dialog) : GetOpenFileNameW(&Dialog)) {

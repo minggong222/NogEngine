@@ -238,14 +238,14 @@ namespace Engine {
 
             // 모듈 구성이 다르면 살아 있는 파티클의 Payload를 다른 칸으로 읽게 됩니다.
             if (Modules.size() != HighModules.size()) {
-                MACAW_LOG(LogParticles, Warning, "Particle LOD {} has {} modules, LOD 0 has {}", LODIndex, Modules.size(), HighModules.size());
+                NOG_LOG(LogParticles, Warning, "Particle LOD {} has {} modules, LOD 0 has {}", LODIndex, Modules.size(), HighModules.size());
             }
 
             const Index_t Common{std::min(Modules.size(), HighModules.size())};
 
             for (Index_t Index{}; Index < Common; ++Index) {
                 if (!IsSameModuleSlot(HighModules[Index].get(), Modules[Index].get())) {
-                    MACAW_LOG(LogParticles, Warning, "Particle LOD {} module {} does not match LOD 0", LODIndex, Index);
+                    NOG_LOG(LogParticles, Warning, "Particle LOD {} module {} does not match LOD 0", LODIndex, Index);
                 }
             }
 
@@ -254,12 +254,12 @@ namespace Engine {
             const auto* TypeData{Level.GetTypeDataModule()};
 
             if ((HighTypeData != nullptr ? HighTypeData->GetClass() : nullptr) != (TypeData != nullptr ? TypeData->GetClass() : nullptr)) {
-                MACAW_LOG(LogParticles, Warning, "Particle LOD {} TypeData differs from LOD 0", LODIndex);
+                NOG_LOG(LogParticles, Warning, "Particle LOD {} TypeData differs from LOD 0", LODIndex);
             }
 
             // 좌표계가 바뀌면 살아 있는 파티클의 위치 해석이 달라집니다.
             if (High->GetRequiredModule()->IsUseLocalSpace() != Level.GetRequiredModule()->IsUseLocalSpace()) {
-                MACAW_LOG(LogParticles, Warning, "Particle LOD {} local space setting differs from LOD 0", LODIndex);
+                NOG_LOG(LogParticles, Warning, "Particle LOD {} local space setting differs from LOD 0", LODIndex);
             }
 
             // Burst 발사 기록은 항목 번호로 남으므로 항목 수와 시간이 같아야 합니다.
@@ -267,14 +267,14 @@ namespace Engine {
             const auto& Bursts{Level.GetSpawnModule()->GetBurstList()};
 
             if (HighBursts.size() != Bursts.size()) {
-                MACAW_LOG(LogParticles, Warning, "Particle LOD {} has {} bursts, LOD 0 has {}", LODIndex, Bursts.size(), HighBursts.size());
+                NOG_LOG(LogParticles, Warning, "Particle LOD {} has {} bursts, LOD 0 has {}", LODIndex, Bursts.size(), HighBursts.size());
 
                 continue;
             }
 
             for (Index_t Index{}; Index < Bursts.size(); ++Index) {
                 if (std::abs(HighBursts[Index].mTime - Bursts[Index].mTime) > 0.0001f) {
-                    MACAW_LOG(LogParticles, Warning, "Particle LOD {} burst {} time differs from LOD 0", LODIndex, Index);
+                    NOG_LOG(LogParticles, Warning, "Particle LOD {} burst {} time differs from LOD 0", LODIndex, Index);
                 }
             }
         }

@@ -66,7 +66,7 @@ namespace {
                 continue;
             }
 
-            constexpr std::string_view CoverageInput{"float2 MacawCoveragePosition : TEXCOORD15"};
+            constexpr std::string_view CoverageInput{"float2 NogCoveragePosition : TEXCOORD15"};
             const Index_t First{SkipSpaces(Code, Open + 1)};
             const bool VoidParameter{Code.substr(First, 4) == "void" && SkipSpaces(Code, First + 4) == Close};
             // FXC는 정점에서 전달하는 입력이 시스템에서 생성하는 픽셀 입력보다 앞에 있어야 합니다.
@@ -80,7 +80,7 @@ namespace {
                 std::regex_search(Parameters.begin(), Parameters.end(), SystemInput, SystemGeneratedInput)
                     ? First + static_cast<Index_t>(SystemInput.position()) : Close,
             };
-            Source.insert(Body + 1, " ApplyMacawPixelCoverage(MacawCoveragePosition); ");
+            Source.insert(Body + 1, " ApplyNogPixelCoverage(NogCoveragePosition); ");
 
             if (VoidParameter) {
                 Source.replace(First, 4, CoverageInput);

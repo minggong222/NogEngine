@@ -35,11 +35,11 @@ namespace PhysicsRuntime {
              */
             void reportError(physx::PxErrorCode::Enum Code, const char* Message, const char* File, int Line) override {
                 if (Code == physx::PxErrorCode::eDEBUG_INFO) {
-                    MACAW_LOG(LogCloth, Log, "{} ({}:{})", Message, File, Line);
+                    NOG_LOG(LogCloth, Log, "{} ({}:{})", Message, File, Line);
                 } else if (Code == physx::PxErrorCode::eDEBUG_WARNING || Code == physx::PxErrorCode::ePERF_WARNING) {
-                    MACAW_LOG(LogCloth, Warning, "{} ({}:{})", Message, File, Line);
+                    NOG_LOG(LogCloth, Warning, "{} ({}:{})", Message, File, Line);
                 } else {
-                    MACAW_LOG(LogCloth, Error, "{} ({}:{})", Message, File, Line);
+                    NOG_LOG(LogCloth, Error, "{} ({}:{})", Message, File, Line);
                 }
             }
         };
@@ -58,7 +58,7 @@ namespace PhysicsRuntime {
              * @param[in,out] Ignore true로 바꾸면 같은 assert를 다시 보고하지 않습니다.
              */
             void operator()(const char* Expression, const char* File, int Line, bool& Ignore) override {
-                MACAW_LOG(LogCloth, Error, "NvCloth assert failed: {} ({}:{})", Expression, File, Line);
+                NOG_LOG(LogCloth, Error, "NvCloth assert failed: {} ({}:{})", Expression, File, Line);
                 Ignore = true;
             }
         };
@@ -93,13 +93,13 @@ namespace PhysicsRuntime {
         mMeshQuadifier = NvClothCreateMeshQuadifier();
 
         if (mClothFactory == nullptr || mMeshQuadifier == nullptr) {
-            MACAW_LOG(LogCloth, Error, "Cannot create the NvCloth CPU factory or mesh quadifier.");
+            NOG_LOG(LogCloth, Error, "Cannot create the NvCloth CPU factory or mesh quadifier.");
             ShutdownModule();
 
             return false;
         }
 
-        MACAW_LOG(LogCloth, Log, "NvCloth CPU factory created.");
+        NOG_LOG(LogCloth, Log, "NvCloth CPU factory created.");
 
         return true;
     }

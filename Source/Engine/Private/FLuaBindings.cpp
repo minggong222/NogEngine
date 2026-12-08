@@ -61,7 +61,7 @@ namespace {
 
     void SetMusicVolume(float Volume) {
         // MCI 음량은 0~1000입니다.
-        SendMusicCommand(L"setaudio macaw_bgm volume to " + std::to_wstring(static_cast<int>(std::clamp(Volume, 0.0f, 1.0f) * 1000.0f)));
+        SendMusicCommand(L"setaudio nog_bgm volume to " + std::to_wstring(static_cast<int>(std::clamp(Volume, 0.0f, 1.0f) * 1000.0f)));
     }
 
     Engine::UActorComponent* FindComponent(const Engine::AActor& Actor, const CoreUObject::UClass* Class) {
@@ -89,7 +89,7 @@ namespace {
 }
 
 void Engine::StopLuaMusic() {
-    SendMusicCommand(L"close macaw_bgm");
+    SendMusicCommand(L"close nog_bgm");
 }
 
 AActor& FLuaRuntime::FActorRef::Resolve() const {
@@ -770,17 +770,17 @@ void FLuaRuntime::RegisterBindings(sol::state_view Lua) {
 
         StopLuaMusic();
 
-        if (!SendMusicCommand(L"open \"" + Resolved.wstring() + L"\" type mpegvideo alias macaw_bgm")) {
+        if (!SendMusicCommand(L"open \"" + Resolved.wstring() + L"\" type mpegvideo alias nog_bgm")) {
             return false;
         }
 
         SetMusicVolume(Volume.value_or(1.0f));
 
         // 시작 위치(초)부터 재생합니다. 반복하면 곡 처음부터 다시 돕니다.
-        SendMusicCommand(L"set macaw_bgm time format milliseconds");
+        SendMusicCommand(L"set nog_bgm time format milliseconds");
         const auto From{std::to_wstring(static_cast<long long>(std::max(StartSeconds.value_or(0.0f), 0.0f) * 1000.0f))};
 
-        return SendMusicCommand(L"play macaw_bgm from " + From + (Loop.value_or(true) ? L" repeat" : L""));
+        return SendMusicCommand(L"play nog_bgm from " + From + (Loop.value_or(true) ? L" repeat" : L""));
     };
     Audio["SetMusicVolume"] = [](float Volume) {
         SetMusicVolume(Volume);

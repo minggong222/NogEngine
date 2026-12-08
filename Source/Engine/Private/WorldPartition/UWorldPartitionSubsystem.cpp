@@ -108,7 +108,7 @@ namespace Engine {
 		}
 
 		mPartitionActive = true;
-		MACAW_LOG(LogWorldPartition, Log, "[WorldPartition] Initialized grid with {} cells (CellSize={}, Activation={}, Load={}, Unload={})",
+		NOG_LOG(LogWorldPartition, Log, "[WorldPartition] Initialized grid with {} cells (CellSize={}, Activation={}, Load={}, Unload={})",
 			mRuntimeCells.size(), mSettings.mCellSize, mSettings.mActivationRange, mSettings.mLoadRange, mSettings.mUnloadRange);
 
 		return true;
@@ -154,7 +154,7 @@ namespace Engine {
 				if (!Engine::FCellSerializer::LoadCellSync(CellPath, World, Cell.mStagedLevel, CellError)) {
 					Cell.mState = Engine::EWorldPartitionCellState::Failed;
 					Cell.mError = CellError;
-					MACAW_LOG(LogWorldPartition, Warning, "[WorldPartition] Initial cell ({}, {}) load failed: {}", Index.X, Index.Y, CellError);
+					NOG_LOG(LogWorldPartition, Warning, "[WorldPartition] Initial cell ({}, {}) load failed: {}", Index.X, Index.Y, CellError);
 					continue;
 				}
 			}
@@ -169,7 +169,7 @@ namespace Engine {
 			World->SendAllEndOfFrameUpdates();
 		}
 
-		MACAW_LOG(LogWorldPartition, Log, "[WorldPartition] Initial cells activated at ({:.1f}, {:.1f}): {} cells", Position.x, Position.y, ActivatedCount);
+		NOG_LOG(LogWorldPartition, Log, "[WorldPartition] Initial cells activated at ({:.1f}, {:.1f}): {} cells", Position.x, Position.y, ActivatedCount);
 
 		return true;
 	}
@@ -663,7 +663,7 @@ namespace Engine {
 				Cell->mError = Cell->mLoadJob->GetError();
 				Cell->mLoadJob.reset();
 				Cell->mState = Engine::EWorldPartitionCellState::Failed;
-				MACAW_LOG(LogWorldPartition, Warning, "[WorldPartition] Cell ({}, {}) failed: {}", Cell->mDesc.mIndex.X, Cell->mDesc.mIndex.Y, Cell->mError);
+				NOG_LOG(LogWorldPartition, Warning, "[WorldPartition] Cell ({}, {}) failed: {}", Cell->mDesc.mIndex.X, Cell->mDesc.mIndex.Y, Cell->mError);
 			} else if (Cell->mLoadJob->IsReady()) {
 				Cell->mStagedLevel = Cell->mLoadJob->TakeLevel();
 				Cell->mLoadJob.reset();

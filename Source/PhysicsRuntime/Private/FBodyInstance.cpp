@@ -226,7 +226,7 @@ namespace PhysicsRuntime {
         PhysicsRuntime::FPhysicsRuntime* Runtime{Scene.GetRuntime()};
 
         if (!Scene.IsInitialized() || Runtime == nullptr) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot create a body for '{}' without an initialized physics scene.", Setup.GetName());
+            NOG_LOG(LogPhysics, Warning, "Cannot create a body for '{}' without an initialized physics scene.", Setup.GetName());
 
             return false;
         }
@@ -239,7 +239,7 @@ namespace PhysicsRuntime {
         const physx::PxTransform Pose{PhysicsRuntime::ToPxTransform(Transform)};
 
         if (!Pose.isValid()) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot create a body for '{}' from an invalid transform.", Setup.GetName());
+            NOG_LOG(LogPhysics, Warning, "Cannot create a body for '{}' from an invalid transform.", Setup.GetName());
 
             return false;
         }
@@ -256,7 +256,7 @@ namespace PhysicsRuntime {
         }
 
         if (Actor == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create a PhysX rigid actor for '{}'.", Setup.GetName());
+            NOG_LOG(LogPhysics, Error, "Cannot create a PhysX rigid actor for '{}'.", Setup.GetName());
 
             return false;
         }
@@ -272,12 +272,12 @@ namespace PhysicsRuntime {
             }
 
             if (OverrideMaterial == nullptr) {
-                MACAW_LOG(LogPhysics, Warning, "Cannot create the physical material override for '{}'. Using the default material.", Setup.GetName());
+                NOG_LOG(LogPhysics, Warning, "Cannot create the physical material override for '{}'. Using the default material.", Setup.GetName());
             }
         }
 
         if (Setup.AddShapesToRigidActor(*Actor, Transform.mScale, *Runtime, OverrideMaterial.get()) == 0) {
-            MACAW_LOG(LogPhysics, Warning, "Body setup '{}' has no valid collision shape at scale ({}, {}, {}).", Setup.GetName(), Transform.mScale.x, Transform.mScale.y, Transform.mScale.z);
+            NOG_LOG(LogPhysics, Warning, "Body setup '{}' has no valid collision shape at scale ({}, {}, {}).", Setup.GetName(), Transform.mScale.x, Transform.mScale.y, Transform.mScale.z);
 
             return false;
         }
@@ -960,7 +960,7 @@ namespace PhysicsRuntime {
         }
 
         if (!Updated) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot update the mass properties of a dynamic body.");
+            NOG_LOG(LogPhysics, Warning, "Cannot update the mass properties of a dynamic body.");
 
             return;
         }

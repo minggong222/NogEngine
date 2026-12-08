@@ -1,5 +1,5 @@
-#ifndef MacawLandscapeWeightmapIncluded
-#define MacawLandscapeWeightmapIncluded
+#ifndef NogLandscapeWeightmapIncluded
+#define NogLandscapeWeightmapIncluded
 
 // Renderer의 FLandscapeWeightmapConstants와 같은 순서로 배치합니다.
 cbuffer LandscapeWeightmapConstants : register(b8) {

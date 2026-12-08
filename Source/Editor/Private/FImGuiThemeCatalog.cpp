@@ -292,8 +292,8 @@ namespace Editor {
         ImGui::StyleColorsDark(&Style);
         ApplyUnrealStyle(Style);
 
-        mNames.push_back("Macaw Dark");
-        mAuthors.push_back("Macaw");
+        mNames.push_back("Nog Dark");
+        mAuthors.push_back("Nog");
         mDescriptions.push_back("Default editor theme");
         mStyles.push_back(Style);
     }
@@ -346,7 +346,7 @@ namespace Editor {
 
                 const Core::FString Name{(*Table)["name"].value_or(Core::FilePath::ToUtf8(Path.stem()))};
 
-                if (Name.empty() || Name.find('\0') != Core::FString::npos || Name == "Macaw Dark") {
+                if (Name.empty() || Name.find('\0') != Core::FString::npos || Name == "Nog Dark") {
                     throw std::runtime_error{"Invalid or reserved theme name"};
                 }
 

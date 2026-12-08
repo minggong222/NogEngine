@@ -248,21 +248,21 @@ namespace Engine {
             return;
         }
         if (mLandscapeMaterialPath.empty() || mSplatMapPath.empty()) {
-            MACAW_LOG(LogLandscape, Warning, "Landscape Splat needs both a material and a Splat Map.");
+            NOG_LOG(LogLandscape, Warning, "Landscape Splat needs both a material and a Splat Map.");
             return;
         }
 
         Core::FString Error{};
         auto* Material{Assets.LoadMaterial(Core::FilePath::FromUtf8(mLandscapeMaterialPath), Error)};
         if (Material == nullptr) {
-            MACAW_LOG(LogLandscape, Warning, "Could not load Landscape material '{}': {}", mLandscapeMaterialPath, Error);
+            NOG_LOG(LogLandscape, Warning, "Could not load Landscape material '{}': {}", mLandscapeMaterialPath, Error);
             return;
         }
 
         const auto& Layers{Material->GetLandscapeLayers()};
         const auto ChannelNames{GetSplatLayerNamesByChannel()};
         if (Layers.size() != ChannelNames.size()) {
-            MACAW_LOG(LogLandscape, Warning, "Landscape material '{}' must define four Splat layers.", mLandscapeMaterialPath);
+            NOG_LOG(LogLandscape, Warning, "Landscape material '{}' must define four Splat layers.", mLandscapeMaterialPath);
             return;
         }
 
@@ -272,7 +272,7 @@ namespace Engine {
             const auto& Name{Layers[LayerIndex].mLayerName};
             const auto Channel{std::ranges::find(ChannelNames, Name)};
             if (Channel == ChannelNames.end()) {
-                MACAW_LOG(LogLandscape, Warning, "Landscape layer '{}' is missing from the Splat Map channel mapping.", Name.ToString());
+                NOG_LOG(LogLandscape, Warning, "Landscape layer '{}' is missing from the Splat Map channel mapping.", Name.ToString());
                 return;
             }
 
@@ -281,7 +281,7 @@ namespace Engine {
 
         auto Source{Engine::FLandscapeSplatMapSource::Load(Assets, mSplatMapPath, Error)};
         if (Source == nullptr) {
-            MACAW_LOG(LogLandscape, Warning, "Could not load Landscape Splat Map '{}': {}", mSplatMapPath, Error);
+            NOG_LOG(LogLandscape, Warning, "Could not load Landscape Splat Map '{}': {}", mSplatMapPath, Error);
             return;
         }
 
@@ -298,7 +298,7 @@ namespace Engine {
 
         auto Texture{mSplatData.mSource->BakeWeightmap(TileX, TileY, Quads, TotalQuadsX, TotalQuadsY)};
         if (Texture == nullptr) {
-            MACAW_LOG(LogLandscape, Warning, "Could not bake Landscape Weightmap for tile ({}, {}).", TileX, TileY);
+            NOG_LOG(LogLandscape, Warning, "Could not bake Landscape Weightmap for tile ({}, {}).", TileX, TileY);
             return {};
         }
 
@@ -396,7 +396,7 @@ namespace Engine {
             mHeightmapSource = Engine::FLandscapeHeightmapSource::Load(*Assets, mHeightmapPath, mHeightmapError);
             if (mHeightmapSource == nullptr) {
                 mHeightmapError = "Could not use Height Map '" + mHeightmapPath + "': " + mHeightmapError;
-                MACAW_LOG(LogLandscape, Warning, "{}", mHeightmapError);
+                NOG_LOG(LogLandscape, Warning, "{}", mHeightmapError);
             }
         }
 

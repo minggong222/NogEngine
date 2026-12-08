@@ -89,7 +89,7 @@ namespace PhysicsRuntime {
         mFoundation.reset(PxCreateFoundation(PX_PHYSICS_VERSION, mAllocator, mErrorCallback));
 
         if (mFoundation == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create the PhysX foundation.");
+            NOG_LOG(LogPhysics, Error, "Cannot create the PhysX foundation.");
 
             return false;
         }
@@ -101,7 +101,7 @@ namespace PhysicsRuntime {
         mPhysics.reset(PxCreatePhysics(PX_PHYSICS_VERSION, *mFoundation, mTolerancesScale, mPvd != nullptr, mPvd.get()));
 
         if (mPhysics == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create the PhysX SDK instance.");
+            NOG_LOG(LogPhysics, Error, "Cannot create the PhysX SDK instance.");
             Shutdown();
 
             return false;
@@ -110,7 +110,7 @@ namespace PhysicsRuntime {
         mExtensionsInitialized = PxInitExtensions(*mPhysics, mPvd.get());
 
         if (!mExtensionsInitialized) {
-            MACAW_LOG(LogPhysics, Error, "Cannot initialize the PhysX extensions.");
+            NOG_LOG(LogPhysics, Error, "Cannot initialize the PhysX extensions.");
             Shutdown();
 
             return false;
@@ -120,7 +120,7 @@ namespace PhysicsRuntime {
         mVehicleSdkInitialized = physx::PxInitVehicleSDK(*mPhysics);
 
         if (!mVehicleSdkInitialized) {
-            MACAW_LOG(LogPhysics, Error, "Cannot initialize the PhysX Vehicle SDK.");
+            NOG_LOG(LogPhysics, Error, "Cannot initialize the PhysX Vehicle SDK.");
             Shutdown();
 
             return false;
@@ -131,7 +131,7 @@ namespace PhysicsRuntime {
         mCooking.reset(PxCreateCooking(PX_PHYSICS_VERSION, *mFoundation, physx::PxCookingParams{mTolerancesScale}));
 
         if (mCooking == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create the PhysX cooking interface.");
+            NOG_LOG(LogPhysics, Error, "Cannot create the PhysX cooking interface.");
             Shutdown();
 
             return false;
@@ -140,7 +140,7 @@ namespace PhysicsRuntime {
         mDefaultMaterial.reset(CreateMaterial(*CoreUObject::NewObject<PhysicsRuntime::UPhysicalMaterial>()));
 
         if (mDefaultMaterial == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create the default PhysX material.");
+            NOG_LOG(LogPhysics, Error, "Cannot create the default PhysX material.");
             Shutdown();
 
             return false;
@@ -149,13 +149,13 @@ namespace PhysicsRuntime {
         mDispatcher.reset(physx::PxDefaultCpuDispatcherCreate(mSettings.mWorkerThreadCount));
 
         if (mDispatcher == nullptr) {
-            MACAW_LOG(LogPhysics, Error, "Cannot create the PhysX CPU dispatcher.");
+            NOG_LOG(LogPhysics, Error, "Cannot create the PhysX CPU dispatcher.");
             Shutdown();
 
             return false;
         }
 
-        MACAW_LOG(LogPhysics, Log, "PhysX initialized (length scale {}, speed scale {}, {} worker threads, PVD connected {}).", mTolerancesScale.length, mTolerancesScale.speed, mSettings.mWorkerThreadCount, IsPvdConnected());
+        NOG_LOG(LogPhysics, Log, "PhysX initialized (length scale {}, speed scale {}, {} worker threads, PVD connected {}).", mTolerancesScale.length, mTolerancesScale.speed, mSettings.mWorkerThreadCount, IsPvdConnected());
 
         return true;
     }
@@ -330,7 +330,7 @@ namespace PhysicsRuntime {
         physx::PxConvexMesh* Mesh{CookConvexMesh(*mCooking, *mPhysics, Points)};
 
         if (Mesh == nullptr) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot cook a convex mesh from {} hull vertices.", Points.size());
+            NOG_LOG(LogPhysics, Warning, "Cannot cook a convex mesh from {} hull vertices.", Points.size());
         }
 
         return Mesh;
@@ -343,7 +343,7 @@ namespace PhysicsRuntime {
         mPvd.reset(physx::PxCreatePvd(*mFoundation));
 
         if (mPvd == nullptr) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot create the PhysX Visual Debugger instance.");
+            NOG_LOG(LogPhysics, Warning, "Cannot create the PhysX Visual Debugger instance.");
 
             return;
         }
@@ -351,15 +351,15 @@ namespace PhysicsRuntime {
         mPvdTransport.reset(physx::PxDefaultPvdSocketTransportCreate(mSettings.mPvdHost.c_str(), mSettings.mPvdPort, mSettings.mPvdConnectTimeoutMilliseconds));
 
         if (mPvdTransport == nullptr) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot create the PhysX Visual Debugger transport.");
+            NOG_LOG(LogPhysics, Warning, "Cannot create the PhysX Visual Debugger transport.");
 
             return;
         }
 
         if (mPvd->connect(*mPvdTransport, physx::PxPvdInstrumentationFlag::eALL)) {
-            MACAW_LOG(LogPhysics, Log, "Connected to the PhysX Visual Debugger at {}:{}.", mSettings.mPvdHost, mSettings.mPvdPort);
+            NOG_LOG(LogPhysics, Log, "Connected to the PhysX Visual Debugger at {}:{}.", mSettings.mPvdHost, mSettings.mPvdPort);
         } else {
-            MACAW_LOG(LogPhysics, Log, "PhysX Visual Debugger is not running at {}:{}; continuing without it.", mSettings.mPvdHost, mSettings.mPvdPort);
+            NOG_LOG(LogPhysics, Log, "PhysX Visual Debugger is not running at {}:{}; continuing without it.", mSettings.mPvdHost, mSettings.mPvdPort);
         }
     }
 

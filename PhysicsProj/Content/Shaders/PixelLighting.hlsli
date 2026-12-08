@@ -1,9 +1,9 @@
-#ifndef MacawPixelLightingIncluded
-#define MacawPixelLightingIncluded
+#ifndef NogPixelLightingIncluded
+#define NogPixelLightingIncluded
 
 #include "LightingCommon.hlsli"
 
-#if defined(MACAW_RECEIVE_SHADOWS)
+#if defined(NOG_RECEIVE_SHADOWS)
 #include "ShadowSampling.hlsli"
 #endif
 
@@ -33,7 +33,7 @@ FLighting AccumulatePixelLighting(float2 Pixel, float3 Position, float3 Normal, 
         const FLighting Lighting = {EvaluateLight(Light, Position, Normal, AmbientTint, SpecularParameters)};
         float Visibility = {1.0f};
 
-#if defined(MACAW_RECEIVE_SHADOWS)
+#if defined(NOG_RECEIVE_SHADOWS)
         [branch]
         if (ReceiveShadows && Light.mShadowInfo.x >= 1.0f && (any(Lighting.mDiffuse != 0.0f) || any(Lighting.mSpecular != 0.0f))) {
             Visibility = DirectionalShadow >= 0.0f && uint(Light.mDirectionAndType.w) == 1 ? DirectionalShadow : ShadowVisibility(Light, Position, Normal, Pixel);

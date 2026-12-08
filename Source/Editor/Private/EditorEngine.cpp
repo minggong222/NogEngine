@@ -70,7 +70,7 @@ namespace Editor {
 
     bool Editor::UEditorEngine::InitializeEditorContext() {
         if (!mContext.SetWorld(GetWorldHandle())) {
-            MACAW_LOG(LogEditor, Error, "Cannot bind the editor context to its initial world.");
+            NOG_LOG(LogEditor, Error, "Cannot bind the editor context to its initial world.");
             Engine::UEngine::Shutdown();
 
             return false;
@@ -85,7 +85,7 @@ namespace Editor {
      */
     bool Editor::UEditorEngine::InitializeEditor(RenderCore::IRendererModule* Renderer, Platform::FWindowsApplication* Platform) {
         if (Renderer == nullptr || Platform == nullptr) {
-            MACAW_LOG(LogEditor, Error, "Editor initialization requires a renderer and a platform window.");
+            NOG_LOG(LogEditor, Error, "Editor initialization requires a renderer and a platform window.");
 
             return false;
         }
@@ -95,14 +95,14 @@ namespace Editor {
         }
 
         if (!mViewport.Initialize(Renderer)) {
-            MACAW_LOG(LogEditor, Error, "Cannot initialize the editor viewport.");
+            NOG_LOG(LogEditor, Error, "Cannot initialize the editor viewport.");
             Shutdown();
 
             return false;
         }
 
         if (!mUI->Initialize(Renderer, Platform)) {
-            MACAW_LOG(LogEditor, Error, "Cannot initialize the editor UI.");
+            NOG_LOG(LogEditor, Error, "Cannot initialize the editor UI.");
             Shutdown();
 
             return false;
@@ -112,10 +112,10 @@ namespace Editor {
             const Core::FString& Startup{GetProject()->GetStartupScene()};
 
             Core::LoadingStatus::BeginStage("Loading startup scene...", 0.82f);
-            MACAW_LOG(LogEditor, Log, "Loading editor startup scene '{}'.", Startup);
+            NOG_LOG(LogEditor, Log, "Loading editor startup scene '{}'.", Startup);
 
             if (!GetEditorSubsystem<Editor::ULevelEditorSubsystem>()->LoadLevel(Core::FilePath::FromUtf8(Startup))) {
-                MACAW_LOG(LogEditor, Error, "Cannot load editor startup scene '{}'.", Startup);
+                NOG_LOG(LogEditor, Error, "Cannot load editor startup scene '{}'.", Startup);
                 Shutdown();
 
                 return false;
@@ -123,7 +123,7 @@ namespace Editor {
         }
 
         SynchronizeWorld();
-        MACAW_LOG(LogEditor, Log, "Editor initialized.");
+        NOG_LOG(LogEditor, Log, "Editor initialized.");
 
         return true;
     }

@@ -111,7 +111,7 @@ namespace {
 Core::FString Renderer::MaterialGraphShader::Generate(const FMaterialGraphProgram& Program) {
     Core::FString Source{"#include \"MaterialCommon.hlsli\"\n"};
     if (Program.mNormal != 0) {
-        Source += "#define MACAW_MATERIAL_GRAPH_NORMAL 1\n";
+        Source += "#define NOG_MATERIAL_GRAPH_NORMAL 1\n";
     }
 
     if (!Program.mParameters.empty()) {

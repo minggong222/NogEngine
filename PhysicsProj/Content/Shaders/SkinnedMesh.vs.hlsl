@@ -1,5 +1,5 @@
 // include보다 먼저 정의해야 본 팔레트와 FMeshVertexInput의 본 입력이 함께 컴파일됩니다.
-#define MacawSkinned 1
+#define NogSkinned 1
 #include "Skinning.hlsl"
 #include "MeshVertex.hlsli"
 

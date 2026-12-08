@@ -20,5 +20,5 @@ float PreviewFloorGrid(float2 UV, float NormalZ) {
     return lerp(0.8f, GridColor, saturate(NormalZ));
 }
 
-#define MACAW_PREVIEW_FLOOR
+#define NOG_PREVIEW_FLOOR
 #include "UberLit.hlsli"

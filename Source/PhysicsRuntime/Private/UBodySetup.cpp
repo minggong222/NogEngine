@@ -187,7 +187,7 @@ namespace PhysicsRuntime {
         }
 
         if (Material == nullptr) {
-            MACAW_LOG(LogPhysics, Warning, "Cannot resolve a PhysX material for body setup '{}'.", GetName());
+            NOG_LOG(LogPhysics, Warning, "Cannot resolve a PhysX material for body setup '{}'.", GetName());
 
             return 0;
         }
@@ -198,7 +198,7 @@ namespace PhysicsRuntime {
             if (AttachHeightField(Actor, Scale, Runtime, *Material)) {
                 ++Attached;
             } else {
-                MACAW_LOG(LogPhysics, Warning, "Skipped invalid height field of body setup '{}'.", GetName());
+                NOG_LOG(LogPhysics, Warning, "Skipped invalid height field of body setup '{}'.", GetName());
             }
         }
 
@@ -210,7 +210,7 @@ namespace PhysicsRuntime {
             if (Geometry.isValid() && AttachShape(Actor, Geometry, LocalPose, *Material)) {
                 ++Attached;
             } else {
-                MACAW_LOG(LogPhysics, Warning, "Skipped invalid sphere element {} of body setup '{}'.", Index, GetName());
+                NOG_LOG(LogPhysics, Warning, "Skipped invalid sphere element {} of body setup '{}'.", Index, GetName());
             }
         }
 
@@ -222,7 +222,7 @@ namespace PhysicsRuntime {
             if (Geometry.isValid() && AttachShape(Actor, Geometry, LocalPose, *Material)) {
                 ++Attached;
             } else {
-                MACAW_LOG(LogPhysics, Warning, "Skipped invalid box element {} of body setup '{}'.", Index, GetName());
+                NOG_LOG(LogPhysics, Warning, "Skipped invalid box element {} of body setup '{}'.", Index, GetName());
             }
         }
 
@@ -234,7 +234,7 @@ namespace PhysicsRuntime {
             if (Geometry.isValid() && AttachShape(Actor, Geometry, LocalPose, *Material)) {
                 ++Attached;
             } else {
-                MACAW_LOG(LogPhysics, Warning, "Skipped invalid capsule element {} of body setup '{}'.", Index, GetName());
+                NOG_LOG(LogPhysics, Warning, "Skipped invalid capsule element {} of body setup '{}'.", Index, GetName());
             }
         }
 
@@ -246,7 +246,7 @@ namespace PhysicsRuntime {
             if (Mesh != nullptr && Geometry.isValid() && AttachShape(Actor, Geometry, physx::PxTransform{physx::PxIdentity}, *Material)) {
                 ++Attached;
             } else {
-                MACAW_LOG(LogPhysics, Warning, "Skipped invalid convex element {} of body setup '{}'.", Index, GetName());
+                NOG_LOG(LogPhysics, Warning, "Skipped invalid convex element {} of body setup '{}'.", Index, GetName());
             }
         }
 

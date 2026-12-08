@@ -1,5 +1,5 @@
-#ifndef MacawLightDataIncluded
-#define MacawLightDataIncluded
+#ifndef NogLightDataIncluded
+#define NogLightDataIncluded
 
 struct FLight {
     float4 mPositionAndRadius;

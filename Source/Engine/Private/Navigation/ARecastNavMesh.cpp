@@ -245,7 +245,7 @@ namespace Engine {
             return {Engine::ENavigationPathStatus::Failed};
         }
 
-        // 완전 경로와 부분 경로의 상태를 기록하고, 경유점을 Macaw 월드 좌표로 되돌립니다.
+        // 완전 경로와 부분 경로의 상태를 기록하고, 경유점을 Nog 월드 좌표로 되돌립니다.
         Engine::FNavigationPath Result{IsPartial ? Engine::ENavigationPathStatus::Partial : Engine::ENavigationPathStatus::Complete};
         Result.mPoints.reserve(PointCount);
 

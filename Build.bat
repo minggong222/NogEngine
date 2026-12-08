@@ -1,10 +1,10 @@
 @echo off
 setlocal
-set "MacawBuildFile=%~f0"
-set "MacawBuildArg1=%~1"
-set "MacawBuildArg2=%~2"
+set "NogBuildFile=%~f0"
+set "NogBuildArg1=%~1"
+set "NogBuildArg2=%~2"
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "$Source = [IO.File]::ReadAllText($env:MacawBuildFile); & ([scriptblock]::Create(($Source -split '(?m)^:MacawPowerShell\r?$', 2)[1]))"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "$Source = [IO.File]::ReadAllText($env:NogBuildFile); & ([scriptblock]::Create(($Source -split '(?m)^:NogPowerShell\r?$', 2)[1]))"
 set "BuildExitCode=%ERRORLEVEL%"
 if /I "%~1"=="-NoPause" goto Finish
 if defined CI goto Finish
@@ -13,21 +13,21 @@ pause
 :Finish
 exit /b %BuildExitCode%
 
-:MacawPowerShell
+:NogPowerShell
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 try {
-    if ($env:MacawBuildArg2 -or ($env:MacawBuildArg1 -and $env:MacawBuildArg1 -ine '-NoPause')) {
+    if ($env:NogBuildArg2 -or ($env:NogBuildArg1 -and $env:NogBuildArg1 -ine '-NoPause')) {
         throw 'Usage: Build.bat [-NoPause]'
     }
 
-    $WorkspaceRoot = Split-Path -Parent $env:MacawBuildFile
+    $WorkspaceRoot = Split-Path -Parent $env:NogBuildFile
     Set-Location -LiteralPath $WorkspaceRoot
     Write-Host '[1/4] Checking Windows x64 build tools...'
     if (-not [Environment]::Is64BitOperatingSystem) {
-        throw 'Macaw requires 64-bit Windows.'
+        throw 'Nog requires 64-bit Windows.'
     }
     $Git = Get-Command git.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $Git) {
@@ -52,9 +52,9 @@ try {
         'vs2022'
     }
     $Solution = if ($Generator -eq 'vs2026') {
-        'Macaw.slnx'
+        'Nog.slnx'
     } else {
-        'Macaw.sln'
+        'Nog.sln'
     }
     $SdkRegistry = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots' -Name KitsRoot10 -ErrorAction SilentlyContinue
     $SdkRoot = if ($SdkRegistry) {
@@ -155,7 +155,7 @@ try {
     }
 
     Write-Host ''
-    Write-Host 'Macaw solution is ready.' -ForegroundColor Green
+    Write-Host 'Nog solution is ready.' -ForegroundColor Green
     Write-Host "Solution: $(Join-Path $WorkspaceRoot $Solution)"
     Write-Host 'Open the solution in Visual Studio and select Debug or Release | x64 to build.'
     exit 0

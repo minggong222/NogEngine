@@ -132,7 +132,7 @@ namespace Asset {
         Core::TArray<Uint32> SectionIndices{};
 
         if (!GatherSectionVertices(MeshData, SubMeshIndex, SectionVertexIndices, SectionIndices)) {
-            MACAW_LOG(LogClothingAssetFactory, Warning, "Section {} has no valid triangles.", SubMeshIndex);
+            NOG_LOG(LogClothingAssetFactory, Warning, "Section {} has no valid triangles.", SubMeshIndex);
 
             return false;
         }
@@ -202,7 +202,7 @@ namespace Asset {
                 }
 
                 if (BoneIndex >= Bones.size()) {
-                    MACAW_LOG(LogClothingAssetFactory, Warning, "Vertex {} uses bone {} that the skeleton does not have.", MeshVertIndex, BoneIndex);
+                    NOG_LOG(LogClothingAssetFactory, Warning, "Vertex {} uses bone {} that the skeleton does not have.", MeshVertIndex, BoneIndex);
 
                     return false;
                 }
@@ -240,7 +240,7 @@ namespace Asset {
             const FVector& C{PhysMesh.mVertices[PhysMesh.mIndices[TriangleBaseIndex + 2]]};
 
             if ((B - A).Cross(C - A).LengthSquared() <= DegenerateCrossSquaredThreshold) {
-                MACAW_LOG(LogClothingAssetFactory, Warning, "Failed to generate the cloth sim mesh. Triangle {} of section {} is degenerate.", TriangleBaseIndex / 3, SubMeshIndex);
+                NOG_LOG(LogClothingAssetFactory, Warning, "Failed to generate the cloth sim mesh. Triangle {} of section {} is degenerate.", TriangleBaseIndex / 3, SubMeshIndex);
 
                 return false;
             }
@@ -259,13 +259,13 @@ namespace Asset {
         })};
 
         if (FoundAsset == ClothingAssets.end()) {
-            MACAW_LOG(LogClothingAssetFactory, Warning, "Failed to bind a clothing asset. The mesh does not own it.");
+            NOG_LOG(LogClothingAssetFactory, Warning, "Failed to bind a clothing asset. The mesh does not own it.");
 
             return false;
         }
 
         if (!ClothingAsset.IsValidLod(AssetLodIndex)) {
-            MACAW_LOG(LogClothingAssetFactory, Warning, "Failed to bind clothing LOD{}. The LOD does not exist.", AssetLodIndex);
+            NOG_LOG(LogClothingAssetFactory, Warning, "Failed to bind clothing LOD{}. The LOD does not exist.", AssetLodIndex);
 
             return false;
         }
@@ -274,7 +274,7 @@ namespace Asset {
         constexpr Index_t MeshLodIndex{0};
 
         if (std::find(ClothingAsset.mLodMap.begin(), ClothingAsset.mLodMap.end(), AssetLodIndex) != ClothingAsset.mLodMap.end()) {
-            MACAW_LOG(LogClothingAssetFactory, Warning, "Failed to bind clothing LOD{}. It is already mapped to a mesh LOD.", AssetLodIndex);
+            NOG_LOG(LogClothingAssetFactory, Warning, "Failed to bind clothing LOD{}. It is already mapped to a mesh LOD.", AssetLodIndex);
 
             return false;
         }
@@ -288,7 +288,7 @@ namespace Asset {
         Core::TArray<Uint32> SectionIndices{};
 
         if (!GatherSectionVertices(MeshData, SubMeshIndex, SectionVertexIndices, SectionIndices)) {
-            MACAW_LOG(LogClothingAssetFactory, Warning, "Failed to bind a clothing asset. Section {} has no valid triangles.", SubMeshIndex);
+            NOG_LOG(LogClothingAssetFactory, Warning, "Failed to bind a clothing asset. Section {} has no valid triangles.", SubMeshIndex);
 
             return false;
         }

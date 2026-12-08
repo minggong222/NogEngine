@@ -43,7 +43,7 @@ Sync-RuntimeContent 'Engine/Content' 'Fonts/Default.json'
 Sync-RuntimeContent 'Engine/Shaders' 'Lit.hlsl'
 
 if ($IncludeTemplates) {
-    Sync-RuntimeContent 'Templates' 'Project/Template.mproject'
+    Sync-RuntimeContent 'Templates' 'Project/Template.nproject'
 }
 
 exit 0

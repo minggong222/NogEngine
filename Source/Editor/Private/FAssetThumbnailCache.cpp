@@ -250,7 +250,7 @@ void FAssetThumbnailCache::ProcessRequests() {
             Thumbnail.mFileTime = FileTime;
             Thumbnail.mEmbedded = false;
 
-            if (!Code && Path.extension() == L".masset" && Pending.mType != Asset::EAssetType::MaterialInstance) {
+            if (!Code && Core::FilePath::IsAssetPath(Path) && Pending.mType != Asset::EAssetType::MaterialInstance) {
                 auto Capture{LoadEmbeddedThumbnail(Path, Pending.mType)};
                 if (Capture != nullptr) {
                     ReplaceCapture(Thumbnail, std::move(Capture));
@@ -288,7 +288,7 @@ void FAssetThumbnailCache::ProcessRequests() {
 }
 
 void FAssetThumbnailCache::QueueSavedThumbnail(const std::filesystem::path& Path, Asset::EAssetType Type) {
-    if (!Supports(Type) || Path.extension() != L".masset" || Type == Asset::EAssetType::MaterialInstance) {
+    if (!Supports(Type) || !Core::FilePath::IsAssetPath(Path) || Type == Asset::EAssetType::MaterialInstance) {
         return;
     }
 

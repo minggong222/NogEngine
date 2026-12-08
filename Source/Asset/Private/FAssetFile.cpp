@@ -20,9 +20,10 @@ namespace Asset {
      */
     namespace {
         /**
-         * @brief Macaw 에셋 파일을 식별하는 헤더의 매직 바이트입니다.
+         * @brief Nog 에셋 파일을 식별하는 헤더의 매직 바이트입니다.
          */
-        constexpr Core::TStaticArray<char, 8> AssetMagic{'M', 'A', 'C', 'A', 'W', 'A', 'S', 'T'};
+        constexpr Core::TStaticArray<char, 8> AssetMagic{'N', 'O', 'G', 'A', 'S', 'S', 'E', 'T'};
+        constexpr Core::TStaticArray<char, 8> LegacyAssetMagic{'M', 'A', 'C', 'A', 'W', 'A', 'S', 'T'};
 
         /**
          * @brief 현재 지원하는 에셋 파일 형식 버전입니다.
@@ -62,7 +63,7 @@ namespace Asset {
             std::error_code Code{};
             const Uint64 FileSize{std::filesystem::file_size(Path, Code)};
 
-            if (Code || Core::FilePath::ToLowerExtension(Path) != L".masset" || FileSize < HeaderSize || FileSize > ThumbnailHeaderSize + MaximumPayload + MaximumThumbnail) {
+            if (Code || !Core::FilePath::IsAssetPath(Path) || FileSize < HeaderSize || FileSize > ThumbnailHeaderSize + MaximumPayload + MaximumThumbnail) {
                 Error = "Cannot read asset file or invalid asset size";
 
                 return false;
@@ -92,7 +93,7 @@ namespace Asset {
             const bool InvalidRedirector{TypeValue == static_cast<Uint32>(Asset::EAssetType::Redirector) && (Size > MaximumRedirectorPayload || Guid.IsValid() || ThumbnailSize != 0)};
 
             const bool InvalidType{TypeValue < static_cast<Uint32>(Asset::EAssetType::Scene) || (TypeValue > static_cast<Uint32>(Asset::EAssetType::Redirector) && TypeValue != static_cast<Uint32>(Asset::EAssetType::MaterialInstance))};
-            if (!Input || Magic != AssetMagic || !ValidVersion || InvalidType || InvalidRedirector || (Version == GuidAssetVersion && !Guid.IsValid()) || Size == 0 || Size > MaximumPayload || ThumbnailSize > MaximumThumbnail || FileSize != ActualHeaderSize + Size + ThumbnailSize) {
+            if (!Input || (Magic != AssetMagic && Magic != LegacyAssetMagic) || !ValidVersion || InvalidType || InvalidRedirector || (Version == GuidAssetVersion && !Guid.IsValid()) || Size == 0 || Size > MaximumPayload || ThumbnailSize > MaximumThumbnail || FileSize != ActualHeaderSize + Size + ThumbnailSize) {
                 Error = "Invalid asset header, version or type";
                 Guid = Core::FGuid::Null();
 
@@ -178,7 +179,7 @@ namespace Asset {
 
         const bool InvalidRedirector{Type == Asset::EAssetType::Redirector && (Payload.size() > MaximumRedirectorPayload || Guid.IsValid())};
         const bool InvalidType{Type < Asset::EAssetType::Scene || (Type > Asset::EAssetType::Redirector && Type != Asset::EAssetType::MaterialInstance)};
-        if (Path.extension() != L".masset" || Payload.empty() || Payload.size() > MaximumPayload || InvalidType || InvalidRedirector) {
+        if (!Core::FilePath::IsAssetPath(Path) || Payload.empty() || Payload.size() > MaximumPayload || InvalidType || InvalidRedirector) {
             Error = "Invalid asset path, type or payload";
 
             return false;

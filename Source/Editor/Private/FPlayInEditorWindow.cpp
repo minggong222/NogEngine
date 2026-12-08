@@ -26,7 +26,7 @@ namespace Editor {
         mRenderer = Renderer;
         mPlatform.SetQuitOnClose(false);
 
-        if (!mPlatform.Create(L"Macaw - Play in Editor | Shift+F1: Release input | Esc: Stop", Width, Height, false)) {
+        if (!mPlatform.Create(L"Nog - Play in Editor | Shift+F1: Release input | Esc: Stop", Width, Height, false)) {
             return false;
         }
 

@@ -15,7 +15,7 @@ namespace App {
      * @return 애플리케이션 종료 코드입니다.
      */
     static int RunApplication() {
-#if defined(MACAW_OBJ_VIEWER)
+#if defined(NOG_OBJ_VIEWER)
         App::FObjViewerApplication Application{};
 #else
         App::FApplication Application{};

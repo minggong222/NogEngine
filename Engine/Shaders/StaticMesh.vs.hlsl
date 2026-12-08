@@ -1,4 +1,4 @@
-#define MacawInstanced 1
+#define NogInstanced 1
 #include "MeshVertex.hlsli"
 
 FPixelInput VertexMain(FMeshVertexInput Input) {

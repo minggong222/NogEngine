@@ -45,17 +45,17 @@ namespace App {
      * @brief 창과 렌더러·에디터를 초기화하고 종료 요청까지 프레임 루프를 실행합니다.
      */
     int App::FApplication::Run() {
-        if (!mPlatform.Create(L"Macaw", 1440, 900, false)) {
+        if (!mPlatform.Create(L"Nog", 1440, 900, false)) {
             Core::ErrorHandler::Fatal("Application", "Window creation failed");
         }
 
-        MACAW_LOG(LogApplication, Log, "Editor window created ({}x{}).", mPlatform.GetWidth(), mPlatform.GetHeight());
+        NOG_LOG(LogApplication, Log, "Editor window created ({}x{}).", mPlatform.GetWidth(), mPlatform.GetHeight());
 
         Core::TStaticArray<wchar_t, 32768> Executable{};
         const DWORD Length{GetModuleFileNameW(nullptr, Executable.data(), static_cast<DWORD>(Executable.size()))};
 
         if (Length == 0 || Length >= Executable.size()) {
-            MACAW_LOG(LogApplication, Error, "Cannot locate the executable directory for project templates.");
+            NOG_LOG(LogApplication, Error, "Cannot locate the executable directory for project templates.");
             Core::ErrorHandler::Fatal("Application", "Cannot locate the project templates");
         }
 
@@ -148,7 +148,7 @@ namespace App {
 
         if (!mPlatform.BeginPresentation()) {
             Error = "Cannot hide the editor window during project loading.";
-            MACAW_LOG(LogApplication, Error, "Cannot start loading project '{}'. {}", Core::FilePath::ToGenericUtf8(Path), Error);
+            NOG_LOG(LogApplication, Error, "Cannot start loading project '{}'. {}", Core::FilePath::ToGenericUtf8(Path), Error);
             Splash.Close();
 
             return false;
@@ -179,7 +179,7 @@ namespace App {
 
             if (!FrameReady) {
                 Error = "Cannot prepare the first editor frame.";
-                MACAW_LOG(LogApplication, Error, "Cannot present the first editor frame for project '{}'.", Core::FilePath::ToGenericUtf8(Path));
+                NOG_LOG(LogApplication, Error, "Cannot present the first editor frame for project '{}'.", Core::FilePath::ToGenericUtf8(Path));
                 mEngine.Shutdown();
                 mRenderer.Shutdown();
                 mEngine.SetProject(nullptr);
@@ -192,7 +192,7 @@ namespace App {
 
         if (FrameReady) {
             mPlatform.Activate();
-            MACAW_LOG(LogApplication, Log, "Project '{}' is ready in the editor.", Core::FilePath::ToGenericUtf8(Path));
+            NOG_LOG(LogApplication, Log, "Project '{}' is ready in the editor.", Core::FilePath::ToGenericUtf8(Path));
         }
 
         mTimer.Tick();
@@ -205,12 +205,12 @@ namespace App {
      */
     bool App::FApplication::LoadProject(const std::filesystem::path& Path, bool Create, Core::FString& Error) {
         Core::LoadingStatus::BeginStage(Create ? "Creating project from template..." : "Opening project...", 0.0f);
-        MACAW_LOG(LogApplication, Log, "{} project '{}'.", Create ? "Creating" : "Opening", Core::FilePath::ToGenericUtf8(Path));
+        NOG_LOG(LogApplication, Log, "{} project '{}'.", Create ? "Creating" : "Opening", Core::FilePath::ToGenericUtf8(Path));
 
         auto Project{std::make_unique<Engine::FProject>()};
 
         if (!(Create ? Project->Create(Path, mTemplateDirectory, Error) : Project->Open(Path, Error))) {
-            MACAW_LOG(LogApplication, Error, "Cannot {} project '{}'. {}", Create ? "create" : "open", Core::FilePath::ToGenericUtf8(Path), Error);
+            NOG_LOG(LogApplication, Error, "Cannot {} project '{}'. {}", Create ? "create" : "open", Core::FilePath::ToGenericUtf8(Path), Error);
 
             return false;
         }
@@ -236,7 +236,7 @@ namespace App {
         });
 
         const std::u8string Name{reinterpret_cast<const char8_t*>(mProject->GetName().data()), mProject->GetName().size()};
-        const std::wstring Title{L"Macaw - " + std::filesystem::path{Name}.wstring()};
+        const std::wstring Title{L"Nog - " + std::filesystem::path{Name}.wstring()};
 
         mPlatform.SetTitle(Title);
         Editor::FProjectBrowser::RememberProject(mProject->GetFilePath());

@@ -83,7 +83,7 @@ namespace Editor {
         std::filesystem::path RecentProjectsFile() {
             const std::filesystem::path Directory{KnownFolder(FOLDERID_LocalAppData)};
 
-            return Directory.empty() ? std::filesystem::path{} : Directory / "Macaw/RecentProjects.txt";
+            return Directory.empty() ? std::filesystem::path{} : Directory / "Nog/RecentProjects.txt";
         }
 
         /**
@@ -160,7 +160,7 @@ namespace Editor {
     }
 
     FProjectBrowser::FProjectBrowser() {
-        const Core::FString Location{Core::FilePath::ToUtf8(KnownFolder(FOLDERID_Documents) / "Macaw Projects")};
+        const Core::FString Location{Core::FilePath::ToUtf8(KnownFolder(FOLDERID_Documents) / "Nog Projects")};
         std::copy_n(Location.data(), std::min(Location.size(), mLocation.size() - 1), mLocation.data());
         const Core::FString Name{"MyProject"};
         std::copy(Name.begin(), Name.end(), mProjectName.begin());
@@ -193,7 +193,7 @@ namespace Editor {
         }
 
         Platform.SetDarkMode(true);
-        Platform.SetTitle(L"Macaw Project Browser");
+        Platform.SetTitle(L"Nog Project Browser");
         Platform.SetMinimumClientSize(1000, 640);
         Platform.Restore();
         Platform.SetCenteredClientSize(1280, 800);
@@ -215,7 +215,7 @@ namespace Editor {
         Input.IniFilename = nullptr;
         Input.LogFilename = nullptr;
         const HMODULE Module{GetModuleHandleW(nullptr)};
-        const HRSRC FontResource{FindResourceW(Module, MAKEINTRESOURCEW(MacawSplashRegularFontResource), RT_RCDATA)};
+        const HRSRC FontResource{FindResourceW(Module, MAKEINTRESOURCEW(NogSplashRegularFontResource), RT_RCDATA)};
         const HGLOBAL FontData{FontResource != nullptr ? LoadResource(Module, FontResource) : nullptr};
         void* FontBytes{FontData != nullptr ? LockResource(FontData) : nullptr};
 
@@ -330,12 +330,12 @@ namespace Editor {
     void FProjectBrowser::LoadBranding(void* Device) {
         mMascot.Reset();
         const HMODULE Module{GetModuleHandleW(nullptr)};
-        const HRSRC Resource{FindResourceW(Module, MAKEINTRESOURCEW(MacawBrandResource), RT_RCDATA)};
+        const HRSRC Resource{FindResourceW(Module, MAKEINTRESOURCEW(NogBrandResource), RT_RCDATA)};
         const HGLOBAL Data{Resource != nullptr ? LoadResource(Module, Resource) : nullptr};
         const auto* Bytes{Data != nullptr ? static_cast<const Uint8*>(LockResource(Data)) : nullptr};
         Asset::UTexture2D Texture{};
 
-        if (Bytes != nullptr && Texture.LoadFromMemory({Bytes, SizeofResource(Module, Resource)}, "Macaw.png", false) && Texture.CreateResources(static_cast<ID3D11Device*>(Device))) {
+        if (Bytes != nullptr && Texture.LoadFromMemory({Bytes, SizeofResource(Module, Resource)}, "Nog.png", false) && Texture.CreateResources(static_cast<ID3D11Device*>(Device))) {
             mMascot = Texture.GetShaderResourceView();
         }
     }
@@ -389,7 +389,7 @@ namespace Editor {
             Draw->AddImage(TextureId(mMascot.Get()), {Origin.x + 20.0f * Scale, Origin.y + 4.0f * Scale}, {Origin.x + 84.0f * Scale, Origin.y + 68.0f * Scale});
         }
 
-        Draw->AddText(ImGui::GetFont(), 27.0f * Scale, {Origin.x + 89.0f * Scale, Origin.y + 15.0f * Scale}, White, "MACAW");
+        Draw->AddText(ImGui::GetFont(), 27.0f * Scale, {Origin.x + 89.0f * Scale, Origin.y + 15.0f * Scale}, White, "NOG");
         Draw->AddText(ImGui::GetFont(), 11.0f * Scale, {Origin.x + 91.0f * Scale, Origin.y + 46.0f * Scale}, Muted, "G A M E   E N G I N E");
         DrawSidebar();
         const float FooterHeight{mCreatePage ? 146.0f * Scale : 112.0f * Scale};
@@ -486,7 +486,7 @@ namespace Editor {
         if (Visible == 0) {
             ImGui::SetCursorPos({8.0f * Scale, 26.0f * Scale});
             ImGui::TextUnformatted(mRecentProjects.empty() ? "Your next project starts here." : "No matching projects.");
-            ImGui::TextDisabled(mRecentProjects.empty() ? "Browse for a .mproject file or choose New Project." : "Try a different project name.");
+            ImGui::TextDisabled(mRecentProjects.empty() ? "Browse for a .nproject file or choose New Project." : "Try a different project name.");
         }
 
         ImGui::EndChild();
@@ -500,7 +500,7 @@ namespace Editor {
         ImGui::PushFont(nullptr, 24.0f * Scale);
         ImGui::TextWrapped("%s", mSelectedFile.empty() ? "Select a project" : Core::FilePath::ToUtf8(mSelectedFile.stem()).c_str());
         ImGui::PopFont();
-        ImGui::TextDisabled("MACAW PROJECT");
+        ImGui::TextDisabled("NOG PROJECT");
         ImGui::Spacing();
         ImGui::Separator();
         ImGui::Spacing();
@@ -594,7 +594,7 @@ namespace Editor {
             ImGui::TextDisabled("Project File");
             ImGui::SameLine(142.0f * Scale);
             ImGui::PushTextWrapPos(Width - 24.0f * Scale);
-            ImGui::TextUnformatted(mSelectedFile.empty() ? "Select a recent project, or browse for a .mproject file." : Core::FilePath::ToUtf8(mSelectedFile).c_str());
+            ImGui::TextUnformatted(mSelectedFile.empty() ? "Select a recent project, or browse for a .nproject file." : Core::FilePath::ToUtf8(mSelectedFile).c_str());
             ImGui::PopTextWrapPos();
 
             if (!Error.empty()) {
@@ -641,7 +641,7 @@ namespace Editor {
     std::filesystem::path FProjectBrowser::GetNewProjectFile() const {
         const std::filesystem::path Name{Core::FilePath::FromUtf8(mProjectName.data())};
 
-        return Core::FilePath::FromUtf8(mLocation.data()) / Name / (Name.wstring() + L".mproject");
+        return Core::FilePath::FromUtf8(mLocation.data()) / Name / (Name.wstring() + L".nproject");
     }
 
     bool FProjectBrowser::IsProjectNameValid() const {
@@ -697,7 +697,7 @@ namespace Editor {
             std::error_code Code{};
             const std::filesystem::path Path{Core::FilePath::FromUtf8(Line.c_str())};
 
-            if (Path.extension() == L".mproject" && std::filesystem::is_regular_file(Path, Code) && std::find(mRecentProjects.begin(), mRecentProjects.end(), Path) == mRecentProjects.end()) {
+            if (Core::FilePath::IsProjectPath(Path) && std::filesystem::is_regular_file(Path, Code) && std::find(mRecentProjects.begin(), mRecentProjects.end(), Path) == mRecentProjects.end()) {
                 mRecentProjects.push_back(Path);
             }
         }

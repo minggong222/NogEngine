@@ -92,7 +92,7 @@ namespace Engine {
         const_cast<Engine::UParticleLODLevel*>(this)->Serialize(Writer);
 
         if (Writer.HasError()) {
-            MACAW_LOG(LogParticles, Warning, "Particle LOD {} cannot be serialized for copy: {}", mLevel, Writer.GetError());
+            NOG_LOG(LogParticles, Warning, "Particle LOD {} cannot be serialized for copy: {}", mLevel, Writer.GetError());
 
             return nullptr;
         }
@@ -108,7 +108,7 @@ namespace Engine {
         Copy->Serialize(Reader);
 
         if (Reader.HasError()) {
-            MACAW_LOG(LogParticles, Warning, "Particle LOD {} copy cannot be loaded: {}", mLevel, Reader.GetError());
+            NOG_LOG(LogParticles, Warning, "Particle LOD {} copy cannot be loaded: {}", mLevel, Reader.GetError());
 
             return nullptr;
         }
@@ -261,7 +261,7 @@ namespace Engine {
         if ((Loading && Archive.HasField("TypeDataModule")) || (!Loading && mTypeDataModule != nullptr)) {
             if (Archive.BeginObject("TypeDataModule")) {
                 if (!Engine::ParticleSerialization::SerializeTypedObject(Archive, mTypeDataModule) && !Archive.HasError()) {
-                    MACAW_LOG(LogParticles, Warning, "Particle TypeData module class is not available; it was dropped");
+                    NOG_LOG(LogParticles, Warning, "Particle TypeData module class is not available; it was dropped");
                     mTypeDataModule.reset();
                 }
 
@@ -286,7 +286,7 @@ namespace Engine {
                 if (Engine::ParticleSerialization::SerializeTypedObject(Archive, Module) && !IsDedicatedSlotModule(*Module)) {
                     mModules.push_back(std::move(Module));
                 } else if (!Archive.HasError()) {
-                    MACAW_LOG(LogParticles, Warning, "Particle module {} of LOD {} cannot be loaded; it was dropped", Index, mLevel);
+                    NOG_LOG(LogParticles, Warning, "Particle module {} of LOD {} cannot be loaded; it was dropped", Index, mLevel);
                 }
             } else {
                 Engine::ParticleSerialization::SerializeTypedObject(Archive, mModules[Index]);

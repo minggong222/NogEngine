@@ -32,12 +32,12 @@ namespace Platform {
         /**
          * @brief 스플래시 브랜드 구성에 사용하는 빨간색입니다.
          */
-        constexpr FColor MacawRed{0.91f, 0.21f, 0.17f};
+        constexpr FColor NogRed{0.91f, 0.21f, 0.17f};
 
         /**
          * @brief 스플래시 브랜드 구성에 사용하는 파란색입니다.
          */
-        constexpr FColor MacawBlue{0.18f, 0.55f, 0.88f};
+        constexpr FColor NogBlue{0.18f, 0.55f, 0.88f};
 
         // 레이아웃은 96 DPI 논리 픽셀 기준이며 언리얼 에디터 스플래시의 하단 띠 배치를 따릅니다.
 
@@ -304,7 +304,7 @@ namespace Platform {
     bool Platform::FSplashCanvas::LoadFonts() {
         const HMODULE Module{GetModuleHandleW(nullptr)};
 
-        for (Int32 Identifier : {MacawSplashRegularFontResource, MacawSplashSemiBoldFontResource, MacawSplashBoldFontResource}) {
+        for (Int32 Identifier : {NogSplashRegularFontResource, NogSplashSemiBoldFontResource, NogSplashBoldFontResource}) {
             const HRSRC Resource{FindResourceW(Module, MAKEINTRESOURCEW(Identifier), RT_RCDATA)};
             const HGLOBAL Data{Resource != nullptr ? LoadResource(Module, Resource) : nullptr};
             void* Bytes{Data != nullptr ? LockResource(Data) : nullptr};
@@ -334,8 +334,8 @@ namespace Platform {
         DrawTextW(mDC, Text.c_str(), static_cast<Int32>(Text.size()), &Bounds, Flags | DT_SINGLELINE | DT_NOPREFIX | DT_VCENTER);
     }
 
-    bool Platform::FSplashCanvas::LoadMacawIcon(Int32 Size, FIconImage& Image) {
-        const HICON Icon{static_cast<HICON>(LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(MacawIconResource), IMAGE_ICON, Size, Size, LR_DEFAULTCOLOR))};
+    bool Platform::FSplashCanvas::LoadNogIcon(Int32 Size, FIconImage& Image) {
+        const HICON Icon{static_cast<HICON>(LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(NogIconResource), IMAGE_ICON, Size, Size, LR_DEFAULTCOLOR))};
 
         if (Icon == nullptr) {
             return false;
@@ -500,8 +500,8 @@ namespace Platform {
                 FColor Color{SkyT < 0.55f ? Lerp(SkyTop, SkyMiddle, SkyT / 0.55f) : Lerp(SkyMiddle, SkyHorizon, SmoothStep(0.55f, 1.0f, SkyT))};
 
                 Color = Add(Color, Dusk, 0.30f * Glow(FX, FY, Width * 0.18f, HorizonY * mScale, 300.0f * mScale));
-                Color = Add(Color, MacawBlue, 0.42f * HeroGlow);
-                Color = Add(Color, MacawRed, 0.10f * Glow(FX, FY, HeroX, HeroY + 30.0f * mScale, 170.0f * mScale));
+                Color = Add(Color, NogBlue, 0.42f * HeroGlow);
+                Color = Add(Color, NogRed, 0.10f * Glow(FX, FY, HeroX, HeroY + 30.0f * mScale, 170.0f * mScale));
 
                 // 위쪽 하늘에만 드문드문 별을 찍습니다. 배율이 커져도 같은 위치에 남도록 논리 좌표로 고릅니다.
                 const Uint32 Star{Hash(static_cast<Int32>(LogicalX), static_cast<Int32>(LogicalY) + 7919)};
@@ -520,13 +520,13 @@ namespace Platform {
                     const float Haze{std::exp(-(LogicalY - Far) / 18.0f)};
 
                     Color = Lerp(FarRock, Lerp(SkyHorizon, Dusk, 0.25f), 0.45f * Haze);
-                    Color = Add(Color, MacawBlue, 0.18f * HeroGlow);
-                    Color = Add(Color, MacawBlue, 0.55f * HeroGlow * std::max(0.0f, 1.0f - (LogicalY - Far) / 1.5f));
+                    Color = Add(Color, NogBlue, 0.18f * HeroGlow);
+                    Color = Add(Color, NogBlue, 0.55f * HeroGlow * std::max(0.0f, 1.0f - (LogicalY - Far) / 1.5f));
                 }
 
                 if (LogicalY >= Near) {
-                    Color = Add(NearRock, MacawBlue, 0.06f * HeroGlow);
-                    Color = Add(Color, MacawBlue, 0.45f * Glow(FX, FY, HeroX, HeroY, 420.0f * mScale) * std::max(0.0f, 1.0f - (LogicalY - Near) / 1.2f));
+                    Color = Add(NearRock, NogBlue, 0.06f * HeroGlow);
+                    Color = Add(Color, NogBlue, 0.45f * Glow(FX, FY, HeroX, HeroY, 420.0f * mScale) * std::max(0.0f, 1.0f - (LogicalY - Near) / 1.2f));
                 }
 
                 // 하단 글자가 읽히도록 언리얼 스플래시처럼 아래쪽을 검게 덮습니다.
@@ -542,7 +542,7 @@ namespace Platform {
 
         FIconImage Hero{};
 
-        if (!HasCustom && (LoadMacawIcon(256, Hero) || LoadMacawIcon(128, Hero))) {
+        if (!HasCustom && (LoadNogIcon(256, Hero) || LoadNogIcon(128, Hero))) {
             const float Size{HeroSize * mScale};
 
             BlendIcon(Hero, HeroX - Size * 0.5f, HeroY - Size * 0.5f, Size);
@@ -550,7 +550,7 @@ namespace Platform {
 
         FIconImage Logo{};
 
-        if (LoadMacawIcon(Pixels(LogoSize), Logo)) {
+        if (LoadNogIcon(Pixels(LogoSize), Logo)) {
             const float Size{static_cast<float>(Logo.Size)};
 
             BlendIcon(Logo, static_cast<float>(mWidth - Pixels(Margin)) - Size, static_cast<float>(mHeight - Pixels(TitleTop)), Size);
@@ -566,11 +566,11 @@ namespace Platform {
         const Int32 Status{mHeight - Pixels(StatusTop)};
 
         SelectObject(mDC, mTitleFont);
-        DrawLine(L"Macaw Editor - " + ProjectName, {Left, Title, TextRight, Title + Pixels(26.0f)}, 0xF2F2F2, DT_END_ELLIPSIS);
+        DrawLine(L"Nog Editor - " + ProjectName, {Left, Title, TextRight, Title + Pixels(26.0f)}, 0xF2F2F2, DT_END_ELLIPSIS);
         SelectObject(mDC, mSubtitleFont);
-        DrawLine(L"Macaw Editor", {Left, Subtitle, TextRight, Subtitle + Pixels(17.0f)}, 0xB8B8B8, 0);
+        DrawLine(L"Nog Editor", {Left, Subtitle, TextRight, Subtitle + Pixels(17.0f)}, 0xB8B8B8, 0);
         SelectObject(mDC, mStatusFont);
-        DrawLine(L"Macaw Engine", {mWidth / 2, Status, Right, Status + Pixels(16.0f)}, 0x9C9C9C, DT_RIGHT);
+        DrawLine(L"Nog Engine", {mWidth / 2, Status, Right, Status + Pixels(16.0f)}, 0x9C9C9C, DT_RIGHT);
         GdiFlush();
         mBackground.assign(mBits, mBits + static_cast<std::size_t>(mWidth) * static_cast<std::size_t>(mHeight));
     }

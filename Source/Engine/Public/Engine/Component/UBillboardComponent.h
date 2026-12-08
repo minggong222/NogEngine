@@ -57,7 +57,7 @@ namespace Engine {
         const Core::FString& GetTexturePath() const;
 
         /**
-         * @brief 이미지 또는 .masset 텍스처의 Content 상대 경로를 검증하고 Sprite를 갱신합니다.
+         * @brief 이미지 또는 .nasset 텍스처의 Content 상대 경로를 검증하고 Sprite를 갱신합니다.
          * @param[in] Path 할당할 텍스처 경로이며 빈 문자열이면 기본 아틀라스로 복원합니다.
          * @return 경로를 수락하면 true이며 경로 검증 또는 연결된 에셋 관리자에서의 로드에 실패하면 false입니다.
          * @note 에셋 관리자가 연결되지 않았으면 경로를 보관하고 등록 또는 에셋 연결 시 텍스처를 해석합니다.

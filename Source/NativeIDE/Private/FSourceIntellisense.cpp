@@ -129,7 +129,7 @@ bool FSourceIntellisense::StartServer(const std::filesystem::path& Workspace) {
             return false;
         }
 
-        mLibraryPath = Core::FilePath::ToGenericUtf8(Directory / L"Macaw.d.lua");
+        mLibraryPath = Core::FilePath::ToGenericUtf8(Directory / L"Nog.d.lua");
         const std::wstring Arguments{L"\"--logpath=" + (Cache / L"Log").wstring() + L"\" \"--metapath=" + (Cache / L"Meta").wstring() + L"\""};
 
         return mServer.Start(Directory / L"bin/lua-language-server.exe", Directory, Arguments);

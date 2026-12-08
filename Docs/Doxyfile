@@ -1,5 +1,5 @@
 DOXYFILE_ENCODING = UTF-8
-PROJECT_NAME = Macaw
+PROJECT_NAME = Nog
 PROJECT_BRIEF = "C++ Engine"
 PROJECT_NUMBER =
 INPUT = Source Docs/ApiReference.dox

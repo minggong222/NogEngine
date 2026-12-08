@@ -24,28 +24,28 @@ namespace {
     };
 
     constexpr FAssetTileWidget::FStyle ContentStyles[]{ ///< 일반 콘텐츠 종류의 열거값 순서에 맞춘 카드 스타일입니다.
-        {"File", "파일", MacawContentFileIconResource, EEditorIcon::Component, IM_COL32(143, 151, 164, 255)},
-        {"Folder", "폴더", MacawContentFolderIconResource, EEditorIcon::Folder, IM_COL32(221, 176, 94, 255), IM_COL32(255, 208, 111, 255)},
-        {"Lua Script", "Lua 스크립트", MacawContentLuaIconResource, EEditorIcon::Component, IM_COL32(141, 173, 231, 255), IM_COL32(164, 197, 255, 255)},
-        {"Shader Source", "셰이더 소스", MacawContentLuaIconResource, EEditorIcon::Component, IM_COL32(120, 214, 236, 255), IM_COL32(120, 214, 236, 255)}
+        {"File", "파일", NogContentFileIconResource, EEditorIcon::Component, IM_COL32(143, 151, 164, 255)},
+        {"Folder", "폴더", NogContentFolderIconResource, EEditorIcon::Folder, IM_COL32(221, 176, 94, 255), IM_COL32(255, 208, 111, 255)},
+        {"Lua Script", "Lua 스크립트", NogContentLuaIconResource, EEditorIcon::Component, IM_COL32(141, 173, 231, 255), IM_COL32(164, 197, 255, 255)},
+        {"Shader Source", "셰이더 소스", NogContentLuaIconResource, EEditorIcon::Component, IM_COL32(120, 214, 236, 255), IM_COL32(120, 214, 236, 255)}
     };
 
     constexpr FAssetStyle AssetStyles[]{ ///< 지원하는 직렬화 에셋 타입별 카드 스타일입니다.
-        {Asset::EAssetType::Mesh, {"Mesh", "메시", MacawContentMeshIconResource, EEditorIcon::Local, IM_COL32(100, 194, 232, 255)}},
-        {Asset::EAssetType::SkeletalMesh, {"Skeletal Mesh", "스켈레탈 메시", MacawContentSkeletalMeshIconResource, EEditorIcon::Skeleton, IM_COL32(137, 164, 251, 255)}},
-        {Asset::EAssetType::Skeleton, {"Skeleton", "스켈레톤", MacawContentSkeletonIconResource, EEditorIcon::Skeleton, IM_COL32(231, 190, 105, 255)}},
+        {Asset::EAssetType::Mesh, {"Mesh", "메시", NogContentMeshIconResource, EEditorIcon::Local, IM_COL32(100, 194, 232, 255)}},
+        {Asset::EAssetType::SkeletalMesh, {"Skeletal Mesh", "스켈레탈 메시", NogContentSkeletalMeshIconResource, EEditorIcon::Skeleton, IM_COL32(137, 164, 251, 255)}},
+        {Asset::EAssetType::Skeleton, {"Skeleton", "스켈레톤", NogContentSkeletonIconResource, EEditorIcon::Skeleton, IM_COL32(231, 190, 105, 255)}},
         {Asset::EAssetType::PhysicsAsset, {"Physics Asset", "물리 에셋", 0, EEditorIcon::Collision, IM_COL32(112, 180, 245, 255)}},
-        {Asset::EAssetType::Material, {"Material", "머티리얼", MacawContentMaterialIconResource, EEditorIcon::Material, IM_COL32(117, 207, 158, 255)}},
-        {Asset::EAssetType::MaterialInstance, {"Material Instance", "머티리얼 인스턴스", MacawContentMaterialIconResource, EEditorIcon::Material, IM_COL32(117, 207, 158, 255)}},
-        {Asset::EAssetType::Texture, {"Texture", "텍스처", MacawContentTextureIconResource, EEditorIcon::Sprite, IM_COL32(213, 150, 236, 255)}},
-        {Asset::EAssetType::Scene, {"Scene", "씬", MacawContentSceneIconResource, EEditorIcon::World, IM_COL32(123, 178, 156, 255)}},
-        {Asset::EAssetType::Sequence, {"Sequence", "시퀀스", MacawContentSequenceIconResource, EEditorIcon::Sequence, IM_COL32(177, 154, 226, 255)}},
-        {Asset::EAssetType::AnimSequence, {"Animation Sequence", "애니메이션 시퀀스", MacawContentAnimationSequenceIconResource, EEditorIcon::Sequence, IM_COL32(239, 158, 113, 255)}},
-        {Asset::EAssetType::BlendSpace, {"Blend Space", "블렌드 스페이스", MacawContentAnimationSequenceIconResource, EEditorIcon::Sequence, IM_COL32(106, 218, 189, 255), IM_COL32(120, 214, 236, 255)}},
-        {Asset::EAssetType::AnimGraph, {"Anim Graph", "애니메이션 그래프", MacawContentAnimationSequenceIconResource, EEditorIcon::Sequence, IM_COL32(150, 165, 255, 255), IM_COL32(150, 165, 255, 255)}},
-        {Asset::EAssetType::ParticleSystem, {"Particle System", "파티클 시스템", MacawContentParticleSystemIconResource, EEditorIcon::Sprite, IM_COL32(238, 187, 106, 255)}},
-		{Asset::EAssetType::Widget, {"Widget", "위젯 UI", MacawContentFileIconResource, EEditorIcon::Component, IM_COL32(82, 206, 224, 255)}},
-        {Asset::EAssetType::Shader, {"Shader", "셰이더", MacawContentLuaIconResource, EEditorIcon::Component, IM_COL32(120, 214, 236, 255)}}
+        {Asset::EAssetType::Material, {"Material", "머티리얼", NogContentMaterialIconResource, EEditorIcon::Material, IM_COL32(117, 207, 158, 255)}},
+        {Asset::EAssetType::MaterialInstance, {"Material Instance", "머티리얼 인스턴스", NogContentMaterialIconResource, EEditorIcon::Material, IM_COL32(117, 207, 158, 255)}},
+        {Asset::EAssetType::Texture, {"Texture", "텍스처", NogContentTextureIconResource, EEditorIcon::Sprite, IM_COL32(213, 150, 236, 255)}},
+        {Asset::EAssetType::Scene, {"Scene", "씬", NogContentSceneIconResource, EEditorIcon::World, IM_COL32(123, 178, 156, 255)}},
+        {Asset::EAssetType::Sequence, {"Sequence", "시퀀스", NogContentSequenceIconResource, EEditorIcon::Sequence, IM_COL32(177, 154, 226, 255)}},
+        {Asset::EAssetType::AnimSequence, {"Animation Sequence", "애니메이션 시퀀스", NogContentAnimationSequenceIconResource, EEditorIcon::Sequence, IM_COL32(239, 158, 113, 255)}},
+        {Asset::EAssetType::BlendSpace, {"Blend Space", "블렌드 스페이스", NogContentAnimationSequenceIconResource, EEditorIcon::Sequence, IM_COL32(106, 218, 189, 255), IM_COL32(120, 214, 236, 255)}},
+        {Asset::EAssetType::AnimGraph, {"Anim Graph", "애니메이션 그래프", NogContentAnimationSequenceIconResource, EEditorIcon::Sequence, IM_COL32(150, 165, 255, 255), IM_COL32(150, 165, 255, 255)}},
+        {Asset::EAssetType::ParticleSystem, {"Particle System", "파티클 시스템", NogContentParticleSystemIconResource, EEditorIcon::Sprite, IM_COL32(238, 187, 106, 255)}},
+		{Asset::EAssetType::Widget, {"Widget", "위젯 UI", NogContentFileIconResource, EEditorIcon::Component, IM_COL32(82, 206, 224, 255)}},
+        {Asset::EAssetType::Shader, {"Shader", "셰이더", NogContentLuaIconResource, EEditorIcon::Component, IM_COL32(120, 214, 236, 255)}}
     };
 
     constexpr float ImageInset{4.0f}; ///< 배율 적용 전 카드 테두리와 미리보기 사이의 여백입니다.

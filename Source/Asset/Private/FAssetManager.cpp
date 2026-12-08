@@ -48,7 +48,8 @@ namespace Asset {
      */
     namespace {
 
-        constexpr wchar_t DirectoryRedirectorName[]{L".redirector.masset"};
+        constexpr wchar_t DirectoryRedirectorName[]{L".redirector.nasset"};
+        constexpr wchar_t LegacyDirectoryRedirectorName[]{L".redirector.masset"};
 
         bool IsAssetRedirector(const std::filesystem::path& Path) {
             Asset::EAssetType Type{};
@@ -133,7 +134,7 @@ namespace Asset {
         }
 
         /**
-         * @brief 기존 파일과 겹치지 않도록 숫자 접미사를 붙인 .masset 경로를 선택합니다.
+         * @brief 기존 파일과 겹치지 않도록 숫자 접미사를 붙인 .nasset 경로를 선택합니다.
          * @param[in] Directory 에셋 파일을 만들 폴더입니다.
          * @param[in] Name 조회하거나 지정할 이름입니다.
          * @param[out] Error 실패 원인을 기록할 문자열입니다.
@@ -143,12 +144,12 @@ namespace Asset {
             const auto Base{Core::FilePath::FromUtf8(Name)};
             auto Target{Directory / Base};
 
-            Target += L".masset";
+            Target += L".nasset";
 
             std::error_code Code{};
 
             for (Index_t Index{1}; std::filesystem::exists(Target, Code) && !Code; ++Index) {
-                Target = Directory / (Base.wstring() + L"_" + std::to_wstring(Index) + L".masset");
+                Target = Directory / (Base.wstring() + L"_" + std::to_wstring(Index) + L".nasset");
             }
 
             if (Code) {
@@ -924,7 +925,7 @@ namespace Asset {
             return false;
         }
 
-        if (ReferencePath.has_root_directory() || ResolvedPath.extension() != L".masset") {
+        if (ReferencePath.has_root_directory() || !Core::FilePath::IsAssetPath(ResolvedPath)) {
             return true;
         }
 
@@ -1134,18 +1135,17 @@ namespace Asset {
     }
 
     bool Asset::FAssetManager::IsRedirectorDirectory(const std::filesystem::path& Path) const {
-        if (!IsAssetRedirector(Path / DirectoryRedirectorName)) {
-            return false;
-        }
-
         std::error_code Code{};
         std::filesystem::directory_iterator Iterator{Path, Code};
         const std::filesystem::directory_iterator End{};
-        if (Code || Iterator == End || Iterator->path().filename() != DirectoryRedirectorName) {
+        if (Code || Iterator == End) {
             return false;
         }
 
-        return Iterator.increment(Code) == End && !Code;
+        const auto& Marker{Iterator->path()};
+        const auto Name{Marker.filename()};
+        return (Name == DirectoryRedirectorName || Name == LegacyDirectoryRedirectorName)
+            && IsAssetRedirector(Marker) && Iterator.increment(Code) == End && !Code;
     }
 
     std::filesystem::path Asset::FAssetManager::ResolveAssetPath(const std::filesystem::path& Path, std::filesystem::path& ReferencePath, Core::FString& Error, Core::TArray<std::filesystem::path>* Redirectors) const {
@@ -1213,7 +1213,7 @@ namespace Asset {
     }
 
     std::filesystem::path Asset::FAssetManager::FindContentRedirector(const std::filesystem::path& Resolved, const std::filesystem::path& ReferencePath, std::filesystem::path& Suffix) const {
-        if (Resolved.extension() == L".masset") {
+        if (Core::FilePath::IsAssetPath(Resolved)) {
             Asset::EAssetType Type{};
             Core::FString Error{};
             if (Asset::FAssetFile::GetType(Resolved, Type, Error)) {
@@ -1224,7 +1224,8 @@ namespace Asset {
         std::error_code Code{};
         const auto Status{std::filesystem::status(Resolved, Code)};
         if (std::filesystem::is_directory(Status) && IsRedirectorDirectory(Resolved)) {
-            return Resolved / DirectoryRedirectorName;
+            const auto Marker{Resolved / DirectoryRedirectorName};
+            return IsAssetRedirector(Marker) ? Marker : Resolved / LegacyDirectoryRedirectorName;
         }
 
         if (std::filesystem::exists(Status) || !std::filesystem::status_known(Status)) {
@@ -1233,17 +1234,19 @@ namespace Asset {
 
         if (IsTextureSource(Resolved)) {
             auto Candidate{Resolved};
-            Candidate += L".masset";
+            Candidate += L".nasset";
             if (IsAssetRedirector(Candidate)) {
                 return Candidate;
             }
         }
 
         for (auto Parent{ReferencePath.parent_path()}; !Parent.empty(); Parent = Parent.parent_path()) {
-            const auto Candidate{mContentRoot / Parent / DirectoryRedirectorName};
-            if (IsAssetRedirector(Candidate)) {
-                Suffix = ReferencePath.lexically_relative(Parent);
-                return Candidate;
+            for (const auto* Name : {DirectoryRedirectorName, LegacyDirectoryRedirectorName}) {
+                const auto Candidate{mContentRoot / Parent / Name};
+                if (IsAssetRedirector(Candidate)) {
+                    Suffix = ReferencePath.lexically_relative(Parent);
+                    return Candidate;
+                }
             }
         }
 
@@ -1361,7 +1364,7 @@ namespace Asset {
     }
 
     /**
-     * @brief 콘텐츠 폴더 아래의 .masset 파일을 찾아 상대 경로순으로 반환합니다.
+     * @brief 콘텐츠 폴더 아래의 .nasset 파일을 찾아 상대 경로순으로 반환합니다.
      */
     Core::TArray<std::filesystem::path> Asset::FAssetManager::GetAssetPaths(Core::FString& Error) const {
         Error.clear();
@@ -1379,7 +1382,7 @@ namespace Asset {
             while (!Code && Iterator != End) {
                 if (Iterator->is_symlink(Code)) {
                     Iterator.disable_recursion_pending();
-                } else if (!Code && Iterator->is_regular_file(Code) && Core::FilePath::ToLowerExtension(Iterator->path()) == L".masset") {
+                } else if (!Code && Iterator->is_regular_file(Code) && Core::FilePath::IsAssetPath(Iterator->path())) {
                     const auto Reference{GetRelativePath(Iterator->path(), Error)};
 
                     if (Reference.empty()) {
@@ -1750,7 +1753,7 @@ namespace Asset {
             return Existing->second.get();
         }
 
-        if (ResolvedPath.extension() != L".masset") {
+        if (!Core::FilePath::IsAssetPath(ResolvedPath)) {
             auto Texture{CoreUObject::NewObject<Asset::UTexture2D>()};
 
             if (!Texture->LoadFromFile(ResolvedPath)) {
@@ -2066,7 +2069,7 @@ namespace Asset {
     bool FAssetManager::IsImportSource(const std::filesystem::path& Path) {
         const auto Extension{Core::FilePath::ToLowerExtension(Path)};
 
-        return Extension == L".masset" || Extension == L".hlsl" || IsTextureSource(Path) || IMeshImporter::IsSupported(Path);
+        return Core::FilePath::IsAssetPath(Path) || Extension == L".hlsl" || IsTextureSource(Path) || IMeshImporter::IsSupported(Path);
     }
 
     bool FAssetManager::IsTextureSource(const std::filesystem::path& Path) {
@@ -2094,7 +2097,7 @@ namespace Asset {
             return ImportShader(Source, Directory, ImportedPath, Error);
         }
 
-        const bool NativeAsset{Extension == L".masset"};
+        const bool NativeAsset{Core::FilePath::IsAssetPath(Source)};
         const bool Texture{IsTextureSource(Source)};
 
         if (!NativeAsset && !Texture && !Asset::IMeshImporter::IsSupported(Source)) {
@@ -2135,7 +2138,7 @@ namespace Asset {
         if (!Texture && !Option.mImportMesh && !Option.mImportSkeleton && Option.mImportAnimations) {
             auto Target{Parent / Base};
 
-            Target += L".masset";
+            Target += L".nasset";
 
             if (!ImportMesh(Source, Target, Option, Error)) {
                 return false;
@@ -2166,7 +2169,7 @@ namespace Asset {
         Asset::FAssetImportScope Scope{Folder};
         auto Target{Folder / Base};
 
-        Target += L".masset";
+        Target += L".nasset";
 
         if (!(Texture ? ImportTexture(Source, Target, Error) : ImportMesh(Source, Target, Option, Error))) {
             RetireAssets(Folder);
@@ -2196,7 +2199,7 @@ namespace Asset {
         }
 
         auto Target{Parent / Source.filename()};
-        Target.replace_extension(L".masset");
+        Target.replace_extension(L".nasset");
 
         std::error_code Code{};
         const bool Exists{std::filesystem::exists(Target, Code)};
@@ -2566,9 +2569,9 @@ namespace Asset {
         }
 
         std::filesystem::path Stage{};
-        if (!SamePath && (Directory || From.extension() == L".masset")) {
+        if (!SamePath && (Directory || Core::FilePath::IsAssetPath(From))) {
             const Core::FGuid StagingId{};
-            Stage = From.parent_path() / Core::FilePath::FromUtf8(".macaw-rename-" + StagingId.ToString());
+            Stage = From.parent_path() / Core::FilePath::FromUtf8(".nog-rename-" + StagingId.ToString());
             if (!StagingId.IsValid() || !std::filesystem::create_directory(Stage, Code)) {
                 Error = "Cannot prepare the asset redirector";
                 return false;

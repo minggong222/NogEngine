@@ -77,8 +77,8 @@ namespace Editor {
             const auto Runtime{std::filesystem::absolute(RuntimeDirectory).lexically_normal()};
             const auto Output{std::filesystem::absolute(Destination).lexically_normal()};
 
-            if (!std::filesystem::is_regular_file(Runtime / "MacawGame.exe")) {
-                Error = "The game executable is missing. Build Macaw before exporting.";
+            if (!std::filesystem::is_regular_file(Runtime / "NogGame.exe")) {
+                Error = "The game executable is missing. Build Nog before exporting.";
 
                 return false;
             }
@@ -107,11 +107,11 @@ namespace Editor {
             CopyDirectory(Project.GetAssets()->GetContentRoot(), Output / "Content");
             CopyDirectory(Project.GetAssets()->GetEngineContentRoot(), Output / "Engine/Content");
             CopyDirectory(Project.GetAssets()->GetEngineShaderRoot(), Output / "Engine/Shaders");
-            CopyFile(Project.GetFilePath(), Output / "Game.mproject");
+            CopyFile(Project.GetFilePath(), Output / "Game.nproject");
 
             std::filesystem::path ExecutableName{Project.GetFilePath().filename()};
             ExecutableName.replace_extension(L".exe");
-            CopyFile(Runtime / "MacawGame.exe", Output / ExecutableName);
+            CopyFile(Runtime / "NogGame.exe", Output / ExecutableName);
 
             for (const auto& Library : Libraries) {
                 CopyFile(Library, Output / Library.filename());

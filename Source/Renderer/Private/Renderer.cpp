@@ -134,18 +134,18 @@ namespace Renderer {
         Core::LoadingStatus::BeginStage("Preparing shaders...", 0.15f);
 
         if (!CreatePipeline()) {
-            MACAW_LOG(LogRenderer, Error, "Cannot initialize the render pipeline using shaders from '{}'.", Core::FilePath::ToGenericUtf8(mShaderDirectory));
+            NOG_LOG(LogRenderer, Error, "Cannot initialize the render pipeline using shaders from '{}'.", Core::FilePath::ToGenericUtf8(mShaderDirectory));
             Core::ErrorHandler::Fatal("Renderer", "Render pipeline creation failed");
         }
 
         Core::LoadingStatus::BeginStage("Building editor meshes...", 0.62f);
 
         if (!CreateEditorMeshes()) {
-            MACAW_LOG(LogRenderer, Error, "Cannot create the editor meshes for the renderer.");
+            NOG_LOG(LogRenderer, Error, "Cannot create the editor meshes for the renderer.");
             Core::ErrorHandler::Fatal("Renderer", "Render pipeline creation failed");
         }
 
-        MACAW_LOG(LogRenderer, Log, "{} render pipeline and editor meshes initialized.", mForwardShading ? "Forward" : "Deferred");
+        NOG_LOG(LogRenderer, Log, "{} render pipeline and editor meshes initialized.", mForwardShading ? "Forward" : "Deferred");
 
         return true;
     }
@@ -155,7 +155,7 @@ namespace Renderer {
      */
     bool Renderer::FRenderer::InitializeUi(void* WindowHandle, Uint32 Width, Uint32 Height) {
         if (mDevice != nullptr || WindowHandle == nullptr || Width == 0 || Height == 0) {
-            MACAW_LOG(LogRenderer, Error, "Invalid renderer initialization state (device exists {}, window provided {}, size {}x{}).", mDevice != nullptr, WindowHandle != nullptr, Width, Height);
+            NOG_LOG(LogRenderer, Error, "Invalid renderer initialization state (device exists {}, window provided {}, size {}x{}).", mDevice != nullptr, WindowHandle != nullptr, Width, Height);
             Core::ErrorHandler::Fatal("Renderer", "Invalid renderer initialization state");
         }
 
@@ -195,12 +195,12 @@ namespace Renderer {
             Result = D3D11CreateDeviceAndSwapChain(nullptr, Driver, nullptr, AttemptFlags, &Level, 1, D3D11_SDK_VERSION, &Description, mSwapChain.GetAddressOf(), mDevice.GetAddressOf(), nullptr, mContext.GetAddressOf());
 
             if (SUCCEEDED(Result)) {
-                MACAW_LOG(LogRenderer, Log, "Created Direct3D 11 device and swap chain ({} driver, {}x{}, debug layer {}).", Driver == D3D_DRIVER_TYPE_WARP ? "WARP" : "hardware", Width, Height, (AttemptFlags & D3D11_CREATE_DEVICE_DEBUG) != 0);
+                NOG_LOG(LogRenderer, Log, "Created Direct3D 11 device and swap chain ({} driver, {}x{}, debug layer {}).", Driver == D3D_DRIVER_TYPE_WARP ? "WARP" : "hardware", Width, Height, (AttemptFlags & D3D11_CREATE_DEVICE_DEBUG) != 0);
             }
         }
 
         if (FAILED(Result)) {
-            MACAW_LOG(LogRenderer, Error, "Cannot create a Direct3D 11 device and swap chain for {}x{} (HRESULT 0x{:08X}).", Width, Height, static_cast<Uint32>(Result));
+            NOG_LOG(LogRenderer, Error, "Cannot create a Direct3D 11 device and swap chain for {}x{} (HRESULT 0x{:08X}).", Width, Height, static_cast<Uint32>(Result));
             Core::ErrorHandler::ReportHRESULT(Result, "Renderer", "D3D11 device creation failed", Core::ErrorHandler::EErrorLevel::Critical);
         }
 
@@ -1108,7 +1108,7 @@ namespace Renderer {
         const HRESULT Result{mSwapChain->ResizeBuffers(0, Width, Height, DXGI_FORMAT_UNKNOWN, Flags)};
 
         if (FAILED(Result)) {
-            MACAW_LOG(LogRenderer, Error, "Cannot resize the swap chain to {}x{} (HRESULT 0x{:08X}).", Width, Height, static_cast<Uint32>(Result));
+            NOG_LOG(LogRenderer, Error, "Cannot resize the swap chain to {}x{} (HRESULT 0x{:08X}).", Width, Height, static_cast<Uint32>(Result));
             Core::ErrorHandler::Fatal("Renderer", "Swap chain resize failed");
         }
 
@@ -1116,7 +1116,7 @@ namespace Renderer {
         auto BackBuffer{CoreUObject::NewObject<Asset::UTexture2D>()};
 
         if (FAILED(mSwapChain->GetBuffer(0, IID_PPV_ARGS(Texture.GetAddressOf()))) || !BackBuffer->AttachResource(Texture.Get(), Asset::ETextureUsage::RenderTarget)) {
-            MACAW_LOG(LogRenderer, Error, "Cannot acquire a {}x{} back buffer.", Width, Height);
+            NOG_LOG(LogRenderer, Error, "Cannot acquire a {}x{} back buffer.", Width, Height);
             Core::ErrorHandler::Fatal("Renderer", "Back buffer allocation failed");
         }
 
@@ -1182,7 +1182,7 @@ namespace Renderer {
 
         const auto& EngineContent{mAssets->GetEngineContentRoot()};
 
-        if (!mSkyResources->Initialize(mDevice.Get(), EngineContent / "Sky/Epic_BlueSunset_EquiRect_flat.dds.masset", EngineContent / "Sky/PreviewCourtyard.dds.masset")) {
+        if (!mSkyResources->Initialize(mDevice.Get(), EngineContent / "Sky/Epic_BlueSunset_EquiRect_flat.dds.nasset", EngineContent / "Sky/PreviewCourtyard.dds.nasset")) {
             return false;
         }
 
@@ -1580,7 +1580,7 @@ namespace Renderer {
         const auto PixelSource{Graph ? mShaderDirectory / "MaterialGraph.generated.hlsl" : OverridePixel ? mShaderDirectory / "Lit.hlsl" : mAssets->ResolvePath(RelativePath, PathError)};
 
         if (PixelSource.empty()) {
-            MACAW_LOG(LogRenderer, Error, "Cannot resolve shader '{}': {}", ShaderPath, PathError);
+            NOG_LOG(LogRenderer, Error, "Cannot resolve shader '{}': {}", ShaderPath, PathError);
 
             return nullptr;
         }
@@ -1593,11 +1593,11 @@ namespace Renderer {
 
         // 천 섹션은 스키닝한 정점을 천 입자 위치로 옮기는 코드를 함께 컴파일합니다.
         if (Cloth) {
-            VertexDescription.mMacros.push_back({"MacawCloth", "1"});
+            VertexDescription.mMacros.push_back({"NogCloth", "1"});
         }
 
         if (ParticleMesh) {
-            VertexDescription.mMacros.push_back({"MACAW_PARTICLE_COLOR", "1"});
+            VertexDescription.mMacros.push_back({"NOG_PARTICLE_COLOR", "1"});
         }
 
         if (PixelMode == Engine::EViewMode::Lit_Gouraud) {
@@ -1626,19 +1626,19 @@ namespace Renderer {
 
         if (Graph) {
             PixelDescription.mGeneratedSource = Renderer::MaterialGraphShader::Generate(Material.GetMaterialGraphProgram());
-            PixelDescription.mMacros.push_back({"MACAW_MATERIAL_GRAPH", "1"});
+            PixelDescription.mMacros.push_back({"NOG_MATERIAL_GRAPH", "1"});
         }
 
         if (WritesGBuffer) {
-            PixelDescription.mMacros.push_back({"MACAW_GBUFFER", "1"});
+            PixelDescription.mMacros.push_back({"NOG_GBUFFER", "1"});
         }
 
         if (LandscapeSplat) {
-            PixelDescription.mMacros.push_back({"MACAW_LANDSCAPE_SPLAT", "1"});
+            PixelDescription.mMacros.push_back({"NOG_LANDSCAPE_SPLAT", "1"});
         }
 
         if (PixelMode == Engine::EViewMode::Unlit) {
-            PixelDescription.mMacros.push_back({"MACAW_UNLIT", "1"});
+            PixelDescription.mMacros.push_back({"NOG_UNLIT", "1"});
         } else if (PixelMode == Engine::EViewMode::WorldNormal) {
             PixelDescription.mMacros.push_back({"WORLD_NORMAL", "1"});
         } else {
@@ -1652,7 +1652,7 @@ namespace Renderer {
         }
 
         if (Shadowed) {
-            PixelDescription.mMacros.push_back({"MACAW_RECEIVE_SHADOWS", "1"});
+            PixelDescription.mMacros.push_back({"NOG_RECEIVE_SHADOWS", "1"});
         }
 
 #ifdef _DEBUG
@@ -1778,11 +1778,11 @@ namespace Renderer {
         Description.mSourcePath = mShaderDirectory / VertexFactory.GetDepthShader();
         Description.mIncludeDirectories = {Description.mSourcePath.parent_path(), mShaderDirectory};
         if (Skinned || Instanced) {
-            Description.mMacros.push_back({Skinned ? "MacawSkinned" : "MacawInstanced", "1"});
+            Description.mMacros.push_back({Skinned ? "NogSkinned" : "NogInstanced", "1"});
         }
 
         if (Cloth) {
-            Description.mMacros.push_back({"MacawCloth", "1"});
+            Description.mMacros.push_back({"NogCloth", "1"});
         }
         Description.mEntryPoint = "VertexMain";
         Description.mTargetProfile = "vs_5_0";
@@ -1798,7 +1798,7 @@ namespace Renderer {
 
         if (NeedsPixel) {
             if (LandscapeDebug && LandscapeHoles) {
-                Description.mMacros.push_back({"MacawLandscapeHoles", "1"});
+                Description.mMacros.push_back({"NogLandscapeHoles", "1"});
             }
             Description.mEntryPoint = PixelEntry;
             Description.mTargetProfile = "ps_5_0";

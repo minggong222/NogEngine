@@ -149,7 +149,7 @@ namespace NativeIDE {
         std::filesystem::path mWorkspace{};
 
         /**
-         * @brief 서버에 라이브러리로 등록할 엔진 바인딩 선언 파일(Macaw.d.lua)의 경로입니다.
+         * @brief 서버에 라이브러리로 등록할 엔진 바인딩 선언 파일(Nog.d.lua)의 경로입니다.
          */
         std::string mLibraryPath{};
 

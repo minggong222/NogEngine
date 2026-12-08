@@ -76,7 +76,7 @@ namespace Engine {
 
         const std::filesystem::path AssetPath{Core::FilePath::FromUtf8(Path)};
 
-        if (!Path.empty() && (Core::FilePath::GetContentMount(AssetPath) == Core::FilePath::EContentMount::Invalid || AssetPath.extension() != L".masset")) {
+        if (!Path.empty() && (Core::FilePath::GetContentMount(AssetPath) == Core::FilePath::EContentMount::Invalid || !Core::FilePath::IsAssetPath(AssetPath))) {
             return false;
         }
 

@@ -55,7 +55,7 @@ using namespace Editor;
  */
 namespace {
 
-    constexpr char ContentMovePayload[]{"MacawContentMove"};
+    constexpr char ContentMovePayload[]{"NogContentMove"};
     constexpr float CutContentOpacity{0.65f};
     constexpr int MaximumImageDimension{D3D11_REQ_TEXTURE2D_U_OR_V_DIMENSION};
 
@@ -569,7 +569,7 @@ void FContentBrowserWidget::DrawContentActionPopup() {
                 if (ImGui::BeginCombo("Replacement", Label.c_str())) {
                     for (const auto& Entry : mAssetCatalog->GetEntries()) {
                         const auto& Path{Entry.GetPath()};
-                        if (Entry.GetType() == mDeleteType && !Path.has_root_directory() && Core::FilePath::ToLowerExtension(Path) == L".masset" && Path != mContentActionTarget) {
+                        if (Entry.GetType() == mDeleteType && !Path.has_root_directory() && Core::FilePath::IsAssetPath(Path) && Path != mContentActionTarget) {
                             const auto Name{Core::FilePath::ToGenericUtf8(Path)};
                             if (ImGui::Selectable(Name.c_str(), Path == mDeleteReplacement)) {
                                 mDeleteReplacement = Path;
@@ -715,7 +715,7 @@ bool FContentBrowserWidget::RelocateContent(const std::filesystem::path& SourceP
 }
 
 bool FContentBrowserWidget::CanCutContent(const std::filesystem::path& Path) const {
-    return mContext->CanEditWorld() && !Path.empty() && !Path.has_root_directory() && (mContentFolders.contains(Path) || (mAssetTypes.contains(Path) && Core::FilePath::ToLowerExtension(Path) == L".masset"));
+    return mContext->CanEditWorld() && !Path.empty() && !Path.has_root_directory() && (mContentFolders.contains(Path) || (mAssetTypes.contains(Path) && Core::FilePath::IsAssetPath(Path)));
 }
 
 bool FContentBrowserWidget::CanPasteContent(const std::filesystem::path& Directory) const {
@@ -832,7 +832,7 @@ bool FContentBrowserWidget::CheckDeleteReferences(const std::filesystem::path& R
 
         const auto& Path{Iterator->path()};
         const auto Extension{Core::FilePath::ToLowerExtension(Path)};
-        if (Extension == L".masset") {
+        if (Core::FilePath::IsAssetPath(Path)) {
             Asset::EAssetType Type{};
             auto Guid{Core::FGuid::Null()};
             if (!Asset::FAssetFile::GetIdentity(Path, Type, Guid, Error)) {
@@ -890,7 +890,7 @@ bool FContentBrowserWidget::CheckDeleteReferences(const std::filesystem::path& R
         }
 
         const auto Resolved{Assets.ResolvePath(File.mPath, Error)};
-        const bool FolderAlias{File.mPath.filename() == L".redirector.masset"};
+        const bool FolderAlias{File.mPath.filename() == L".redirector.nasset" || File.mPath.filename() == L".redirector.masset"};
         if (IsDeleted(Resolved)) {
             mContentActionReferences.push_back(File.mPath.lexically_relative(Root));
             AddLiteral(FolderAlias ? File.mPath.parent_path() : File.mPath, FolderAlias);
@@ -1310,7 +1310,7 @@ void FContentBrowserWidget::FixUpRedirectors(const std::filesystem::path& Direct
         } else if (!Code && Iterator->is_regular_file(Code)) {
             const auto& Path{Iterator->path()};
             const auto Extension{Core::FilePath::ToLowerExtension(Path)};
-            if (Extension == L".masset") {
+            if (Core::FilePath::IsAssetPath(Path)) {
                 Asset::EAssetType Type{};
                 const bool Valid{Asset::FAssetFile::GetType(Path, Type, Error)};
                 Files.push_back({Path, Valid ? std::optional<Asset::EAssetType>{Type} : std::nullopt});
@@ -1359,7 +1359,7 @@ void FContentBrowserWidget::FixUpRedirectors(const std::filesystem::path& Direct
         }
 
         auto Alias{Marker.lexically_relative(Root)};
-        if (Alias.filename() == L".redirector.masset") {
+        if (Alias.filename() == L".redirector.nasset" || Alias.filename() == L".redirector.masset") {
             SourceNeedles.push_back(NormalizeReferenceText(Core::FilePath::ToGenericUtf8(Alias.parent_path()) + '/'));
         } else {
             SourceNeedles.push_back(NormalizeReferenceText(Core::FilePath::ToGenericUtf8(Alias)));
@@ -1415,7 +1415,7 @@ void FContentBrowserWidget::FixUpRedirectors(const std::filesystem::path& Direct
     std::size_t Updated{};
     for (const auto& File : Files) {
         if (!File.mType.has_value()) {
-            if (Core::FilePath::ToLowerExtension(File.mPath) == L".masset") {
+            if (Core::FilePath::IsAssetPath(File.mPath)) {
                 ReportFailure(File.mPath, "에셋 형식을 읽을 수 없습니다.");
                 return;
             }
@@ -1937,7 +1937,7 @@ void FContentBrowserWidget::DrawContentEntries() {
                     const bool HasViewer{HasAssetType && Viewer::FAssetViewer::Supports(Type->second)};
 
                     const bool Assignable{LuaScript || HasViewer || AnimSequence || BlendSpace || AnimGraph || Shader};
-                    if ((Assignable || (Directory && !Path.has_root_directory()) || (HasAssetType && Core::FilePath::ToLowerExtension(Path) == L".masset")) && mContext->CanEditWorld() && ImGui::BeginDragDropSource(ImGuiDragDropFlags_SourceNoPreviewTooltip)) {
+                    if ((Assignable || (Directory && !Path.has_root_directory()) || (HasAssetType && Core::FilePath::IsAssetPath(Path))) && mContext->CanEditWorld() && ImGui::BeginDragDropSource(ImGuiDragDropFlags_SourceNoPreviewTooltip)) {
                         const char* Payload{!Assignable ? ContentMovePayload : LuaScript ? Editor::EditorAssetDragDrop::LuaScriptPayload : Shader ? Editor::EditorAssetDragDrop::ShaderPayload : AnimSequence ? Editor::EditorAssetDragDrop::AnimSequencePayload : BlendSpace ? Editor::EditorAssetDragDrop::BlendSpacePayload : AnimGraph ? Editor::EditorAssetDragDrop::AnimGraphPayload : Type->second == Asset::EAssetType::Mesh || Type->second == Asset::EAssetType::SkeletalMesh ? Editor::EditorAssetDragDrop::MeshPayload : Type->second == Asset::EAssetType::Skeleton ? Editor::EditorAssetDragDrop::SkeletonPayload : Type->second == Asset::EAssetType::Material || Type->second == Asset::EAssetType::MaterialInstance ? Editor::EditorAssetDragDrop::MaterialPayload : Editor::EditorAssetDragDrop::TexturePayload};
 
                         ImGui::SetDragDropPayload(Payload, Actual.c_str(), Actual.size() + 1);
@@ -1972,11 +1972,11 @@ void FContentBrowserWidget::CreateMaterial() {
 
 void FContentBrowserWidget::CreateMaterialIn(const std::filesystem::path& Directory) {
     Asset::FAssetManager* Assets{mContext->GetProject()->GetAssets()};
-    std::filesystem::path Path{Directory / "Material.masset"};
+    std::filesystem::path Path{Directory / "Material.nasset"};
     std::error_code Code{};
 
     for (Index_t Index{1}; std::filesystem::exists(Assets->GetContentRoot() / Path, Code) && !Code; ++Index) {
-        Path = Directory / ("Material_" + std::to_string(Index) + ".masset");
+        Path = Directory / ("Material_" + std::to_string(Index) + ".nasset");
     }
 
     auto Material{CoreUObject::NewObject<Asset::UMaterial>()};
@@ -2011,10 +2011,10 @@ void FContentBrowserWidget::CreateMaterialInstance(const std::filesystem::path& 
     }
 
     const Core::FString Name{Core::FilePath::ToUtf8(ParentPath.stem()) + "_Instance"};
-    auto Path{ParentPath.parent_path() / Core::FilePath::FromUtf8(Name + ".masset")};
+    auto Path{ParentPath.parent_path() / Core::FilePath::FromUtf8(Name + ".nasset")};
     std::error_code Code{};
     for (Index_t Index{1}; std::filesystem::exists(Assets.GetContentRoot() / Path, Code) && !Code; ++Index) {
-        Path = ParentPath.parent_path() / Core::FilePath::FromUtf8(Name + "_" + std::to_string(Index) + ".masset");
+        Path = ParentPath.parent_path() / Core::FilePath::FromUtf8(Name + "_" + std::to_string(Index) + ".nasset");
     }
 
     auto Instance{CoreUObject::NewObject<Asset::UMaterialInstance>()};
@@ -2100,7 +2100,7 @@ bool FContentBrowserWidget::CreateImage() {
     auto* Assets{mContext->GetProject()->GetAssets()};
     auto Name{Core::FString{mNewImage.mName.data()}};
     const auto InputPath{Core::FilePath::FromUtf8(Name)};
-    if (Core::FilePath::ToLowerExtension(InputPath) == L".masset") {
+    if (Core::FilePath::IsAssetPath(InputPath)) {
         Name = Core::FilePath::ToUtf8(InputPath.stem());
     }
 

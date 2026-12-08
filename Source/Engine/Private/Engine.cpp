@@ -85,7 +85,7 @@ namespace Engine {
      */
     bool Engine::UEngine::Initialize() {
         if (mInitialized || IsDispatching()) {
-            MACAW_LOG(LogEngine, Warning, "Cannot initialize the engine while it is initialized or dispatching events.");
+            NOG_LOG(LogEngine, Warning, "Cannot initialize the engine while it is initialized or dispatching events.");
 
             return false;
         }
@@ -93,7 +93,7 @@ namespace Engine {
         Engine::ReflectionModules::RegisterEngine();
         StaticClass();
 
-        MACAW_LOG(LogEngine, Log, "Engine reflection types registered.");
+        NOG_LOG(LogEngine, Log, "Engine reflection types registered.");
 
         if (!mPhysicsRuntime.Initialize()) {
             return false;
@@ -111,14 +111,14 @@ namespace Engine {
         mCurrentWorld = CreateWorld(Engine::EWorldType::Editor);
 
         if (!mCurrentWorld.IsValid()) {
-            MACAW_LOG(LogEngine, Error, "Cannot create the default editor world.");
+            NOG_LOG(LogEngine, Error, "Cannot create the default editor world.");
             Shutdown();
 
             return false;
         }
 
         ++mWorldGeneration;
-        MACAW_LOG(LogEngine, Log, "Engine initialized with a default editor world.");
+        NOG_LOG(LogEngine, Log, "Engine initialized with a default editor world.");
 
         return true;
     }
@@ -128,14 +128,14 @@ namespace Engine {
      */
     bool Engine::UEngine::Initialize(RenderCore::IRendererModule* Renderer) {
         if (Renderer == nullptr || mInitialized) {
-            MACAW_LOG(LogEngine, Warning, "Cannot initialize the engine with a renderer (renderer provided {}, engine initialized {}).", Renderer != nullptr, mInitialized);
+            NOG_LOG(LogEngine, Warning, "Cannot initialize the engine with a renderer (renderer provided {}, engine initialized {}).", Renderer != nullptr, mInitialized);
 
             return false;
         }
 
         for (Index_t Index{}; Index < static_cast<Uint32>(Engine::EPrimitiveType::Count); ++Index) {
             if (!Renderer->UploadMesh(static_cast<Engine::EPrimitiveType>(Index), Engine::GetPrimitiveMesh(static_cast<Engine::EPrimitiveType>(Index)))) {
-                MACAW_LOG(LogEngine, Error, "Cannot upload shared primitive mesh {}.", Index);
+                NOG_LOG(LogEngine, Error, "Cannot upload shared primitive mesh {}.", Index);
 
                 return false;
             }
@@ -150,7 +150,7 @@ namespace Engine {
         }
 
         Engine::EngineStats::SharedGeometry.Set(static_cast<double>(GeometryBytes));
-        MACAW_LOG(LogEngine, Log, "Uploaded {} shared primitive meshes ({} bytes of geometry).", static_cast<Uint32>(Engine::EPrimitiveType::Count), GeometryBytes);
+        NOG_LOG(LogEngine, Log, "Uploaded {} shared primitive meshes ({} bytes of geometry).", static_cast<Uint32>(Engine::EPrimitiveType::Count), GeometryBytes);
 
         if (!Initialize()) {
             mRenderer = nullptr;
@@ -766,7 +766,7 @@ namespace Engine {
 			}
 		}
 
-		MACAW_LOG(LogEngine, Log, "Level transition '{}' (actors={}, landscapeTiles={}) -> '{}' (actors={}, landscapeTiles={}, playerStart='{}')",
+		NOG_LOG(LogEngine, Log, "Level transition '{}' (actors={}, landscapeTiles={}) -> '{}' (actors={}, landscapeTiles={}, playerStart='{}')",
 			TransitionState.mLastScenePath, OldActorCount, OldLandscapeTiles, ScenePath, NewActorCount, NewLandscapeTiles, PlayerStartTag);
 
 		return true;
@@ -796,7 +796,7 @@ namespace Engine {
 		mUpdating = false;
 
 		Context.AttachWorld(std::move(LoadedContext->mWorld));
-		MACAW_LOG(LogEngine, Log, "[SceneTransition] Destination World Attached");
+		NOG_LOG(LogEngine, Log, "[SceneTransition] Destination World Attached");
 
 		Engine::UWorld* NextWorld{Context.GetWorld()};
 
@@ -836,7 +836,7 @@ namespace Engine {
 			return false;
 		}
 
-		MACAW_LOG(LogEngine, Log, "[SceneTransition] Destination BeginPlay");
+		NOG_LOG(LogEngine, Log, "[SceneTransition] Destination BeginPlay");
 
 		if (RestorePaused) {
 			NextWorld->SetPaused(true);
@@ -1014,7 +1014,7 @@ namespace Engine {
 
 			// 피크 메모리를 막기 위해 기존 월드를 완전히 해제하고 월드가 없는 상태에서 로딩 UI를 유지
 			std::unique_ptr<Engine::UWorld> PreviousWorld{Context->DetachWorld()};
-			MACAW_LOG(LogEngine, Log, "[SceneTransition] Previous World Detached");
+			NOG_LOG(LogEngine, Log, "[SceneTransition] Previous World Detached");
 
 			mUpdating = true;
 
@@ -1024,8 +1024,8 @@ namespace Engine {
 			}
 
 			mUpdating = false;
-			MACAW_LOG(LogEngine, Log, "[SceneTransition] Previous World Released");
-			MACAW_LOG(LogEngine, Log, "[SceneTransition] Active World = nullptr");
+			NOG_LOG(LogEngine, Log, "[SceneTransition] Previous World Released");
+			NOG_LOG(LogEngine, Log, "[SceneTransition] Active World = nullptr");
 
 			if (TargetWorldType == Engine::EWorldType::Game && Assets != nullptr) {
 				bool HasOtherActiveWorld{};
@@ -1067,7 +1067,7 @@ namespace Engine {
 
 			Context->SetSceneLoadJob(std::move(Job));
 			State.mPhase = Engine::ELevelTransitionPhase::LoadingSceneAsync;
-			MACAW_LOG(LogEngine, Log, "[SceneTransition] Loading Job Started");
+			NOG_LOG(LogEngine, Log, "[SceneTransition] Loading Job Started");
 
 			if (LoadingScreen != nullptr) {
 				LoadingScreen->SetLoadingProgress(0.08f, "Reading destination scene...", false);
@@ -1119,7 +1119,7 @@ namespace Engine {
 				return false;
 			}
 
-			MACAW_LOG(LogEngine, Log, "[SceneTransition] Destination World Ready");
+			NOG_LOG(LogEngine, Log, "[SceneTransition] Destination World Ready");
 
 			const Engine::EWorldType TargetWorldType{Context->GetWorldType()};
 			const Core::FString PreviousScenePath{State.mCurrentScenePath};
@@ -1147,7 +1147,7 @@ namespace Engine {
 				LoadingScreen->FinishLoadingWithFade(0.25f);
 			}
 
-			MACAW_LOG(LogEngine, Log, "[SceneTransition] Completed");
+			NOG_LOG(LogEngine, Log, "[SceneTransition] Completed");
 
 			Replacement = Source;
 

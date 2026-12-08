@@ -140,7 +140,7 @@ namespace Engine {
             const Index_t InsertIndex{std::min(Index, Emitter->GetNumLODLevels())};
 
             if (Emitter->DuplicateLODLevel(InsertIndex - 1, InsertIndex) == nullptr) {
-                MACAW_LOG(LogParticles, Warning, "Particle LOD {} could not be added to an emitter", Index);
+                NOG_LOG(LogParticles, Warning, "Particle LOD {} could not be added to an emitter", Index);
             }
         }
 
@@ -297,7 +297,7 @@ namespace Engine {
         }
 
         if (MinimumLevels != MaximumLevels) {
-            MACAW_LOG(LogParticles, Warning, "Particle system emitters have different LOD counts ({} ~ {})", MinimumLevels, MaximumLevels);
+            NOG_LOG(LogParticles, Warning, "Particle system emitters have different LOD counts ({} ~ {})", MinimumLevels, MaximumLevels);
         }
 
         // LOD 거리가 없던 에셋은 에미터 LOD 수만큼 채웁니다.
@@ -312,7 +312,7 @@ namespace Engine {
 
         for (Index_t Index{1}; Index < mLODDistances.size(); ++Index) {
             if (mLODDistances[Index] <= mLODDistances[Index - 1]) {
-                MACAW_LOG(LogParticles, Warning, "Particle LOD {} distance {} is not greater than LOD {}", Index, mLODDistances[Index].GetBase(), Index - 1);
+                NOG_LOG(LogParticles, Warning, "Particle LOD {} distance {} is not greater than LOD {}", Index, mLODDistances[Index].GetBase(), Index - 1);
             }
         }
     }

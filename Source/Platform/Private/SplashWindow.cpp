@@ -49,7 +49,7 @@ namespace Platform {
         /**
          * @brief 스플래시 Win32 창 클래스 이름입니다.
          */
-        constexpr wchar_t ClassName[]{L"MacawSplashWindow"};
+        constexpr wchar_t ClassName[]{L"NogSplashWindow"};
 
         /**
          * @brief UTF-8 문자열을 Win32 API용 UTF-16으로 변환합니다.
@@ -207,8 +207,8 @@ namespace Platform {
         Class.style = CS_DROPSHADOW;
         Class.lpfnWndProc = &SplashProcedure;
         Class.hInstance = Instance;
-        Class.hIcon = static_cast<HICON>(LoadImageW(Instance, MAKEINTRESOURCEW(MacawIconResource), IMAGE_ICON, GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_SHARED));
-        Class.hIconSm = static_cast<HICON>(LoadImageW(Instance, MAKEINTRESOURCEW(MacawIconResource), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_SHARED));
+        Class.hIcon = static_cast<HICON>(LoadImageW(Instance, MAKEINTRESOURCEW(NogIconResource), IMAGE_ICON, GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_SHARED));
+        Class.hIconSm = static_cast<HICON>(LoadImageW(Instance, MAKEINTRESOURCEW(NogIconResource), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_SHARED));
         Class.hCursor = LoadCursorW(nullptr, IDC_APPSTARTING);
         Class.lpszClassName = ClassName;
 
@@ -223,7 +223,7 @@ namespace Platform {
 
         const LONG CenterX{(Info.rcWork.left + Info.rcWork.right) / 2};
         const LONG CenterY{(Info.rcWork.top + Info.rcWork.bottom) / 2};
-        const HWND Window{CreateWindowExW(WS_EX_APPWINDOW | WS_EX_TOPMOST, ClassName, L"Macaw", WS_POPUP, CenterX, CenterY, 1, 1, nullptr, nullptr, Instance, nullptr)};
+        const HWND Window{CreateWindowExW(WS_EX_APPWINDOW | WS_EX_TOPMOST, ClassName, L"Nog", WS_POPUP, CenterX, CenterY, 1, 1, nullptr, nullptr, Instance, nullptr)};
         FSplashCanvas Canvas{};
         bool Ready{};
 

@@ -12,27 +12,27 @@
 @return 작업 공간 기준 Intermediate 하위 경로입니다.
 ]]
 local function GetGeneratedDirectory(Module)
-    return "Intermediate/" .. (Module == "App" and "Macaw" or Module) .. "/Generated"
+    return "Intermediate/" .. (Module == "App" and "Nog" or Module) .. "/Generated"
 end
 
 -- 헤더 툴은 엔진에 의존하지 않는 단독 실행 파일입니다. 각 모듈은 빌드 전에 이 툴로 자기 generated.h와 등록 코드를 만듭니다.
-local HeaderTool = '"%{wks.location}/Binaries/%{cfg.buildcfg}/MacawHeaderTool.exe" "%{wks.location}."'
+local HeaderTool = '"%{wks.location}/Binaries/%{cfg.buildcfg}/NogHeaderTool.exe" "%{wks.location}."'
 
 --[[!
 @brief UObject 매크로를 사용하는 모듈에 헤더 툴 의존성과 빌드 전 생성 명령을 연결합니다.
 @param[in] Module 생성할 모듈 이름입니다.
 ]]
 local function UseHeaderTool(Module)
-    dependson { "MacawHeaderTool" }
+    dependson { "NogHeaderTool" }
     prebuildcommands { HeaderTool .. " " .. Module }
 end
 
-workspace "Macaw"
+workspace "Nog"
     location "."
     configurations { "Debug", "Release", "ObjViewerDebug", "ObjViewerRelease" }
     platforms { "x64" }
     defaultplatform "x64"
-    startproject "Macaw"
+    startproject "Nog"
     system "windows"
     architecture "x86_64"
 
@@ -51,7 +51,7 @@ filter "configurations:*Release"
 filter {}
 
 filter "configurations:ObjViewer*"
-    defines { "MACAW_OBJ_VIEWER=1" }
+    defines { "NOG_OBJ_VIEWER=1" }
 filter {}
 
 local Modules = json.decode(io.readfile("ModuleDependencies.json"))
@@ -100,8 +100,8 @@ local function Configure(Name, Kind)
         warnings "Extra"
 end
 
-Configure("MacawHeaderTool", "ConsoleApp")
-    files { "Source/Programs/MacawHeaderTool/**.h", "Source/Programs/MacawHeaderTool/**.cpp" }
+Configure("NogHeaderTool", "ConsoleApp")
+    files { "Source/Programs/NogHeaderTool/**.h", "Source/Programs/NogHeaderTool/**.cpp" }
     includedirs { "Source/Core/Public" }
     -- 빌드마다 모듈 수만큼 실행되므로 Debug 구성에서도 최적화합니다. 디버그 CRT로는 열 배 가까이 느립니다.
     optimize "Speed"
@@ -218,17 +218,17 @@ local function ConfigureRuntimeExecutable(Name, Kind, Directory)
     debugdir "%{wks.location}"
 end
 
-ConfigureRuntimeExecutable("MacawGame", "WindowedApp", "Source/Game")
+ConfigureRuntimeExecutable("NogGame", "WindowedApp", "Source/Game")
     files { GetGeneratedDirectory("Game") .. "/GameReflection.cpp" }
     includedirs { GetGeneratedDirectory("Game") }
     UseHeaderTool("Game")
     targetdir "Binaries/%{cfg.buildcfg}/GameRuntime"
-    files { "Source/App/**.rc", "Macaw.ico" }
+    files { "Source/App/**.rc", "Nog.ico" }
     resincludedirs { "." }
     postbuildcommands { 'powershell -NoProfile -ExecutionPolicy Bypass -File "%{wks.location}/Scripts/StageRuntimeContent.ps1" -RuntimeDirectory "%{cfg.targetdir}" -WorkspaceRoot "%{wks.location}."' }
     postbuildcommands { 'powershell -NoProfile -ExecutionPolicy Bypass -File "%{wks.location}/Scripts/StageGameRuntime.ps1" -RuntimeDirectory "%{cfg.targetdir}" -RedistDirectory "$(VCToolsRedistInstallDir)." -Configuration "%{cfg.buildcfg}"' }
 
-ConfigureRuntimeExecutable("Macaw", "WindowedApp", "Source/App")
+ConfigureRuntimeExecutable("Nog", "WindowedApp", "Source/App")
     -- 앱 등록 코드는 모든 모듈의 등록 헤더를 포함합니다.
     for _, Module in ipairs(ModuleNames) do
         AddIncludes(Module, {})
@@ -238,8 +238,8 @@ ConfigureRuntimeExecutable("Macaw", "WindowedApp", "Source/App")
     includedirs { GetGeneratedDirectory("App") }
     UseHeaderTool("App")
     links { "Editor", "oleaut32" }
-    dependson { "MacawGame" }
-    files { "Source/App/**.rc", "Resources/Editor.rc", "Macaw.ico" }
+    dependson { "NogGame" }
+    files { "Source/App/**.rc", "Resources/Editor.rc", "Nog.ico" }
     resincludedirs { "." }
     postbuildcommands { 'powershell -NoProfile -ExecutionPolicy Bypass -File "%{wks.location}/Scripts/StageRuntimeContent.ps1" -RuntimeDirectory "%{cfg.targetdir}" -WorkspaceRoot "%{wks.location}." -IncludeTemplates' }
     postbuildcommands { 'powershell -NoProfile -ExecutionPolicy Bypass -File "%{wks.location}/Scripts/StageLanguageServers.ps1" -RuntimeDirectory "%{cfg.targetdir}" -WorkspaceRoot "%{wks.location}."' }

@@ -64,13 +64,13 @@ namespace Engine {
     }
 
     /**
-     * @brief 이미지 또는 .masset 텍스처의 Content 상대 경로를 검증하고 Sprite를 갱신합니다.
+     * @brief 이미지 또는 .nasset 텍스처의 Content 상대 경로를 검증하고 Sprite를 갱신합니다.
      */
     bool Engine::UBillboardComponent::SetTexturePath(const Core::FString& Path) {
         const std::filesystem::path AssetPath{Core::FilePath::FromUtf8(Path)};
         const std::wstring Extension{Core::FilePath::ToLowerExtension(AssetPath)};
 
-        const bool Supported{Extension == L".masset" || Extension == L".png" || Extension == L".jpg" || Extension == L".jpeg" || Extension == L".bmp" || Extension == L".tga" || Extension == L".dds" || Extension == L".hdr"};
+        const bool Supported{Core::FilePath::IsAssetPath(AssetPath) || Extension == L".png" || Extension == L".jpg" || Extension == L".jpeg" || Extension == L".bmp" || Extension == L".tga" || Extension == L".dds" || Extension == L".hdr"};
 
         if (Path.find('\0') != Core::FString::npos || (!Path.empty() && (Core::FilePath::GetContentMount(AssetPath) == Core::FilePath::EContentMount::Invalid || !Supported))) {
             return false;

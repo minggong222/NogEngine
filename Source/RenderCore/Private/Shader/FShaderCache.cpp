@@ -68,7 +68,7 @@ namespace RenderCore {
             Uint64 BuildTime{};
             Uint64 Count{};
 
-            if (!RenderCore::ShaderFile::ReadString(Data, Position, Magic) || Magic != "Macaw.Shader" || !RenderCore::ShaderFile::ReadUint64(Data, Position, Version) || Version != FormatVersion || !RenderCore::ShaderFile::ReadString(Data, Position, Identity) || Identity != ExpectedIdentity || !RenderCore::ShaderFile::ReadUint64(Data, Position, BuildTime) || !RenderCore::ShaderFile::ReadUint64(Data, Position, Count) || Count == 0 || Count > MaxDependencies) {
+            if (!RenderCore::ShaderFile::ReadString(Data, Position, Magic) || Magic != "Nog.Shader" || !RenderCore::ShaderFile::ReadUint64(Data, Position, Version) || Version != FormatVersion || !RenderCore::ShaderFile::ReadString(Data, Position, Identity) || Identity != ExpectedIdentity || !RenderCore::ShaderFile::ReadUint64(Data, Position, BuildTime) || !RenderCore::ShaderFile::ReadUint64(Data, Position, Count) || Count == 0 || Count > MaxDependencies) {
                 return false;
             }
 
@@ -196,7 +196,7 @@ namespace RenderCore {
 
         Core::TArray<Uint8> Payload{};
 
-        RenderCore::ShaderFile::AppendString(Payload, "Macaw.Shader");
+        RenderCore::ShaderFile::AppendString(Payload, "Nog.Shader");
         RenderCore::ShaderFile::AppendUint64(Payload, FormatVersion);
         RenderCore::ShaderFile::AppendString(Payload, Normalized.GetIdentity());
         RenderCore::ShaderFile::AppendUint64(Payload, EncodeTime(Compilation.mBuildTime));

@@ -46,10 +46,10 @@ namespace Game {
     int Game::FGameApplication::Run(const std::filesystem::path& ProjectFile) {
         Core::FString Error{};
 
-        MACAW_LOG(LogGame, Log, "Opening game project '{}'.", Core::FilePath::ToGenericUtf8(ProjectFile));
+        NOG_LOG(LogGame, Log, "Opening game project '{}'.", Core::FilePath::ToGenericUtf8(ProjectFile));
 
         if (!Initialize(ProjectFile, Error)) {
-            MACAW_LOG(LogGame, Error, "Cannot initialize game project '{}'. {}", Core::FilePath::ToGenericUtf8(ProjectFile), Error);
+            NOG_LOG(LogGame, Error, "Cannot initialize game project '{}'. {}", Core::FilePath::ToGenericUtf8(ProjectFile), Error);
 
             return ReportFailure(Error);
         }
@@ -157,7 +157,7 @@ namespace Game {
 
         const Core::FString& Startup{mProject.GetStartupScene()};
 
-        MACAW_LOG(LogGame, Log, "Loading game startup scene '{}'.", Startup);
+        NOG_LOG(LogGame, Log, "Loading game startup scene '{}'.", Startup);
 
         const std::filesystem::path ScenePath{mProject.GetAssets()->ResolvePath(Core::FilePath::FromUtf8(Startup), Error)};
         std::unique_ptr<Engine::FWorldContext> Context{};
@@ -195,7 +195,7 @@ namespace Game {
 
         mViewport = std::make_unique<Engine::FSceneViewport>(&mRenderer, &mGameClient);
 
-        MACAW_LOG(LogGame, Log, "Game world started from '{}'.", Startup);
+        NOG_LOG(LogGame, Log, "Game world started from '{}'.", Startup);
 
         return true;
     }

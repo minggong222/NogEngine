@@ -22,7 +22,7 @@ namespace Editor {
             }
 
             auto Target{Source};
-            Target += L".masset";
+            Target += L".nasset";
 
             return Target;
         }
@@ -130,7 +130,7 @@ namespace Editor {
                 const std::wstring Extension{Core::FilePath::ToLowerExtension(Relative)};
                 std::optional<Asset::EAssetType> Type{};
 
-                if (!ShaderSources && Extension == L".masset") {
+                if (!ShaderSources && Core::FilePath::IsAssetPath(Relative)) {
                     Asset::EAssetType Value{};
 
                     if (Asset::FAssetFile::GetType(Iterator->path(), Value, PathError)) {
@@ -201,7 +201,7 @@ namespace Editor {
     }
 
     std::filesystem::path FEditorAssetCatalog::FindTextureSource(const std::filesystem::path& AssetPath) const {
-        if (Core::FilePath::ToLowerExtension(AssetPath) != L".masset") {
+        if (!Core::FilePath::IsAssetPath(AssetPath)) {
             return {};
         }
 

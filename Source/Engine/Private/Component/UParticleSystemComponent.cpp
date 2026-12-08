@@ -310,7 +310,7 @@ namespace Engine {
         mTemplate = Engine::LoadParticleSystem(*Assets, Core::FilePath::FromUtf8(mTemplatePath), Error);
 
         if (mTemplate == nullptr) {
-            MACAW_LOG(LogParticles, Warning, "Cannot load particle system '{}': {}", mTemplatePath, Error);
+            NOG_LOG(LogParticles, Warning, "Cannot load particle system '{}': {}", mTemplatePath, Error);
         }
     }
 
@@ -432,7 +432,7 @@ namespace Engine {
             Material = Assets->LoadMaterial(Core::FilePath::FromUtf8(Path), Error);
 
             if (Material == nullptr) {
-                MACAW_LOG(LogParticles, Warning, "Cannot load particle material '{}': {}", Path, Error);
+                NOG_LOG(LogParticles, Warning, "Cannot load particle material '{}': {}", Path, Error);
             }
         }
 
@@ -460,7 +460,7 @@ namespace Engine {
             Mesh = Assets->LoadMesh(Core::FilePath::FromUtf8(Path), Error);
 
             if (Mesh == nullptr) {
-                MACAW_LOG(LogParticles, Warning, "Cannot load particle mesh '{}': {}", Path, Error);
+                NOG_LOG(LogParticles, Warning, "Cannot load particle mesh '{}': {}", Path, Error);
             }
         }
 

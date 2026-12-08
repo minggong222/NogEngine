@@ -1,5 +1,5 @@
-#ifndef MacawPixelInputIncluded
-#define MacawPixelInputIncluded
+#ifndef NogPixelInputIncluded
+#define NogPixelInputIncluded
 
 /**
  * @brief 래스터라이저를 거쳐 픽셀 셰이더로 전달할 정점 출력입니다.

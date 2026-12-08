@@ -2,10 +2,10 @@
  * @file Cloth.hlsl
  * @brief 베이스 패스와 그림자 패스가 공유하는 천 섹션 정점 이동입니다.
  */
-#ifndef MacawClothIncluded
-#define MacawClothIncluded
+#ifndef NogClothIncluded
+#define NogClothIncluded
 
-#ifdef MacawCloth
+#ifdef NogCloth
 /**
  * @brief 정점 하나가 붙어 있는 천 입자 삼각형 정보이며 USkeletalMesh의 FClothVertexGpu와 같아야 합니다.
  */

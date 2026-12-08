@@ -113,8 +113,8 @@ namespace Editor {
                 }
             };
         }};
-        mConsoleCommands.Register({"load", "[Maps/Scene.masset]", {}, SceneCommand(&Editor::FEditorContext::LoadScene)});
-        mConsoleCommands.Register({"save", "[Maps/Scene.masset]", {}, SceneCommand(&Editor::FEditorContext::SaveScene)});
+        mConsoleCommands.Register({"load", "[Maps/Scene.nasset]", {}, SceneCommand(&Editor::FEditorContext::LoadScene)});
+        mConsoleCommands.Register({"save", "[Maps/Scene.nasset]", {}, SceneCommand(&Editor::FEditorContext::SaveScene)});
         mConsoleCommands.Register({"spawn", "<plane/cube/sphere>", {"plane", "cube", "sphere"}, [this](const Editor::FConsoleInvocation& Invocation) {
             std::istringstream Input{Core::FString{Invocation.mArguments}};
             Core::FString Type{};

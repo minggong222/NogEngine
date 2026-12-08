@@ -3,8 +3,8 @@
  * @brief 메시 재질의 표면 상수와 텍스처 및 공통 픽셀 입력을 정의합니다.
  */
 
-#ifndef MacawMaterialCommonIncluded
-#define MacawMaterialCommonIncluded
+#ifndef NogMaterialCommonIncluded
+#define NogMaterialCommonIncluded
 
 #include "PixelInput.hlsli"
 

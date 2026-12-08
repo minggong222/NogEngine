@@ -1,0 +1,3 @@
+#include "Platform/WindowResources.h"
+
+NogIconResource ICON "Nog.ico"

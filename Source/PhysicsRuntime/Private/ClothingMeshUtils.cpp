@@ -214,13 +214,13 @@ namespace PhysicsRuntime {
         OutSkinningData.clear();
 
         if (!TargetMesh.HasValidMesh()) {
-            MACAW_LOG(LogClothingMeshUtils, Warning, "Failed to generate mesh to mesh skinning data. Invalid target mesh.");
+            NOG_LOG(LogClothingMeshUtils, Warning, "Failed to generate mesh to mesh skinning data. Invalid target mesh.");
 
             return;
         }
 
         if (!SourceMesh.HasValidMesh() || SourceMesh.mIndices.empty()) {
-            MACAW_LOG(LogClothingMeshUtils, Warning, "Failed to generate mesh to mesh skinning data. Invalid source mesh.");
+            NOG_LOG(LogClothingMeshUtils, Warning, "Failed to generate mesh to mesh skinning data. Invalid source mesh.");
 
             return;
         }
@@ -228,7 +228,7 @@ namespace PhysicsRuntime {
         const Index_t NumTargetVerts{TargetMesh.mPositions.size()};
 
         if (TargetTangents != nullptr && TargetTangents->size() != NumTargetVerts) {
-            MACAW_LOG(LogClothingMeshUtils, Warning, "Cannot generate mesh to mesh skinning data. The target mesh is missing tangents.");
+            NOG_LOG(LogClothingMeshUtils, Warning, "Cannot generate mesh to mesh skinning data. The target mesh is missing tangents.");
 
             return;
         }
@@ -255,7 +255,7 @@ namespace PhysicsRuntime {
             // 넓이가 없는 삼각형은 무게중심 좌표를 구할 수 없으므로 전체를 실패로 처리합니다.
             if ((B - A).Cross(C - A).LengthSquared() < DegenerateCrossSquaredThreshold) {
                 OutSkinningData.clear();
-                MACAW_LOG(LogClothingMeshUtils, Warning, "Failed to generate skinning data. Triangle {} has coincident vertices.", ClosestTriangleBaseIndex / 3);
+                NOG_LOG(LogClothingMeshUtils, Warning, "Failed to generate skinning data. Triangle {} has coincident vertices.", ClosestTriangleBaseIndex / 3);
 
                 return;
             }

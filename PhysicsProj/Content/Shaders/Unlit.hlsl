@@ -6,5 +6,5 @@
 /**
  * @brief 공통 메시 셰이더에서 광원 계산을 생략하고 재질 색상만 출력합니다.
  */
-#define MACAW_UNLIT 1
+#define NOG_UNLIT 1
 #include "Lit.hlsl"

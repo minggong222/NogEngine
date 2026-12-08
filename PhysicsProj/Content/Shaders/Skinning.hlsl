@@ -2,10 +2,10 @@
  * @file Skinning.hlsl
  * @brief 베이스 패스와 그림자 패스가 공유하는 네 본 선형 스키닝입니다.
  */
-#ifndef MacawSkinningIncluded
-#define MacawSkinningIncluded
+#ifndef NogSkinningIncluded
+#define NogSkinningIncluded
 
-#ifdef MacawSkinned
+#ifdef NogSkinned
 /**
  * @brief CPU에서 본마다 업로드하는 위치 행렬과 법선 역전치 행렬입니다.
  */

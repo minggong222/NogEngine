@@ -1,5 +1,5 @@
-#ifndef MacawLightingCommonIncluded
-#define MacawLightingCommonIncluded
+#ifndef NogLightingCommonIncluded
+#define NogLightingCommonIncluded
 
 #include "MaterialCommon.hlsli"
 #include "LightData.hlsli"

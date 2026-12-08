@@ -1,5 +1,5 @@
-#ifndef MacawLandscapeSplatIncluded
-#define MacawLandscapeSplatIncluded
+#ifndef NogLandscapeSplatIncluded
+#define NogLandscapeSplatIncluded
 
 #include "LandscapeWeightmap.hlsli"
 

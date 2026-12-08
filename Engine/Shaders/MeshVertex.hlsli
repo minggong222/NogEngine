@@ -26,7 +26,7 @@ cbuffer ObjectConstants : register(b0) {
  * @brief 정점 셰이더가 읽을 메시 또는 선분 입력 형식입니다.
  */
 struct FMeshVertexInput {
-#ifdef MacawSkinned
+#ifdef NogSkinned
     /**
      * @brief 이 정점에 영향을 주는 본 인덱스 네 개입니다.
      */
@@ -37,7 +37,7 @@ struct FMeshVertexInput {
      */
     float4 mBoneWeights : BLENDWEIGHT;
 #endif
-#ifdef MacawCloth
+#ifdef NogCloth
     /**
      * @brief 천 정점 정보를 찾을 메시 정점 번호입니다.
      */
@@ -68,7 +68,7 @@ struct FMeshVertexInput {
      */
     float4 mColor : COLOR;
 
-#ifdef MacawInstanced
+#ifdef NogInstanced
     /**
      * @brief 인스턴스 월드 행렬의 첫 번째 행입니다.
      */
@@ -114,7 +114,7 @@ struct FMeshVertexInput {
      */
     float4 mUVTransform : INSTANCE_UV;
 
-#ifdef MACAW_PARTICLE_COLOR
+#ifdef NOG_PARTICLE_COLOR
     float4 mParticleColor : INSTANCE_PARTICLE_COLOR;
 #endif
 #endif
@@ -128,7 +128,7 @@ struct FMeshVertexInput {
 FPixelInput BuildPixelInput(FMeshVertexInput Input) {
     FPixelInput Output = {(FPixelInput)0};
 
-#ifdef MacawInstanced
+#ifdef NogInstanced
     row_major float4x4 ObjectWorld = {float4x4(Input.mWorld0, Input.mWorld1, Input.mWorld2, Input.mWorld3)};
     row_major float4x4 ObjectInverse = {float4x4(Input.mInverse0, Input.mInverse1, Input.mInverse2, Input.mInverse3)};
     float4 ObjectUV = {Input.mUVTransform};
@@ -145,11 +145,11 @@ FPixelInput BuildPixelInput(FMeshVertexInput Input) {
     Output.mUV = Input.mUV * ObjectUV.xy + ObjectUV.zw;
     Output.mColor = Input.mColor;
 
-#if defined(MacawInstanced) && defined(MACAW_PARTICLE_COLOR)
+#if defined(NogInstanced) && defined(NOG_PARTICLE_COLOR)
     Output.mColor *= Input.mParticleColor;
 #endif
 
-#if defined(LIGHTING_MODEL_GOURAUD) && !defined(MACAW_UNLIT) && !defined(WORLD_NORMAL)
+#if defined(LIGHTING_MODEL_GOURAUD) && !defined(NOG_UNLIT) && !defined(WORLD_NORMAL)
     float3 Normal = {Output.mNormal};
 
 #ifdef HAS_NORMAL_MAP

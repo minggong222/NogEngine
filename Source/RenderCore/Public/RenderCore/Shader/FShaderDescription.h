@@ -84,7 +84,7 @@ namespace RenderCore {
          */
         Uint32 mCompileFlags{D3DCOMPILE_ENABLE_STRICTNESS};
 
-        /** @brief 픽셀 진입점에 삽입할 ApplyMacawPixelCoverage(float2) 함수의 include 경로입니다. */
+        /** @brief 픽셀 진입점에 삽입할 ApplyNogPixelCoverage(float2) 함수의 include 경로입니다. */
         std::filesystem::path mPixelCoverageInclude{};
 
         Core::FString mGeneratedSource{};

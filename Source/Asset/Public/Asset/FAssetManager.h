@@ -198,7 +198,7 @@ namespace Asset {
         Core::FString GetRelativePath(const std::filesystem::path& Path, Core::FString& Error) const;
 
         /**
-         * @brief 콘텐츠 폴더 아래의 .masset 파일을 찾아 상대 경로순으로 반환합니다.
+         * @brief 콘텐츠 폴더 아래의 .nasset 파일을 찾아 상대 경로순으로 반환합니다.
          * @param[out] Error 실패 원인을 받을 오류 문자열입니다.
          * @return 정렬한 콘텐츠 상대 에셋 경로 목록이며 실패 시 Error에 원인을 기록합니다.
          */
@@ -539,7 +539,7 @@ namespace Asset {
         /**
          * @brief 원본 메시와 재질·외부 텍스처를 임포트 옵션에 따라 프로젝트 에셋으로 가져와 메시 참조를 저장합니다.
          * @param[in] Source 임포트할 원본 메시 파일 경로입니다.
-         * @param[in,out] Target 메시가 하나일 때 기록할 프로젝트 .masset 경로이며, 성공하면 첫 메시를 저장한 경로로 바뀝니다.
+         * @param[in,out] Target 메시가 하나일 때 기록할 프로젝트 .nasset 경로이며, 성공하면 첫 메시를 저장한 경로로 바뀝니다.
          * 메시가 여러 개이면 같은 폴더에 메시 이름으로 저장합니다.
          * @param[in] Option 좌표축·메시 구성·재질 임포트 옵션입니다.
          * @param[out] Error 실패 원인을 기록할 문자열입니다.

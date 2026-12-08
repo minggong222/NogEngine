@@ -21,12 +21,12 @@ function Copy-LanguageServerFiles {
     }
 }
 
-if (-not (Test-Path -LiteralPath (Join-Path $DeclarationDirectory 'Macaw.d.lua') -PathType Leaf)) {
-    throw "Macaw.d.lua is missing in '$DeclarationDirectory'."
+if (-not (Test-Path -LiteralPath (Join-Path $DeclarationDirectory 'Nog.d.lua') -PathType Leaf)) {
+    throw "Nog.d.lua is missing in '$DeclarationDirectory'."
 }
 
 Copy-LanguageServerFiles (Join-Path $ToolsPath 'lua-language-server') $LuaDestination @('/E')
-Copy-LanguageServerFiles $DeclarationDirectory $LuaDestination @('Macaw.d.lua')
+Copy-LanguageServerFiles $DeclarationDirectory $LuaDestination @('Nog.d.lua')
 Copy-LanguageServerFiles (Join-Path $ToolsPath 'hlsl-language-server') $HlslDestination @('/E')
 
 exit 0

@@ -345,7 +345,7 @@ namespace Engine {
         auto Scene{std::make_unique<PhysicsRuntime::FPhysicsScene>()};
 
         if (!Scene->Initialize(*mPhysicsRuntime)) {
-            MACAW_LOG(LogWorld, Warning, "Cannot create the physics scene; the world runs without physics.");
+            NOG_LOG(LogWorld, Warning, "Cannot create the physics scene; the world runs without physics.");
 
             return false;
         }

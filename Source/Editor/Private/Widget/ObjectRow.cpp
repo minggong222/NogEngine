@@ -274,7 +274,7 @@ namespace Editor {
     }
 
     Engine::USceneComponent* Editor::ObjectRow::DrawAttachmentDragDrop(Editor::FEditorContext& Context, CoreUObject::UObject* Object, bool AllowRootChange) {
-        constexpr const char* PayloadType{"MACAW_ATTACHMENT"};
+        constexpr const char* PayloadType{"NOG_ATTACHMENT"};
         const auto* Actor{CoreUObject::Cast<Engine::AActor>(Object)};
         auto* Scene{Actor != nullptr ? Actor->GetRootComponent() : CoreUObject::Cast<Engine::USceneComponent>(Object)};
 

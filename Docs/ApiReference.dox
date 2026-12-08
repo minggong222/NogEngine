@@ -4,9 +4,9 @@
  */
 
 /**
-\mainpage Macaw API Reference
+\mainpage Nog API Reference
 
-Macaw는 C++20, Windows x64와 Direct3D 11을 사용하는 엔진입니다.
+Nog는 C++20, Windows x64와 Direct3D 11을 사용하는 엔진입니다.
 현재 빌드의 자체 C++ 소스는 `Source/` 아래에 있으며, 공개 API와 비공개 구현을 함께 문서화합니다.
 
 \section MeshAssetWorkflow 정적 메시와 OBJ 뷰어
@@ -19,7 +19,7 @@ Macaw는 C++20, Windows x64와 Direct3D 11을 사용하는 엔진입니다.
 - 프로젝트의 `Saved/EditorLayout.ini`에 분할 비율과 단일·4분할 배치를 저장합니다. 장면 파일에는 \ref Engine::FEditorCameraState 의 위치·회전·FOV·Near/Far를 저장합니다. 카메라 설정은 뷰포트의 Camera 메뉴에서 편집합니다.
 - 이전 메시 에셋은 하나의 기본 재질 구간으로 읽습니다. 카메라 필드가 없는 이전 장면에는 기본 편집 카메라를 적용합니다.
 
-`Scripts/premake5.exe vs2026` 또는 `Build.bat`로 솔루션을 생성한 뒤 `ObjViewerDebug` 또는 `ObjViewerRelease` 구성을 빌드하면 프로젝트 브라우저 없이 OBJ 뷰어를 실행합니다. 실행 파일은 `Binaries/ObjViewerDebug/Macaw.exe` 또는 `Binaries/ObjViewerRelease/Macaw.exe`이며 첫 명령줄 인수로 원본 OBJ 경로를 전달할 수 있습니다. 일반 편집기는 Debug와 Release 구성을 사용합니다.
+`Scripts/premake5.exe vs2026` 또는 `Build.bat`로 솔루션을 생성한 뒤 `ObjViewerDebug` 또는 `ObjViewerRelease` 구성을 빌드하면 프로젝트 브라우저 없이 OBJ 뷰어를 실행합니다. 실행 파일은 `Binaries/ObjViewerDebug/Nog.exe` 또는 `Binaries/ObjViewerRelease/Nog.exe`이며 첫 명령줄 인수로 원본 OBJ 경로를 전달할 수 있습니다. 일반 편집기는 Debug와 Release 구성을 사용합니다.
 
 \section ObjectIteration 객체 타입별 순회
 
@@ -86,9 +86,9 @@ UEngine::SynchronizeWorld()가 갱신을 반영하고, 렌더러는 복사된 FP
 
 \section ApiReflection 리플렉션과 직렬화
 
-`MacawHeaderTool`(`Source/Programs/MacawHeaderTool`)은 헤더의 `UCLASS`, `USTRUCT`, `UENUM`, `UPROPERTY`,
+`NogHeaderTool`(`Source/Programs/NogHeaderTool`)은 헤더의 `UCLASS`, `USTRUCT`, `UENUM`, `UPROPERTY`,
 `GENERATED_BODY` 표시를 읽어 헤더마다 `<헤더 이름>.generated.h`를, 모듈마다 등록 코드를
-`Intermediate/<모듈>/Generated/`에 생성합니다. 앱 등록 코드는 `Intermediate/Macaw/Generated/`에 생성합니다.
+`Intermediate/<모듈>/Generated/`에 생성합니다. 앱 등록 코드는 `Intermediate/Nog/Generated/`에 생성합니다.
 리플렉션 타입이 있는 헤더는 첫 리플렉션 타입 앞의 마지막 `#include`로 자기 generated.h를 포함해야 합니다.
 생성은 각 모듈의 prebuild 단계에서 실행하므로 헤더를 고친 뒤 Premake를 다시 실행할 필요가 없습니다.
 
@@ -192,11 +192,11 @@ Windows 기본 PowerShell을 사용하므로 PowerShell 7이나 별도의 Premak
 Build.bat
 \endverbatim
 
-Visual Studio 2026에서는 `Macaw.slnx`, 2022에서는 `Macaw.sln`을 생성합니다.
+Visual Studio 2026에서는 `Nog.slnx`, 2022에서는 `Nog.sln`을 생성합니다.
 생성된 솔루션을 Visual Studio에서 열고 Debug 또는 Release와 x64를 선택하여 직접 빌드합니다.
 다운로드한 도구는 `.tools/`, 의존성은 `vcpkg_installed/`에 캐시됩니다.
 자동화에서는 `Build.bat -NoPause`로 완료 후 키 입력 대기를 생략합니다.
-실행 파일은 `Binaries/<구성>/Macaw.exe`이며 작업 디렉터리는 저장소 루트입니다.
+실행 파일은 `Binaries/<구성>/Nog.exe`이며 작업 디렉터리는 저장소 루트입니다.
 
 \section ApiDocumentation 문서 생성과 검증
 
@@ -212,7 +212,7 @@ GitHub Actions의 Documentation 워크플로는 `-AllowIncompleteDocumentation` 
 문서화 범위는 `DocumentationCoverage.json`에 기록하며 문서 문법 오류는 빌드 실패로 처리합니다.
 PR에서는 미리보기 산출물을 만들고 기본 브랜치에서는 GitHub Pages로 배포합니다.
 
-상위 문서와 모듈 의존성은 <a href="../documentation.html">Macaw Documentation</a>에서 확인합니다.
+상위 문서와 모듈 의존성은 <a href="../documentation.html">Nog Documentation</a>에서 확인합니다.
 
 \defgroup Core Core
 기본 타입, 수학, 메모리, 시간과 공통 아카이브입니다.

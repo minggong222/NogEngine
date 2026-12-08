@@ -6,7 +6,7 @@ Echo가 칼데라 관측소를 복구하는 단일 레벨입니다. 충격 시�
 
 ## 실행
 
-Macaw에서 `PhysicsProj.mproject`를 연 뒤 **File → Open Level**에서 `Content/Maps/ApertureRelay.masset`을 엽니다. **Play**를 누르고 뷰포트를 클릭하면 조작할 수 있습니다.
+Nog에서 `PhysicsProj.nproject`를 연 뒤 **File → Open Level**에서 `Content/Maps/ApertureRelay.nasset`을 엽니다. **Play**를 누르고 뷰포트를 클릭하면 조작할 수 있습니다.
 
 ## 시연 순서
 
@@ -20,9 +20,9 @@ Macaw에서 `PhysicsProj.mproject`를 연 뒤 **File → Open Level**에서 `Con
 
 ## 에디터 시연
 
-- Content Browser에서 `ApertureRelay/Echo/EchoAperture_PhysicsAsset.masset`을 열거나, `EchoAperture.masset`을 우클릭해 **Physics Asset Editor**를 엽니다. Echo의 바디 18개와 제약 17개를 볼 수 있습니다. **Show Bodies**로 본별 충돌 형상을 표시하고 **Simulate**로 낙하를 재현합니다.
+- Content Browser에서 `ApertureRelay/Echo/EchoAperture_PhysicsAsset.nasset`을 열거나, `EchoAperture.nasset`을 우클릭해 **Physics Asset Editor**를 엽니다. Echo의 바디 18개와 제약 17개를 볼 수 있습니다. **Show Bodies**로 본별 충돌 형상을 표시하고 **Simulate**로 낙하를 재현합니다.
 - 에디터 뷰포트의 **Show → Collision**에서 충돌 형상을 켭니다. 에디터 상단의 **Simulate**에서 레벨 강체를 관찰할 때도 이 뷰포트 표시를 사용할 수 있습니다.
 - 콘솔에서 `stat physics`, `stat ragdoll`, `stat cloth`를 각각 켜면 시간과 카운터를 표시할 수 있습니다. `ShowFlag.DepthOfField off`와 `ShowFlag.DepthOfField on`으로 에디터 표시 플래그를 비교합니다.
-- Echo의 스카프 끝은 NvCloth로 움직입니다. 캐릭터 래그돌 에셋과 별도로 상체 바디 다섯 개를 담은 `EchoScarfCollision.masset`을 스카프 충돌에 사용합니다.
+- Echo의 스카프 끝은 NvCloth로 움직입니다. 캐릭터 래그돌 에셋과 별도로 상체 바디 다섯 개를 담은 `EchoScarfCollision.nasset`을 스카프 충돌에 사용합니다.
 
 레벨과 메시·재질·물리 에셋으로 구성되어 있습니다.

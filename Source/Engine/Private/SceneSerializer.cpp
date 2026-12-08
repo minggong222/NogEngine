@@ -21,7 +21,8 @@
 namespace Engine {
 
     namespace {
-        constexpr Core::TStaticArray<Uint8, 8> ScenePayloadMagic{'M', 'A', 'C', 'A', 'W', 'S', 'C', 'N'};
+        constexpr Core::TStaticArray<Uint8, 8> ScenePayloadMagic{'N', 'O', 'G', 'S', 'C', 'E', 'N', 'E'};
+        constexpr Core::TStaticArray<Uint8, 8> LegacyScenePayloadMagic{'M', 'A', 'C', 'A', 'W', 'S', 'C', 'N'};
         constexpr Uint32 ScenePayloadVersion{1};
         constexpr std::size_t ScenePayloadHeaderSize{ScenePayloadMagic.size() + sizeof(Uint32) * 2};
 
@@ -149,7 +150,9 @@ namespace Engine {
 
         Json = Payload;
         Navigation = {};
-        if (Payload.size() < ScenePayloadMagic.size() || !std::ranges::equal(Payload.first(ScenePayloadMagic.size()), ScenePayloadMagic)) {
+        if (Payload.size() < ScenePayloadMagic.size() ||
+            (!std::ranges::equal(Payload.first(ScenePayloadMagic.size()), ScenePayloadMagic) &&
+                !std::ranges::equal(Payload.first(ScenePayloadMagic.size()), LegacyScenePayloadMagic))) {
             return true;
         }
 
