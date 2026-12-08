@@ -60,7 +60,7 @@ namespace Engine {
 		Core::FString mPlayerControllerClassName{"APlayerController"};
 
 		UPROPERTY(Edit, Serialize, Category = "Classes", Getter = GetHUDClassName, Setter = SetHUDClassName)
-		Core::FString mHUDClassName{"AGameHUD"};
+		Core::FString mHUDClassName{"AHUD"};
 
 		UPROPERTY(Edit, Serialize, Category = "Classes", Getter = ShouldRespectGameInstancePawnSelection, Setter = SetRespectGameInstancePawnSelection)
 		bool mRespectGameInstancePawnSelection{true};

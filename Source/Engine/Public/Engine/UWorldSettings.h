@@ -100,7 +100,7 @@ namespace Engine {
 		Core::FString mPlayerControllerClass{"APlayerController"};
 
 		UPROPERTY(Edit, Serialize, Category = "Game Mode", Getter = GetHUDClass, Setter = SetHUDClass)
-		Core::FString mHUDClass{"AGameHUD"};
+		Core::FString mHUDClass{"AHUD"};
 
 		UPROPERTY(Edit, Serialize, Category = "Game Mode", Getter = ShouldRespectGameInstancePawnSelection, Setter = SetRespectGameInstancePawnSelection)
 		bool mRespectGameInstancePawnSelection{true};

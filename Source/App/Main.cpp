@@ -4,7 +4,7 @@
  * @ingroup App
  */
 
-#include "Main.h"
+#include "Application.h"
 #include "Core/Base/ErrorHandler.h"
 #include "FObjViewerApplication.h"
 

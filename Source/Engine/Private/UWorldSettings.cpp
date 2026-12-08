@@ -13,7 +13,7 @@ namespace Engine {
 		mGameModeOverride.clear();
 		mDefaultPawnClass = "ACharacter";
 		mPlayerControllerClass = "APlayerController";
-		mHUDClass = "AGameHUD";
+		mHUDClass = "AHUD";
 		mRespectGameInstancePawnSelection = true;
 		mOverrideWorldGravity = false;
 		mGlobalGravityZ = -9.81f;
@@ -84,7 +84,8 @@ namespace Engine {
 			return false;
 		}
 
-		mHUDClass = ClassName;
+		// Preserve HUD selection when loading maps saved with the old default class.
+		mHUDClass = ClassName == "AGameHUD" ? Core::FString{"AHUD"} : ClassName;
 
 		return true;
 	}

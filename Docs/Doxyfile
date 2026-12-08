@@ -9,7 +9,7 @@ INPUT_ENCODING = UTF-8
 FILE_PATTERNS = *.h *.cpp *.cc *.inl *.dox
 EXTENSION_MAPPING = dox=C++
 RECURSIVE = YES
-EXCLUDE_PATTERNS = */ThirdParty/* */Externals/* */Regacy/* */Intermediate/*
+EXCLUDE_PATTERNS = */ThirdParty/* */Externals/* */Intermediate/*
 EXCLUDE_SYMBOLS = Microsoft::WRL
 FULL_PATH_NAMES = YES
 CASE_SENSE_NAMES = NO

@@ -221,7 +221,8 @@ namespace Engine {
 			return false;
 		}
 
-		mHUDClassName = ClassName;
+		// Preserve HUD selection when loading maps saved with the old default class.
+		mHUDClassName = ClassName == "AGameHUD" ? Core::FString{"AHUD"} : ClassName;
 
 		return true;
 	}

@@ -1,5 +1,7 @@
 # Echo / Aperture Relay
 
+> 게임용 Lua 스크립트를 제거했습니다. 아래 플레이 조작은 이전 버전의 기록이며, 에디터에서 맵과 에셋을 열 수 있습니다.
+
 Echo가 칼데라 관측소를 복구하는 단일 레벨입니다. 충격 시험에서 강체와 관절 반응을 확인하고, 로버로 세 개의 게이트를 지난 뒤, 관측 렌즈의 세 초점면을 맞춰 신호를 보냅니다.
 
 ## 실행
@@ -23,4 +25,4 @@ Macaw에서 `PhysicsProj.mproject`를 연 뒤 **File → Open Level**에서 `Con
 - 콘솔에서 `stat physics`, `stat ragdoll`, `stat cloth`를 각각 켜면 시간과 카운터를 표시할 수 있습니다. `ShowFlag.DepthOfField off`와 `ShowFlag.DepthOfField on`으로 에디터 표시 플래그를 비교합니다.
 - Echo의 스카프 끝은 NvCloth로 움직입니다. 캐릭터 래그돌 에셋과 별도로 상체 바디 다섯 개를 담은 `EchoScarfCollision.masset`을 스카프 충돌에 사용합니다.
 
-레벨, 메시·재질·물리 에셋과 `Content/Scripts/ApertureRelay.lua`로 구성되어 있습니다.
+레벨과 메시·재질·물리 에셋으로 구성되어 있습니다.

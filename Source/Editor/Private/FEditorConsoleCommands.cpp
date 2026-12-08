@@ -12,7 +12,6 @@
 #include "Engine/ACharacter.h"
 #include "Engine/APawn.h"
 #include "Engine/APlayerController.h"
-#include "Engine/ATestCharacter.h"
 #include "Engine/Component/UCharacterMovementComponent.h"
 #include "Engine/EPrimitiveType.h"
 #include "Engine/Engine.h"
@@ -204,26 +203,6 @@ namespace Editor {
 			}
 
 			Engine::UCharacterMovementComponent* Movement{Character->GetCharacterMovement()};
-
-			if (Engine::ATestCharacter* TestCharacter{CoreUObject::Cast<Engine::ATestCharacter>(Character)}) {
-				const float CurrentJog{TestCharacter->GetJogSpeed()};
-				const float CurrentSprint{TestCharacter->GetSprintSpeed()};
-				const float SprintRatio{(CurrentJog > 0.0f && CurrentSprint >= CurrentJog) ? (CurrentSprint / CurrentJog) : 1.5f};
-				const float NextSprint{Speed * SprintRatio};
-
-				TestCharacter->SetJogSpeed(Speed);
-				TestCharacter->SetSprintSpeed(NextSprint);
-
-				if (Movement != nullptr) {
-					Movement->SetMaxWalkSpeed(Speed);
-				}
-
-				char Message[128]{};
-				std::snprintf(Message, sizeof(Message), "Max walk speed set to %.2f (Sprint: %.2f).", Speed, NextSprint);
-				AddLog(Message);
-
-				return;
-			}
 
 			if (Movement == nullptr || !Movement->SetMaxWalkSpeed(Speed)) {
 				AddLog("set max speed: failed to update character movement speed.");
