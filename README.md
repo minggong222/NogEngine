@@ -1,83 +1,30 @@
-<p align="center">
-  <img src="Resources/Branding/Nog.png" width="84" height="84" alt="NogEngine 로고">
-</p>
+# NogEngine
 
-<h1 align="center">NogEngine</h1>
+[minggong222](https://github.com/minggong222) · 크래프톤 정글 Game Tech Lab 4기
 
-<p align="center">
-  <strong>3D 씬 편집부터 독립 실행 게임까지</strong><br>
-  Windows용 C++ 게임 엔진 · 크래프톤 정글 Game Tech Lab 4기 개발 포트폴리오
-</p>
+**게임 엔진·그래픽스 개발 포트폴리오**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/C%2B%2B-20-175D87?style=flat-square" alt="C++20">
-  <img src="https://img.shields.io/badge/Direct3D-11-175D87?style=flat-square" alt="Direct3D 11">
-  <img src="https://img.shields.io/badge/Windows-x64-175D87?style=flat-square" alt="Windows x64">
-</p>
+C++20 · Direct3D 11 · Windows x64
 
-<p align="center">
-  <a href="#샘플과-시연">샘플과 시연</a> ·
-  <a href="#주요-구현">주요 구현</a> ·
-  <a href="#빌드와-실행">빌드와 실행</a> ·
-  <a href="Docs/Portfolio.md">엔진 설계</a> ·
-  <a href="https://minggong222.github.io/nogengine-study-notes/#keyword-index">학습 노트</a>
-</p>
+**[W01~W15+ 핵심 키워드 학습 페이지](https://minggong222.github.io/nogengine-study-notes/#keyword-index)**
 
-<p align="center">
-  <a href="Templates/ThirdPerson/README.md"><img src="Templates/ThirdPerson/Preview.png" width="880" alt="계단과 경사로가 있는 테스트 레벨에 캐릭터를 배치한 Third Person 템플릿 화면"></a><br>
-  <sub>Third Person 템플릿 · 캐릭터와 테스트 레벨</sub>
-</p>
+1~15주차와 세 번의 확장 주차(6+·9+·10+)를 담은 개발 기록입니다. 첫 주에 만든 2D 게임의 입력과 게임 루프에서 출발해, 3D 씬을 편집하고 조명·애니메이션·물리를 적용한 뒤 독립 실행 게임으로 패키징하기까지의 과정을 정리했습니다.
 
-## 샘플과 시연
+[15주차 게임 제작](https://minggong222.github.io/nogengine-study-notes/#w15) · [Aperture Relay 시연 기록](PhysicsProj/ApertureRelay.md) · [엔진 구조와 설계](Docs/Portfolio.md) · [빌드와 실행](#빌드와-실행)
 
-| 프로젝트 | 둘러볼 내용 |
-| --- | --- |
-| **[Third Person](Templates/ThirdPerson/README.md)** | 기본 테스트 맵, 캐릭터·모션 에셋, 애니메이션 그래프와 Blend Space를 담은 프로젝트 템플릿입니다. |
-| **[Aperture Relay](PhysicsProj/ApertureRelay.md)** | 관측소 복구 레벨의 래그돌·로버·피사계 심도 시연 기록입니다. 현재 저장소에서 맵과 물리 에셋을 에디터로 열 수 있으며, 시연 당시 조작에는 이전 버전의 Lua 스크립트가 필요합니다. |
+## 주요 구현 한눈에 보기
 
-## 주요 구현
+| 분야 | NogEngine에서 어떻게 동작하는가 | 관련 주차 |
+| --- | --- | --- |
+| 엔진·에디터 | 여러 뷰포트에서 같은 씬을 편집하고, 플레이를 시작하면 편집 월드를 복제해 실행합니다. | [4주차](https://minggong222.github.io/nogengine-study-notes/#w04) · [6주차](https://minggong222.github.io/nogengine-study-notes/#w06) |
+| 렌더링 | 광원 시점에서 얻은 깊이로 그림자를 판정하고, 화면 깊이에서 위치를 복원해 안개와 데칼을 적용합니다. | [6+주차](https://minggong222.github.io/nogengine-study-notes/#w06-plus) · [8주차](https://minggong222.github.io/nogengine-study-notes/#w08) · [10+주차](https://minggong222.github.io/nogengine-study-notes/#w10-plus) |
+| 애니메이션 | FBX에서 본과 정점 가중치를 읽고, 애니메이션 그래프에서 섞은 포즈로 메시를 변형합니다. | [10주차](https://minggong222.github.io/nogengine-study-notes/#w10) · [11주차](https://minggong222.github.io/nogengine-study-notes/#w11) |
+| 파티클·물리·이동 | 이미터 모듈이 입자를 갱신하고, PhysX가 관절과 차량을 시뮬레이션합니다. 지형 위의 이동 경로는 NavMesh에서 찾습니다. | [12주차](https://minggong222.github.io/nogengine-study-notes/#w12) · [13주차](https://minggong222.github.io/nogengine-study-notes/#w13) · [14주차](https://minggong222.github.io/nogengine-study-notes/#w14) |
+| 게임플레이·배포 | Lua 이벤트로 게임 상태를 갱신하고, 카메라 컷과 셰이크로 장면을 연출합니다. 패키징한 프로젝트는 지정된 시작 씬으로 진입합니다. | [9주차](https://minggong222.github.io/nogengine-study-notes/#w09) · [9+주차](https://minggong222.github.io/nogengine-study-notes/#w09-plus) · [15주차](https://minggong222.github.io/nogengine-study-notes/#w15) |
 
-| 분야 | 구현과 코드 |
-| --- | --- |
-| **에디터 · Play in Editor** | 여러 뷰포트에서 같은 씬을 편집합니다. 일반 씬은 Play를 누르면 실행용 월드로 복제되고, Stop을 누르면 편집 상태로 돌아옵니다. [PIE 세션](Source/Editor/Private/FPlayInEditorSession.cpp) · [월드 복제](Source/Engine/Private/FWorldCloner.cpp) |
-| **Direct3D 11 렌더링** | 광원의 깊이로 그림자를 계산합니다. Deferred 경로에서 데칼은 불투명 패스의 깊이와 스텐실을 읽어 조명 전에 G-buffer를 갱신합니다. [렌더러](Source/Renderer/Private/Renderer.cpp) · [데칼 구현 노트](https://minggong222.github.io/nogengine-study-notes/#w10-plus) |
-| **애니메이션 · 시뮬레이션** | FBX의 본과 정점 가중치를 읽고 애니메이션 그래프에서 포즈를 혼합합니다. PhysX는 관절과 차량을 시뮬레이션하고, NavMesh는 지형 위의 경로를 찾습니다. [애니메이션](https://minggong222.github.io/nogengine-study-notes/#w11) · [물리 장면](Source/PhysicsRuntime/Private/FPhysicsScene.cpp) · [경로 탐색](https://minggong222.github.io/nogengine-study-notes/#w14) |
-| **게임플레이 · 패키징** | Lua 이벤트와 카메라 컷·셰이크로 게임플레이를 구성합니다. 패키저가 콘텐츠·셰이더·런타임을 배치하고, 독립 실행 파일이 옆의 `Game.nproject`를 읽어 시작 씬을 엽니다. [패키저](Source/Editor/Private/FGameExporter.cpp) · [게임 진입점](Source/Game/Main.cpp) |
+## 주차별 목차
 
-## 빌드와 실행
-
-1. Visual Studio 2022 또는 2026에 **C++ 데스크톱 개발** 워크로드와 Windows SDK를 설치합니다.
-2. 저장소를 클론하고 루트에서 [Build.bat](Build.bat)를 실행해 의존성을 복원하고 솔루션을 생성합니다.
-3. 생성된 `Nog.sln` 또는 `Nog.slnx`에서 `Debug | x64`로 빌드합니다.
-4. `Binaries/Debug/Nog.exe`를 실행하고 프로젝트 브라우저에서 `.nproject`를 엽니다. 샘플 맵과 에셋은 `PhysicsProj/PhysicsProj.nproject`에서 둘러볼 수 있습니다. [샘플 프로젝트 안내](PhysicsProj/README.md)
-
-## 기술 문서
-
-- **[엔진 구조와 설계](Docs/Portfolio.md)** · 모듈 의존성, 객체 수명, 프레임 처리 흐름
-- **[전체 파일 목록](Docs/File-Index.md)** · 모듈과 파일별 역할
-- **[참조와 소유권 정책](Docs/ReferencePolicy.md)** · 객체 참조, 핸들, 저장과 로딩
-
-<details>
-<summary>API 문서와 클래스 관계도 생성</summary>
-
-저장소 루트에서 다음 명령을 실행한 뒤 `Build/Documentation/Site/index.html`을 브라우저에서 엽니다.
-
-```powershell
-pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools -AllowIncompleteDocumentation
-```
-
-[엔진 구조 페이지 원본](Docs/Index.html) · [엔진 지도 원본](Docs/nog-engine-atlas.html)
-
-</details>
-
-## 개발 기록
-
-[minggong222](https://github.com/minggong222)의 크래프톤 정글 Game Tech Lab 4기 개발 기록입니다. 첫 주의 2D 게임 루프부터 15주차의 독립 실행 게임 패키징까지, 세 번의 확장 주차를 포함해 18개 기록을 정리했습니다. [핵심 키워드별 학습 노트](https://minggong222.github.io/nogengine-study-notes/#keyword-index) · [15주차 게임 제작](https://minggong222.github.io/nogengine-study-notes/#w15)
-
-<details>
-<summary>주차별 학습 노트와 원본 팀 저장소</summary>
-
-주차 링크에서 개념과 NogEngine의 구현을 확인할 수 있습니다. 🔒는 비공개 팀 저장소입니다.
+**주차**를 누르면 개념과 NogEngine의 구현 설명을, **원본 저장소**를 누르면 당시 팀 프로젝트를 볼 수 있습니다. 🔒는 비공개 저장소입니다.
 
 | 주차 | 자료 제목 | 정리 주제 | 원본 저장소 |
 | --- | --- | --- | --- |
@@ -100,4 +47,51 @@ pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools -AllowIncompleteDocument
 | [14주차](https://minggong222.github.io/nogengine-study-notes/#w14) | Walk This Way | 높이맵 지형 · NavMesh · 경로 추종 | [Techlab4_Week14_Team3](https://github.com/akghxhs55/Techlab4_Week14_Team3) |
 | [15주차](https://minggong222.github.io/nogengine-study-notes/#w15) | The stage is set. Let the game begin! | 시작 씬 · 게임 루프 · UI · 패키징 | [Techlab4_Week15_Team2](https://github.com/minggong222/Techlab4_Week15_Team2) 🔒 |
 
-</details>
+## 기술별 바로가기
+
+- **엔진·에디터** · [좌표 변환과 기즈모](https://minggong222.github.io/nogengine-study-notes/#w02) → [다중 뷰포트](https://minggong222.github.io/nogengine-study-notes/#w04) → [에디터 내 플레이](https://minggong222.github.io/nogengine-study-notes/#w06)
+- **렌더링** · [텍스처](https://minggong222.github.io/nogengine-study-notes/#w03) · [피킹 최적화](https://minggong222.github.io/nogengine-study-notes/#w05) · [조명과 노멀 맵](https://minggong222.github.io/nogengine-study-notes/#w07) · [섀도 맵](https://minggong222.github.io/nogengine-study-notes/#w08)
+- **캐릭터·시뮬레이션** · [FBX 임포트](https://minggong222.github.io/nogengine-study-notes/#w10) → [애니메이션 재생](https://minggong222.github.io/nogengine-study-notes/#w11) · [래그돌과 차량](https://minggong222.github.io/nogengine-study-notes/#w13) · [경로 탐색](https://minggong222.github.io/nogengine-study-notes/#w14)
+- **게임 제작** · [게임 루프](https://minggong222.github.io/nogengine-study-notes/#w01) → [게임플레이 이벤트](https://minggong222.github.io/nogengine-study-notes/#w09) → [카메라 연출](https://minggong222.github.io/nogengine-study-notes/#w09-plus) → [독립 실행](https://minggong222.github.io/nogengine-study-notes/#w15)
+
+## 원본과 기술 문서
+
+주차별 원본은 팀이 당시 작업한 저장소입니다. 확장 주차는 같은 주차의 원본을 공유합니다. 현재 NogEngine에서 각 기능이 어떻게 이어지는지는 [주차별 개념 노트](https://minggong222.github.io/nogengine-study-notes/#keyword-index)에 정리했습니다.
+
+모듈 간 의존성과 객체 수명은 [포트폴리오 기술 문서](Docs/Portfolio.md), 파일별 역할은 [전체 파일 목록](Docs/File-Index.md)에서 찾을 수 있습니다. 프로젝트를 여는 방법과 기본 구성은 [Third Person 템플릿 안내](Templates/ThirdPerson/README.md)에 있습니다.
+
+## Nog 문서
+
+### 엔진 구조
+
+| 영역 | 하는 일 |
+| --- | --- |
+| Core · CoreUObject · Serialization | 수학과 시간, UObject 식별과 리플렉션, 아카이브를 제공합니다. |
+| Engine · Asset · PhysicsRuntime · Script | 월드와 액터를 갱신하고 씬, 에셋, 물리, 스크립트를 처리합니다. |
+| RenderCore · Renderer | 장면을 렌더러에 전달할 인터페이스를 정의하고 Direct3D 11 렌더 패스를 실행합니다. |
+| Editor · NogGame · NogHeaderTool | 씬 편집과 에디터 내 실행, 독립 실행, 리플렉션 등록 코드 생성을 담당합니다. |
+
+```mermaid
+flowchart LR
+    Input["입력 수집"] --> World["월드와 액터 갱신"]
+    World --> Scene["렌더 장면 동기화"]
+    Scene --> Render["그림자 · 조명 · 후처리"]
+    Render --> Present["화면 출력"]
+```
+
+프레임은 입력을 수집하고 액터와 컴포넌트의 `Tick`을 처리합니다. PhysX는 고정 길이 스텝으로 물리를 진행합니다. 변경된 렌더 컴포넌트는 `SynchronizeWorld`를 거쳐 렌더 장면에 반영됩니다.
+
+### 전체 엔진 문서
+
+전체 클래스 관계와 API 문서를 생성하려면 저장소 루트에서 아래 명령을 실행한 뒤 `Build/Documentation/Site/index.html`을 브라우저에서 엽니다. [엔진 구조 페이지 원본](Docs/Index.html) · [엔진 지도 원본](Docs/nog-engine-atlas.html)
+
+```powershell
+pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools -AllowIncompleteDocumentation
+```
+
+## 빌드와 실행
+
+1. Visual Studio 2022 또는 2026에 **C++ 데스크톱 개발** 워크로드와 Windows SDK를 설치합니다.
+2. 저장소 루트에서 `Build.bat`를 실행해 의존성을 복원하고 솔루션을 생성합니다.
+3. 생성된 `Nog.sln` 또는 `Nog.slnx`에서 `Debug | x64`로 빌드합니다.
+4. `Binaries/Debug/Nog.exe`를 실행하고 프로젝트 브라우저에서 `.nproject`를 엽니다. 샘플 맵과 에셋은 `PhysicsProj/PhysicsProj.nproject`에서 둘러볼 수 있습니다. 이전 시연 조작은 삭제된 게임용 Lua 스크립트에 의존합니다. [샘플 프로젝트 안내](PhysicsProj/README.md)
