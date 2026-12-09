@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="Resources/Branding/Nog.png" width="32" height="32" alt="">
+  <img src="Resources/Branding/Nog.png" width="34" height="34" alt="">
   NogEngine
 </h1>
 
@@ -9,12 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B20-175D87?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white">
-  <img alt="Direct3D 11" src="https://img.shields.io/badge/Direct3D_11-247849?style=for-the-badge">
-  <img alt="HLSL" src="https://img.shields.io/badge/HLSL-465569?style=for-the-badge">
-  <img alt="Dear ImGui" src="https://img.shields.io/badge/Dear_ImGui-202D40?style=for-the-badge">
-  <img alt="Lua" src="https://img.shields.io/badge/Lua-35368A?style=for-the-badge&amp;logo=lua&amp;logoColor=white">
-  <img alt="PhysX" src="https://img.shields.io/badge/PhysX-477516?style=for-the-badge&amp;logo=nvidia&amp;logoColor=white">
+  <img src="Resources/Branding/NogEngine-Tech-Stack.png" width="480" alt="C++20, Direct3D 11, HLSL, Dear ImGui, Lua, PhysX">
 </p>
 
 <p align="center">
