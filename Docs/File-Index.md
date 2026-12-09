@@ -1821,7 +1821,7 @@ Git에서 관리하는 1,753개 파일을 폴더별로 찾을 수 있습니다. 
 - [Portfolio.md](../Docs/Portfolio.md) — 엔진 계층, 데이터 흐름과 기준 버전의 포트폴리오 문서입니다.
 - [ReferencePolicy.md](../Docs/ReferencePolicy.md) — 포인터, 객체 핸들과 GUID의 소유권·저장 정책입니다.
 - [Tools.json](../Docs/Tools.json) — 문서 생성 도구의 버전, 다운로드 주소와 검증 해시입니다.
-- [Weekly-Notes.md](../Docs/Weekly-Notes.md) — 주차별 핵심 개념, 동작 예제와 현재 엔진의 코드 경로입니다.
+- [주차별 학습 페이지](https://minggong222.github.io/nogengine-study-notes/#keyword-index) — 주차별 핵심 개념, 동작 예제와 현재 엔진의 코드 경로입니다.
 
 ## Scripts
 

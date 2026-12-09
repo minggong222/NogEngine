@@ -6,19 +6,21 @@
 
 C++20 · Direct3D 11 · Windows x64
 
+**[W01~W15+ 핵심 키워드 학습 페이지](https://minggong222.github.io/nogengine-study-notes/#keyword-index)**
+
 1~15주차와 세 번의 확장 주차(6+·9+·10+)를 담은 개발 기록입니다. 첫 주에 만든 2D 게임의 입력과 게임 루프에서 출발해, 3D 씬을 편집하고 조명·애니메이션·물리를 적용한 뒤 독립 실행 게임으로 패키징하기까지의 과정을 정리했습니다.
 
-[15주차 게임 제작](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) · [Aperture Relay 시연 기록](PhysicsProj/ApertureRelay.md) · [엔진 구조와 설계](Docs/Portfolio.md) · [빌드와 실행](#빌드와-실행)
+[15주차 게임 제작](https://minggong222.github.io/nogengine-study-notes/#w15) · [Aperture Relay 시연 기록](PhysicsProj/ApertureRelay.md) · [엔진 구조와 설계](Docs/Portfolio.md) · [빌드와 실행](#빌드와-실행)
 
 ## 주요 구현 한눈에 보기
 
 | 분야 | NogEngine에서 어떻게 동작하는가 | 관련 주차 |
 | --- | --- | --- |
-| 엔진·에디터 | 여러 뷰포트에서 같은 씬을 편집하고, 플레이를 시작하면 편집 월드를 복제해 실행합니다. | [4주차](Docs/Weekly-Notes.md#w04-obj-정적-메시와-다중-뷰포트) · [6주차](Docs/Weekly-Notes.md#w06-에디터-월드와-pie) |
-| 렌더링 | 광원 시점에서 얻은 깊이로 그림자를 판정하고, 화면 깊이에서 위치를 복원해 안개와 데칼을 적용합니다. | [6+주차](Docs/Weekly-Notes.md#w06-깊이-안개와-후처리) · [8주차](Docs/Weekly-Notes.md#w08-섀도-맵과-필터링) · [10+주차](Docs/Weekly-Notes.md#w10-투영-데칼) |
-| 애니메이션 | FBX에서 본과 정점 가중치를 읽고, 애니메이션 그래프에서 섞은 포즈로 메시를 변형합니다. | [10주차](Docs/Weekly-Notes.md#w10-fbx와-cpu-스키닝) · [11주차](Docs/Weekly-Notes.md#w11-본-애니메이션과-gpu-스키닝) |
-| 파티클·물리·이동 | 이미터 모듈이 입자를 갱신하고, PhysX가 관절과 차량을 시뮬레이션합니다. 지형 위의 이동 경로는 NavMesh에서 찾습니다. | [12주차](Docs/Weekly-Notes.md#w12-파티클과-크래시-진단) · [13주차](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) · [14주차](Docs/Weekly-Notes.md#w14-지형과-내비게이션) |
-| 게임플레이·배포 | Lua 이벤트로 게임 상태를 갱신하고, 카메라 컷과 셰이크로 장면을 연출합니다. 패키징한 프로젝트는 지정된 시작 씬으로 진입합니다. | [9주차](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) · [9+주차](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) · [15주차](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) |
+| 엔진·에디터 | 여러 뷰포트에서 같은 씬을 편집하고, 플레이를 시작하면 편집 월드를 복제해 실행합니다. | [4주차](https://minggong222.github.io/nogengine-study-notes/#w04) · [6주차](https://minggong222.github.io/nogengine-study-notes/#w06) |
+| 렌더링 | 광원 시점에서 얻은 깊이로 그림자를 판정하고, 화면 깊이에서 위치를 복원해 안개와 데칼을 적용합니다. | [6+주차](https://minggong222.github.io/nogengine-study-notes/#w06-plus) · [8주차](https://minggong222.github.io/nogengine-study-notes/#w08) · [10+주차](https://minggong222.github.io/nogengine-study-notes/#w10-plus) |
+| 애니메이션 | FBX에서 본과 정점 가중치를 읽고, 애니메이션 그래프에서 섞은 포즈로 메시를 변형합니다. | [10주차](https://minggong222.github.io/nogengine-study-notes/#w10) · [11주차](https://minggong222.github.io/nogengine-study-notes/#w11) |
+| 파티클·물리·이동 | 이미터 모듈이 입자를 갱신하고, PhysX가 관절과 차량을 시뮬레이션합니다. 지형 위의 이동 경로는 NavMesh에서 찾습니다. | [12주차](https://minggong222.github.io/nogengine-study-notes/#w12) · [13주차](https://minggong222.github.io/nogengine-study-notes/#w13) · [14주차](https://minggong222.github.io/nogengine-study-notes/#w14) |
+| 게임플레이·배포 | Lua 이벤트로 게임 상태를 갱신하고, 카메라 컷과 셰이크로 장면을 연출합니다. 패키징한 프로젝트는 지정된 시작 씬으로 진입합니다. | [9주차](https://minggong222.github.io/nogengine-study-notes/#w09) · [9+주차](https://minggong222.github.io/nogengine-study-notes/#w09-plus) · [15주차](https://minggong222.github.io/nogengine-study-notes/#w15) |
 
 ## 주차별 목차
 
@@ -26,35 +28,35 @@ C++20 · Direct3D 11 · Windows x64
 
 | 주차 | 자료 제목 | 정리 주제 | 원본 저장소 |
 | --- | --- | --- | --- |
-| [1주차](Docs/Weekly-Notes.md#w01-게임-테크랩-입성) | 게임 테크랩 입성 | 입력 처리 · 게임 루프 · 재시작 | [TheLastCircle](https://github.com/JungleTechLabWeek1CLK/TheLastCircle) |
-| [2주차](Docs/Weekly-Notes.md#w02-2d에서-3d로) | 2D World to 3D World | 모델에서 화면까지의 좌표 변환 · 기즈모 | [Week2](https://github.com/TechLabWeek2/Week2) |
-| [3주차](Docs/Weekly-Notes.md#w03-텍스처와-와이어프레임) | Texture and Wireframe | UV · 텍스처 아틀라스 · 와이어프레임 | [Macaw](https://github.com/Hminnim/Macaw/tree/Develop) (Develop) |
-| [4주차](Docs/Weekly-Notes.md#w04-obj-정적-메시와-다중-뷰포트) | OBJ Import, StaticMesh and multiple viewport rendering | OBJ 임포트 · 재질 슬롯 · 다중 뷰포트 | [Week4](https://github.com/grukall/Week4) 🔒 |
-| [5주차](Docs/Weekly-Notes.md#w05-대량-메시-성능과-피킹) | Brute Force Competition | 프로파일링 · 가시성 판정 · 레이 피킹 | [GameTechLabWeek5](https://github.com/tiresomenist/GameTechLabWeek5) |
-| [6주차](Docs/Weekly-Notes.md#w06-에디터-월드와-pie) | Editor Mode and PIE (Play In Editor) Mode | 월드 복제 · 객체 참조 재연결 · PIE | [week6_team2](https://github.com/dlrudgh07/week6_team2) |
-| [6+주차](Docs/Weekly-Notes.md#w06-깊이-안개와-후처리) | Clearing the Fog | 깊이 복원 · 높이 안개 · 후처리 | [week6_team2](https://github.com/dlrudgh07/week6_team2) |
-| [7주차](Docs/Weekly-Notes.md#w07-forward-조명과-노멀-맵) | Let There Be Light | 광원 감쇠 · 노멀 매핑 · 셰이더 바인딩 | [week7_team6](https://github.com/minggong222/week7_team6) |
-| [8주차](Docs/Weekly-Notes.md#w08-섀도-맵과-필터링) | Where there is light, there is also shadow | 섀도 맵 · 깊이 바이어스 · 그림자 필터링 | [week8team7](https://github.com/Kimyoungkyun-jg/week8team7) |
-| [9주차](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) | Make sure to delegate | Lua 스크립트 수명 · 이벤트 바인딩 | [week9team6](https://github.com/minggong222/week9team6) |
-| [9+주차](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) | Light, Camera, Action! | 타임라인 · 카메라 컷과 셰이크 · 시간 제어 | [week9team6](https://github.com/minggong222/week9team6) |
-| [10주차](Docs/Weekly-Notes.md#w10-fbx와-cpu-스키닝) | More Than Just Weight | FBX 좌표계 · 바인드 포즈 · CPU 스키닝 | [Week10_Team01](https://github.com/HyeokJo/Week10_Team01) |
-| [10+주차](Docs/Weekly-Notes.md#w10-투영-데칼) | Decal | 위치 복원 · 데칼 투영 · G-buffer 합성 | [Week10_Team01](https://github.com/HyeokJo/Week10_Team01) |
-| [11주차](Docs/Weekly-Notes.md#w11-본-애니메이션과-gpu-스키닝) | Let's go, move! | 포즈 블렌딩 · 상태 머신 · GPU 스키닝 | [GameTechLabWeek11](https://github.com/songkuk1/GameTechLabWeek11) |
-| [12주차](Docs/Weekly-Notes.md#w12-파티클과-크래시-진단) | Dance of the Dust | 이미터 모듈 · 반투명 합성 · 크래시 진단 | [week12team3](https://github.com/Kimyoungkyun-jg/week12team3) |
-| [13주차](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) | DOF2 | 물리 관절 · 래그돌 · 차량 · 피사계 심도 | [Week13_Team3](https://github.com/bigeaglesman/Week13_Team3) |
-| [14주차](Docs/Weekly-Notes.md#w14-지형과-내비게이션) | Walk This Way | 높이맵 지형 · NavMesh · 경로 추종 | [Techlab4_Week14_Team3](https://github.com/akghxhs55/Techlab4_Week14_Team3) |
-| [15주차](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성) | The stage is set. Let the game begin! | 시작 씬 · 게임 루프 · UI · 패키징 | [Techlab4_Week15_Team2](https://github.com/minggong222/Techlab4_Week15_Team2) 🔒 |
+| [1주차](https://minggong222.github.io/nogengine-study-notes/#w01) | 게임 테크랩 입성 | 입력 처리 · 게임 루프 · 재시작 | [TheLastCircle](https://github.com/JungleTechLabWeek1CLK/TheLastCircle) |
+| [2주차](https://minggong222.github.io/nogengine-study-notes/#w02) | 2D World to 3D World | 모델에서 화면까지의 좌표 변환 · 기즈모 | [Week2](https://github.com/TechLabWeek2/Week2) |
+| [3주차](https://minggong222.github.io/nogengine-study-notes/#w03) | Texture and Wireframe | UV · 텍스처 아틀라스 · 와이어프레임 | [Macaw](https://github.com/Hminnim/Macaw/tree/Develop) (Develop) |
+| [4주차](https://minggong222.github.io/nogengine-study-notes/#w04) | OBJ Import, StaticMesh and multiple viewport rendering | OBJ 임포트 · 재질 슬롯 · 다중 뷰포트 | [Week4](https://github.com/grukall/Week4) 🔒 |
+| [5주차](https://minggong222.github.io/nogengine-study-notes/#w05) | Brute Force Competition | 프로파일링 · 가시성 판정 · 레이 피킹 | [GameTechLabWeek5](https://github.com/tiresomenist/GameTechLabWeek5) |
+| [6주차](https://minggong222.github.io/nogengine-study-notes/#w06) | Editor Mode and PIE (Play In Editor) Mode | 월드 복제 · 객체 참조 재연결 · PIE | [week6_team2](https://github.com/dlrudgh07/week6_team2) |
+| [6+주차](https://minggong222.github.io/nogengine-study-notes/#w06-plus) | Clearing the Fog | 깊이 복원 · 높이 안개 · 후처리 | [week6_team2](https://github.com/dlrudgh07/week6_team2) |
+| [7주차](https://minggong222.github.io/nogengine-study-notes/#w07) | Let There Be Light | 광원 감쇠 · 노멀 매핑 · 셰이더 바인딩 | [week7_team6](https://github.com/minggong222/week7_team6) |
+| [8주차](https://minggong222.github.io/nogengine-study-notes/#w08) | Where there is light, there is also shadow | 섀도 맵 · 깊이 바이어스 · 그림자 필터링 | [week8team7](https://github.com/Kimyoungkyun-jg/week8team7) |
+| [9주차](https://minggong222.github.io/nogengine-study-notes/#w09) | Make sure to delegate | Lua 스크립트 수명 · 이벤트 바인딩 | [week9team6](https://github.com/minggong222/week9team6) |
+| [9+주차](https://minggong222.github.io/nogengine-study-notes/#w09-plus) | Light, Camera, Action! | 타임라인 · 카메라 컷과 셰이크 · 시간 제어 | [week9team6](https://github.com/minggong222/week9team6) |
+| [10주차](https://minggong222.github.io/nogengine-study-notes/#w10) | More Than Just Weight | FBX 좌표계 · 바인드 포즈 · CPU 스키닝 | [Week10_Team01](https://github.com/HyeokJo/Week10_Team01) |
+| [10+주차](https://minggong222.github.io/nogengine-study-notes/#w10-plus) | Decal | 위치 복원 · 데칼 투영 · G-buffer 합성 | [Week10_Team01](https://github.com/HyeokJo/Week10_Team01) |
+| [11주차](https://minggong222.github.io/nogengine-study-notes/#w11) | Let's go, move! | 포즈 블렌딩 · 상태 머신 · GPU 스키닝 | [GameTechLabWeek11](https://github.com/songkuk1/GameTechLabWeek11) |
+| [12주차](https://minggong222.github.io/nogengine-study-notes/#w12) | Dance of the Dust | 이미터 모듈 · 반투명 합성 · 크래시 진단 | [week12team3](https://github.com/Kimyoungkyun-jg/week12team3) |
+| [13주차](https://minggong222.github.io/nogengine-study-notes/#w13) | DOF2 | 물리 관절 · 래그돌 · 차량 · 피사계 심도 | [Week13_Team3](https://github.com/bigeaglesman/Week13_Team3) |
+| [14주차](https://minggong222.github.io/nogengine-study-notes/#w14) | Walk This Way | 높이맵 지형 · NavMesh · 경로 추종 | [Techlab4_Week14_Team3](https://github.com/akghxhs55/Techlab4_Week14_Team3) |
+| [15주차](https://minggong222.github.io/nogengine-study-notes/#w15) | The stage is set. Let the game begin! | 시작 씬 · 게임 루프 · UI · 패키징 | [Techlab4_Week15_Team2](https://github.com/minggong222/Techlab4_Week15_Team2) 🔒 |
 
 ## 기술별 바로가기
 
-- **엔진·에디터** · [좌표 변환과 기즈모](Docs/Weekly-Notes.md#w02-2d에서-3d로) → [다중 뷰포트](Docs/Weekly-Notes.md#w04-obj-정적-메시와-다중-뷰포트) → [에디터 내 플레이](Docs/Weekly-Notes.md#w06-에디터-월드와-pie)
-- **렌더링** · [텍스처](Docs/Weekly-Notes.md#w03-텍스처와-와이어프레임) · [피킹 최적화](Docs/Weekly-Notes.md#w05-대량-메시-성능과-피킹) · [조명과 노멀 맵](Docs/Weekly-Notes.md#w07-forward-조명과-노멀-맵) · [섀도 맵](Docs/Weekly-Notes.md#w08-섀도-맵과-필터링)
-- **캐릭터·시뮬레이션** · [FBX 임포트](Docs/Weekly-Notes.md#w10-fbx와-cpu-스키닝) → [애니메이션 재생](Docs/Weekly-Notes.md#w11-본-애니메이션과-gpu-스키닝) · [래그돌과 차량](Docs/Weekly-Notes.md#w13-물리-자유도와-피사계-심도) · [경로 탐색](Docs/Weekly-Notes.md#w14-지형과-내비게이션)
-- **게임 제작** · [게임 루프](Docs/Weekly-Notes.md#w01-게임-테크랩-입성) → [게임플레이 이벤트](Docs/Weekly-Notes.md#w09-lua-게임잼과-이벤트) → [카메라 연출](Docs/Weekly-Notes.md#w09-시네마틱과-타격감) → [독립 실행](Docs/Weekly-Notes.md#w15-엔진으로-게임-완성)
+- **엔진·에디터** · [좌표 변환과 기즈모](https://minggong222.github.io/nogengine-study-notes/#w02) → [다중 뷰포트](https://minggong222.github.io/nogengine-study-notes/#w04) → [에디터 내 플레이](https://minggong222.github.io/nogengine-study-notes/#w06)
+- **렌더링** · [텍스처](https://minggong222.github.io/nogengine-study-notes/#w03) · [피킹 최적화](https://minggong222.github.io/nogengine-study-notes/#w05) · [조명과 노멀 맵](https://minggong222.github.io/nogengine-study-notes/#w07) · [섀도 맵](https://minggong222.github.io/nogengine-study-notes/#w08)
+- **캐릭터·시뮬레이션** · [FBX 임포트](https://minggong222.github.io/nogengine-study-notes/#w10) → [애니메이션 재생](https://minggong222.github.io/nogengine-study-notes/#w11) · [래그돌과 차량](https://minggong222.github.io/nogengine-study-notes/#w13) · [경로 탐색](https://minggong222.github.io/nogengine-study-notes/#w14)
+- **게임 제작** · [게임 루프](https://minggong222.github.io/nogengine-study-notes/#w01) → [게임플레이 이벤트](https://minggong222.github.io/nogengine-study-notes/#w09) → [카메라 연출](https://minggong222.github.io/nogengine-study-notes/#w09-plus) → [독립 실행](https://minggong222.github.io/nogengine-study-notes/#w15)
 
 ## 원본과 기술 문서
 
-주차별 원본은 팀이 당시 작업한 저장소입니다. 확장 주차는 같은 주차의 원본을 공유합니다. 현재 NogEngine에서 각 기능이 어떻게 이어지는지는 [주차별 개념 노트](Docs/Weekly-Notes.md)에 정리했습니다.
+주차별 원본은 팀이 당시 작업한 저장소입니다. 확장 주차는 같은 주차의 원본을 공유합니다. 현재 NogEngine에서 각 기능이 어떻게 이어지는지는 [주차별 개념 노트](https://minggong222.github.io/nogengine-study-notes/#keyword-index)에 정리했습니다.
 
 모듈 간 의존성과 객체 수명은 [포트폴리오 기술 문서](Docs/Portfolio.md), 파일별 역할은 [전체 파일 목록](Docs/File-Index.md)에서 찾을 수 있습니다. 프로젝트를 여는 방법과 기본 구성은 [Third Person 템플릿 안내](Templates/ThirdPerson/README.md)에 있습니다.
 

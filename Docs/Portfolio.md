@@ -1,6 +1,6 @@
 # NogEngine 포트폴리오 기술 문서
 
-NogEngine은 Windows x64용 C++20·Direct3D 11 엔진입니다. 에디터에서 씬을 구성하고 플레이를 검증한 뒤, 프로젝트를 독립 실행 파일로 내보내는 흐름을 제공합니다. [README](../README.md) · [전체 파일 목록](File-Index.md) · [주차별 개념과 구현](Weekly-Notes.md)
+NogEngine은 Windows x64용 C++20·Direct3D 11 엔진입니다. 에디터에서 씬을 구성하고 플레이를 검증한 뒤, 프로젝트를 독립 실행 파일로 내보내는 흐름을 제공합니다. [README](../README.md) · [전체 파일 목록](File-Index.md) · [주차별 개념과 구현](https://minggong222.github.io/nogengine-study-notes/#keyword-index)
 
 ## 실행 타깃과 모듈
 
@@ -86,7 +86,7 @@ git tag --list 'portfolio-*'
 ## 문서 탐색
 
 1. [전체 파일 목록](File-Index.md)에서 파일명이나 폴더를 찾습니다. C++과 셰이더의 파일 설명은 해당 소스의 주석에서 확인할 수 있습니다.
-2. [주차별 개념과 구현](Weekly-Notes.md)에서 기술 원리와 현재 구현 경로를 비교합니다.
+2. [주차별 개념과 구현](https://minggong222.github.io/nogengine-study-notes/#keyword-index)에서 기술 원리와 현재 구현 경로를 비교합니다.
 3. API와 클래스 계층도 미리보기를 생성하려면 저장소 루트에서 `pwsh -File Scripts/BuildDocumentation.ps1 -InstallTools -AllowIncompleteDocumentation`을 실행하고 `Build/Documentation/Site/index.html`을 엽니다. 기본 검사는 타입·멤버의 설명까지 검사합니다. [문서 빌드 스크립트](../Scripts/BuildDocumentation.ps1)
 
 파일 첫 주석에는 해당 파일의 역할을 적습니다. 함수와 처리 단계의 주석에는 좌표계, 수명, 실행 순서처럼 호출자와 유지보수에 필요한 조건을 남깁니다.
