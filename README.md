@@ -1,10 +1,29 @@
-# NogEngine
+<h1 align="center">
+  <img src="Resources/Branding/Nog.png" width="32" height="32" alt="">
+  NogEngine
+</h1>
 
-**씬 편집부터 독립 실행 게임까지.** C++20과 Direct3D 11로 만든 Windows x64용 게임 엔진입니다.
+<p align="center">
+  <strong>씬 편집부터 독립 실행 게임까지</strong><br>
+  Windows x64용 게임 엔진 · 크래프톤 정글 Game Tech Lab 4기
+</p>
 
-[김민곤 · minggong222](https://github.com/minggong222) · 크래프톤 정글 Game Tech Lab 4기
+<p align="center">
+  <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B20-175D87?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white">
+  <img alt="Direct3D 11" src="https://img.shields.io/badge/Direct3D_11-247849?style=for-the-badge">
+  <img alt="HLSL" src="https://img.shields.io/badge/HLSL-465569?style=for-the-badge">
+  <img alt="Dear ImGui" src="https://img.shields.io/badge/Dear_ImGui-202D40?style=for-the-badge">
+  <img alt="Lua" src="https://img.shields.io/badge/Lua-35368A?style=for-the-badge&amp;logo=lua&amp;logoColor=white">
+  <img alt="PhysX" src="https://img.shields.io/badge/PhysX-477516?style=for-the-badge&amp;logo=nvidia&amp;logoColor=white">
+</p>
 
-[주차별 기능](#주차별-기능) · [빌드와 실행](#빌드와-실행) · [엔진 설계](Docs/Portfolio.md) · [학습 노트](https://minggong222.github.io/nogengine-study-notes/#keyword-index)
+<p align="center">
+  <a href="https://github.com/minggong222">김민곤</a> ·
+  <a href="#주차별-기능">주차별 기능</a> ·
+  <a href="#빌드와-실행">빌드와 실행</a> ·
+  <a href="Docs/Portfolio.md">엔진 설계</a> ·
+  <a href="https://minggong222.github.io/nogengine-study-notes/#keyword-index">학습 노트</a>
+</p>
 
 ## 주차별 기능
 
