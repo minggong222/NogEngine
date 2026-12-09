@@ -22,14 +22,14 @@
 
 ## 주차별 기능
 
-Game Tech Lab 1~15주차와 확장 주차에서 다룬 기능입니다. 주차 번호는 학습 노트로, GitHub 저장소는 주차별 상세 README로 연결됩니다. 🔒는 비공개 저장소입니다.
+Game Tech Lab 1~15주차와 확장 주차에서 다룬 기능입니다. 주차 번호는 학습 노트로, GitHub 저장소는 주차별 상세 README로 연결됩니다.
 
 | 주차 | 주제 | 핵심 기능 | GitHub 저장소 |
 | --- | --- | --- | --- |
 | [01](https://minggong222.github.io/nogengine-study-notes/#w01) | 2D 게임 제작 | 키보드·마우스 입력 · 게임 시작/종료/재시작 · 독립 실행 빌드 | [TechLab-Week01](https://github.com/minggong222/TechLab-Week01) |
 | [02](https://minggong222.github.io/nogengine-study-notes/#w02) | 2D에서 3D로 | MVP 좌표 변환 · 레이 피킹 · 트랜스폼 기즈모 · 씬 저장/로드 · UObject | [TechLab-Week02](https://github.com/minggong222/TechLab-Week02) |
 | [03](https://minggong222.github.io/nogengine-study-notes/#w03) | 텍스처와 와이어프레임 | 텍스처 아틀라스·SubUV · 빌보드 · BatchLine · AABB · 씬 관리 | [TechLab-Week03](https://github.com/minggong222/TechLab-Week03) |
-| [04](https://minggong222.github.io/nogengine-study-notes/#w04) | OBJ와 다중 뷰포트 | OBJ 임포트 · StaticMesh · 머티리얼 · 에셋 파이프라인 · 다중 뷰포트 | [TechLab-Week04](https://github.com/minggong222/TechLab-Week04) 🔒 |
+| [04](https://minggong222.github.io/nogengine-study-notes/#w04) | OBJ와 다중 뷰포트 | OBJ 임포트 · StaticMesh · 머티리얼 · 에셋 파이프라인 · 다중 뷰포트 | [TechLab-Week04](https://github.com/minggong222/TechLab-Week04) |
 | [05](https://minggong222.github.io/nogengine-study-notes/#w05) | 렌더링 최적화 | 대규모 씬 프로파일링 · 피킹 성능 · 프러스텀 컬링 · BVH · 렌더 상태 정렬 | [TechLab-Week05](https://github.com/minggong222/TechLab-Week05) |
 | [06](https://minggong222.github.io/nogengine-study-notes/#w06) | Play in Editor | 편집·플레이 월드 · 객체 복제 · Actor/Component · Tick · BeginPlay/EndPlay | [TechLab-Week06](https://github.com/minggong222/TechLab-Week06) |
 | [06+](https://minggong222.github.io/nogengine-study-notes/#w06-plus) | 안개와 후처리 | Scene Depth · 거리/높이 안개 · Full-Screen Quad · 멀티패스 렌더링 | [TechLab-Week06](https://github.com/minggong222/TechLab-Week06) |
@@ -43,7 +43,7 @@ Game Tech Lab 1~15주차와 확장 주차에서 다룬 기능입니다. 주차 �
 | [12](https://minggong222.github.io/nogengine-study-notes/#w12) | 파티클 | 파티클 에디터 · Sprite/Mesh Emitter · 수명/속도 모듈 · 동적 버퍼 · 반투명 합성 | [TechLab-Week12](https://github.com/minggong222/TechLab-Week12) |
 | [13](https://minggong222.github.io/nogengine-study-notes/#w13) | 물리와 피사계 심도 | Physics Asset Editor · 강체와 관절 · 래그돌 · 물리 디버그 표시 · 피사계 심도 | [TechLab-Week13](https://github.com/minggong222/TechLab-Week13) |
 | [14](https://minggong222.github.io/nogengine-study-notes/#w14) | 지형과 길찾기 | 16비트 높이맵 · 청크 컬링/LOD · SplatMap · PhysX Heightfield · Recast/Detour 경로 탐색 | [TechLab-Week14](https://github.com/minggong222/TechLab-Week14) |
-| [15](https://minggong222.github.io/nogengine-study-notes/#w15) | 최종 게임 | 자체 엔진 게임 제작 · Lua 게임 로직 · 게임패드 · 조작 안내 · 에디터/독립 실행 빌드 | [TechLab-Week15](https://github.com/minggong222/TechLab-Week15) 🔒 |
+| [15](https://minggong222.github.io/nogengine-study-notes/#w15) | 최종 게임 | 자체 엔진 게임 제작 · Lua 게임 로직 · 게임패드 · 조작 안내 · 에디터/독립 실행 빌드 | [TechLab-Week15](https://github.com/minggong222/TechLab-Week15) |
 | [15+](Docs/Portfolio.md) | 엔진 문서화 | 코드 주석 · 클래스 계층도 · 브랜치/태그 정리 · 포트폴리오 문서 | — |
 
 ## 빌드와 실행
